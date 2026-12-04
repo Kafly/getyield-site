@@ -35,3 +35,6 @@ footer.lfoot{background:var(--ground-2);border-top:1px solid var(--hair-n);paddi
 .lfoot .links a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--bone);outline-offset:3px;border-radius:8px}
 @media(max-width:600px){.lbar nav{display:none}}
+
+/* The text of Privacy and Terms keeps the page margin on a phone (legal.css resets .wrap's side padding to 0). */
+.legal-body{padding-left:var(--gut);padding-right:var(--gut)}
