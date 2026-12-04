@@ -315,6 +315,7 @@ html[data-notify="on"] .off-only{display:none!important}
 .notify .result{font-weight:600;margin-top:10px;min-height:1.4em}
 .foot{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:44px;padding-top:16px;border-top:1px solid rgba(27,18,23,.18);font-size:13px;color:var(--ink3)}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+.legalnote{flex-basis:100%;font-size:12px;line-height:1.6;color:var(--ink3);margin-top:12px;max-width:96ch}
 
 /* ---------- desktop ---------- */
 @media (min-width:900px){

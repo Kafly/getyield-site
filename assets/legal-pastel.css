@@ -1,0 +1,36 @@
+/* The legal pages in the site's look: pastel paper, the site's own fonts (served from this site), the new bar and
+   footer. Loaded after yield.css and legal.css; it changes colours, fonts and chrome only, never the words. */
+@font-face{font-family:'Newsreader';src:url(/assets/fonts/newsreader-roman.woff2) format('woff2');font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(/assets/fonts/newsreader-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Funnel Display';src:url(/assets/fonts/funnel-display.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url(/assets/fonts/spline-sans-mono.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap}
+:root{
+  --ground:#fbf6f2;--ground-2:#f3edea;--tile-a:#fffdfb;--tile-b:#fffdfb;--tile-c:#fffdfb;
+  --gold:#b13d2c;--gold-b:#b13d2c;--gold-l:#8a2b12;--gold-pale:#ffe6df;--gold-deep:#8a2b12;
+  --green:#16754a;--red:#ae0442;--amber:#9a5200;--white:#ffffff;
+  --bone:#1b1217;--grey:#3a3038;--muted:#5a5059;--faint:#6b6067;
+  --hair:rgba(27,18,23,.12);--hair-str:rgba(27,18,23,.22);--hair-n:rgba(27,18,23,.1);
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Funnel Display',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Spline Sans Mono',ui-monospace,Menlo,Consolas,monospace
+}
+body{background:var(--ground);color:var(--grey)}
+.legal-head{padding:40px 0 48px;background:#d6f0ff;border-bottom:0}
+.legal-head .halo{display:none}
+.legal-head h1{font-family:var(--disp);font-weight:400;letter-spacing:-.02em;color:var(--bone)}
+.doc .summary{background:#fffdfb;border-color:var(--hair)}
+.doc h2{font-family:var(--disp);font-weight:400;color:var(--bone)}
+.doc .callout{background:#fffdfb}
+.doc .callout.warn{background:#ffe2e5;border-color:rgba(174,4,66,.25)}
+.lbar{background:#d6f0ff}
+.lbar .in{max-width:var(--max);margin:0 auto;padding:0 var(--gut);height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lbar .lock{display:flex;align-items:center;gap:10px;color:var(--bone)}
+.lbar .lock img{width:30px;height:30px;border-radius:8px;display:block}
+.lbar .lock span{font-family:var(--disp);font-weight:500;font-size:27px;letter-spacing:-.02em;line-height:1}
+.lbar nav{position:static;background:none;backdrop-filter:none;border:0;display:flex;gap:26px;font-size:15px;color:var(--grey)}
+.lbar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+footer.lfoot{background:var(--ground-2);border-top:1px solid var(--hair-n);padding:40px 0 36px}
+.lfoot .links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-bottom:20px;color:var(--bone)}
+.lfoot .links a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px;border-radius:8px}
+@media(max-width:600px){.lbar nav{display:none}}
