@@ -106,3 +106,15 @@ One board, F, by Ben's word: a demonstration in the hero, a chooser, three chapt
 | Added for round 3 | 35: the hero keeps "back", "left" and "ready to use" apart, and the seal marks only the counted bag fee. 36: the hero plays once and holds on frame 4, which is also its HTML. 37: the character's screen-reader label is replaced by "decorative" on the site |
 | The one dark chapter | a stage for the champagne card and the gold "y", with no glow behind it and its text at full contrast; the rest of the page is pastel |
 | Phone, first screen | the headline, the card, the character and the demonstration's panel sit above 664 px in every frame; the main button sits just below 664 px in every frame, and the bar's button is in view throughout |
+
+## The build, checked 2026-12-04
+
+| | Result |
+|---|---|
+| Words script on the built page | clean (three hits for a card name were the letters inside "purchases") |
+| Real names in any picture | none; the card search's list stays empty and hidden until Ben gives it |
+| Every dollar figure | sits in a section labelled "Sample" |
+| No script | every demonstration shows its answer |
+| Reduce Motion | every demonstration shows its answer; steps change at once |
+| Keyboard | every control in order, each with a name; Enter works on the steps |
+| Layout shift, lab | 0 on a throttled phone profile, through the hero's play, a full scroll and nine taps |
