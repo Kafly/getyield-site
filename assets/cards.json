@@ -1,1 +1,180 @@
-{"read": "", "cards": []}
+{
+ "read": "Dec 4, 2026",
+ "source": "Kafly/yield-app refs/remotes/origin/main 27d1a0e42: supabase/seed.sql, as src/lib/supportedCatalog.ts filters it; lines from src/components/meridian/cardCatalogCopy.ts",
+ "cards": [
+  {
+   "name": "Chase Sapphire Reserve",
+   "issuer": "Chase",
+   "note": "Credits tracked",
+   "key": "chase"
+  },
+  {
+   "name": "United Explorer",
+   "issuer": "Chase",
+   "note": "Credits tracked",
+   "key": "chase"
+  },
+  {
+   "name": "Chase Sapphire Preferred",
+   "issuer": "Chase",
+   "note": "Credits tracked",
+   "key": "chase"
+  },
+  {
+   "name": "Chase Freedom Flex",
+   "issuer": "Chase",
+   "note": "Rewards only",
+   "key": "chase"
+  },
+  {
+   "name": "Chase Freedom Rise",
+   "issuer": "Chase",
+   "note": "Rewards only",
+   "key": "chase"
+  },
+  {
+   "name": "Chase Freedom Unlimited",
+   "issuer": "Chase",
+   "note": "Rewards only",
+   "key": "chase"
+  },
+  {
+   "name": "American Express Platinum",
+   "issuer": "American Express",
+   "note": "Credits tracked",
+   "key": "amex"
+  },
+  {
+   "name": "Delta SkyMiles Reserve",
+   "issuer": "American Express",
+   "note": "Credits tracked",
+   "key": "amex"
+  },
+  {
+   "name": "American Express Gold",
+   "issuer": "American Express",
+   "note": "Credits tracked",
+   "key": "amex"
+  },
+  {
+   "name": "American Express Classic Green",
+   "issuer": "American Express",
+   "note": "Credits tracked",
+   "key": "amex"
+  },
+  {
+   "name": "Blue Cash Preferred",
+   "issuer": "American Express",
+   "note": "Credits tracked",
+   "key": "amex"
+  },
+  {
+   "name": "Blue Cash Everyday",
+   "issuer": "American Express",
+   "note": "Rewards only",
+   "key": "amex"
+  },
+  {
+   "name": "Citi Strata Premier",
+   "issuer": "Citi",
+   "note": "Credits tracked",
+   "key": "citi"
+  },
+  {
+   "name": "Citi Double Cash",
+   "issuer": "Citi",
+   "note": "Rewards only",
+   "key": "citi"
+  },
+  {
+   "name": "Capital One Venture X",
+   "issuer": "Capital One",
+   "note": "Credits tracked",
+   "key": "capital one"
+  },
+  {
+   "name": "Capital One Venture",
+   "issuer": "Capital One",
+   "note": "Rewards only",
+   "key": "capital one"
+  },
+  {
+   "name": "Capital One QuicksilverOne",
+   "issuer": "Capital One",
+   "note": "Rewards only",
+   "key": "capital one"
+  },
+  {
+   "name": "Capital One Quicksilver",
+   "issuer": "Capital One",
+   "note": "Rewards only",
+   "key": "capital one"
+  },
+  {
+   "name": "Capital One Savor",
+   "issuer": "Capital One",
+   "note": "Rewards only",
+   "key": "capital one"
+  },
+  {
+   "name": "Bank of America Premium Rewards",
+   "issuer": "Bank of America",
+   "note": "Credits tracked",
+   "key": "bofa"
+  },
+  {
+   "name": "Bank of America Customized Cash",
+   "issuer": "Bank of America",
+   "note": "Rewards only",
+   "key": "bofa"
+  },
+  {
+   "name": "Bank of America Unlimited Cash Rewards",
+   "issuer": "Bank of America",
+   "note": "Rewards only",
+   "key": "bofa"
+  },
+  {
+   "name": "Wells Fargo Autograph Journey",
+   "issuer": "Wells Fargo",
+   "note": "Credits tracked",
+   "key": "wells fargo"
+  },
+  {
+   "name": "Wells Fargo Active Cash",
+   "issuer": "Wells Fargo",
+   "note": "Rewards only",
+   "key": "wells fargo"
+  },
+  {
+   "name": "Discover it",
+   "issuer": "Discover",
+   "note": "Rewards only",
+   "key": "discover"
+  },
+  {
+   "name": "Discover it Chrome",
+   "issuer": "Discover",
+   "note": "Rewards only",
+   "key": "discover"
+  },
+  {
+   "name": "Synchrony Premier",
+   "issuer": "Synchrony",
+   "note": "Rewards only",
+   "key": "synchrony"
+  },
+  {
+   "name": "U.S. Bank Cash+",
+   "issuer": "U.S. Bank",
+   "note": "Rewards only",
+   "key": "us bank"
+  },
+  {
+   "name": "U.S. Bank Smartly",
+   "issuer": "U.S. Bank",
+   "note": "Rewards only",
+   "key": "us bank"
+  }
+ ]
+}

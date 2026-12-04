@@ -260,35 +260,32 @@
     });
   }
 
-  // will it work with my cards: shown only once the list is in assets/cards.json
+  // will it work with my cards: the app's own list (assets/cards.json, built by docs/site-redesign/tools/cards_from_app.py)
   var cards = document.getElementById('cards');
   if (cards) {
-    var load = function () {
-      fetch('/assets/cards.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
-        if (!j || !j.cards || !j.cards.length) return;
-        cards.hidden = false;
-        var link = document.querySelector('[data-cards-link]');
-        if (link) link.hidden = false;
-        var input = cards.querySelector('input');
-        var list = cards.querySelector('ul');
-        var miss = cards.querySelector('.miss');
-        cards.querySelector('[data-read]').textContent = j.read;
-        var show = function () {
-          var q = input.value.trim().toLowerCase();
-          list.innerHTML = '';
-          if (q.length < 2) { miss.hidden = true; return; }
-          var hits = j.cards.filter(function (c) { return c.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
-          hits.forEach(function (c) {
-            var li = document.createElement('li');
-            var b = document.createElement('b'); b.textContent = c.name;
-            var s = document.createElement('span'); s.textContent = c.note || 'In Yield’s card list';
-            li.appendChild(b); li.appendChild(s); list.appendChild(li);
-          });
-          miss.hidden = hits.length > 0;
-        };
-        input.addEventListener('input', show);
-      }).catch(function () {});
+    var input = cards.querySelector('input'), list = cards.querySelector('ul'), miss = cards.querySelector('.miss'), data = null;
+    var show = function () {
+      if (!data) return;
+      var q = input.value.trim(), ql = q.toLowerCase();
+      list.innerHTML = '';
+      if (ql.length < 2) { miss.hidden = true; return; }
+      var hits = data.cards.filter(function (c) { return (c.name + ' ' + c.issuer + ' ' + (c.key || '')).toLowerCase().indexOf(ql) !== -1; }).slice(0, 8);
+      hits.forEach(function (c) {
+        var li = document.createElement('li');
+        var b = document.createElement('b'); b.textContent = c.name;
+        var t = document.createElement('span'); t.textContent = c.issuer + '. ' + c.note + '.';
+        li.appendChild(b); li.appendChild(t); list.appendChild(li);
+      });
+      miss.hidden = hits.length > 0;
+      if (!hits.length) miss.textContent = 'No card matches \u201c' + q + '\u201d yet. Coverage grows issuer by issuer, depth first.';
     };
-    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500);
+    input.addEventListener('input', show);
+    var load = function () {
+      if (data) return;
+      fetch('/assets/cards.json').then(function (r) { return r.json(); }).then(function (j) { data = j; show(); }).catch(function () {});
+    };
+    input.addEventListener('focus', load);
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 }); else setTimeout(load, 2000);
   }
+
 })();

@@ -31,11 +31,25 @@ Off, the page reads "Coming to iPhone." beside "Yield is a paid app." When the m
 The form posts one field, `email`. It reads a JSON answer with `success`. If the service refuses a script request,
 it falls back to an ordinary form post.
 
-## Switch 2: will it work with my cards?
+## Switch 2: will it work with my cards? (on, by Ben's word on SITE-24 (2))
 
-The section stays hidden while `assets/cards.json` holds no cards. To show it, fill the file:
+The list is the app's own, built by:
 
-    {"read": "Dec 4, 2026", "cards": [{"name": "Card name as Ben gives it"}, ...]}
+    python3 docs/site-redesign/tools/cards_from_app.py [path-to-app-repo]
 
-`read` is shown under the results as "List read Dec 4, 2026." A name not in the list reads "Not here yet.
-Coverage grows issuer by issuer." Names are plain text only. No logos, no card art.
+It reads the app repo read only, from `refs/remotes/origin/main` as it is on disk (no fetch, pull, checkout, stash or
+worktree), and writes `assets/cards.json`. Then run `build_index.py` again, so the page's "List as of" date matches.
+
+- **Cards:** `supabase/seed.sql`, the app's copy of the production card catalog, filtered as the app's Supported cards
+  page filters it (`src/lib/supportedCatalog.ts`): active cards only, and a card closed to new applicants is hidden only
+  when an open card carries its name.
+- **Each card's line:** from `src/components/meridian/cardCatalogCopy.ts`, as the page uses it. A rewards-only card, or
+  a card whose line does not begin with "Credits", shows "Rewards only"; a line that begins "Credits" shows "Credits
+  tracked". Never more than the app's own line.
+- **A card not on the list** gets the page's own words: "No card matches “…” yet. Coverage grows issuer by issuer,
+  depth first."
+- **The date** is the date of the app commit it read, shown as "List as of …".
+
+**When the catalog changes:** the app regenerates `supabase/seed.sql` from production after any migration that changes
+catalog data (its own rule). So when `seed.sql` or `cardCatalogCopy.ts` changes on the app's main, run the two scripts
+above and publish the change, on Ben's token. The script prints how many cards it read and listed, as a check.

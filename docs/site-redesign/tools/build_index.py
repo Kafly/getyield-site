@@ -34,6 +34,7 @@ def ctrl(m):
 
 out = re.sub(r'\{\{fold:(\w+):(\w+):(\w+):(\d+)\}\}', fold, src)
 out = re.sub(r'\{\{ctrl:([\w-]+):([^}]+)\}\}', ctrl, out)
+out = out.replace('{{cards_read}}', json.load(open(os.path.join(root, 'assets', 'cards.json')))['read'])
 out = out.replace('{{slabs}}', ''.join(f'<i class="slab" style="--k:{k}"></i>' for k in range(12, 0, -1)))
 out = out.replace('{{arrow}}', '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>')
 syms = []
