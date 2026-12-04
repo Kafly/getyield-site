@@ -1,0 +1,57 @@
+# YLD-SITE: how the page is built, and its two switches
+
+## Building the page
+
+`index.html` is generated. Edit `docs/site-redesign/tools/index.src.html`, then run, from the repo root:
+
+    python3 docs/site-redesign/tools/build_index.py
+
+The build adds the card's thickness, the step controls, and the character's drawings. The drawings are the
+character in `for-ben/looks/MASCOT/final` (SITE-35), copied under `tools/mascot/day` and `tools/mascot/night` with
+`poses.json`. Each place gets its own inline copy with its own ids, so its ears and eyes can move on their own. Every
+copy is decorative, and the build refuses a page that names the character. To take a new drawing, copy the folder
+again and rebuild.
+
+`assets/site.css` and `assets/site.js` are hand-written. The demonstrations rely on three attributes:
+
+- `data-step="k"` shows an element from step k on.
+- `data-upto="k"` shows it until step k.
+- `data-at` is the current step.
+
+The HTML is always the finished answer. The script rewinds a demonstration only when motion is allowed. Reduce
+Motion, a slow phone and no script therefore all show the answer at once.
+
+## Switch 1: Notify me
+
+Off, the page reads "Coming to iPhone." beside "Yield is a paid app." When the mailing service is set up:
+
+1. In `index.src.html`, change `<html lang="en" data-notify="off">` to `data-notify="on"`.
+2. Put the service's form address in the form's `action=""`.
+3. Rebuild.
+4. On the same change, apply the Privacy page's form sentences (SITE-25) and name the service in its section 05.
+
+The form posts one field, `email`. It reads a JSON answer with `success`. If the service refuses a script request,
+it falls back to an ordinary form post.
+
+## Switch 2: will it work with my cards? (on, by Ben's word on SITE-24 (2))
+
+The list is the app's own, built by:
+
+    python3 docs/site-redesign/tools/cards_from_app.py [path-to-app-repo]
+
+It reads the app repo read only, from `refs/remotes/origin/main` as it is on disk (no fetch, pull, checkout, stash or
+worktree), and writes `assets/cards.json`. Then run `build_index.py` again, so the page's "List as of" date matches.
+
+- **Cards:** `supabase/seed.sql`, the app's copy of the production card catalog, filtered as the app's Supported cards
+  page filters it (`src/lib/supportedCatalog.ts`): active cards only, and a card closed to new applicants is hidden only
+  when an open card carries its name.
+- **Each card's line:** from `src/components/meridian/cardCatalogCopy.ts`, as the page uses it. A rewards-only card, or
+  a card whose line does not begin with "Credits", shows "Rewards only"; a line that begins "Credits" shows "Credits
+  tracked". Never more than the app's own line.
+- **A card not on the list** gets the page's own words: "No card matches “…” yet. Coverage grows issuer by issuer,
+  depth first."
+- **The date** is the date of the app commit it read, shown as "List as of …".
+
+**When the catalog changes:** the app regenerates `supabase/seed.sql` from production after any migration that changes
+catalog data (its own rule). So when `seed.sql` or `cardCatalogCopy.ts` changes on the app's main, run the two scripts
+above and publish the change, on Ben's token. The script prints how many cards it read and listed, as a check.

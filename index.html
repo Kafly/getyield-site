@@ -1,634 +1,335 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-notify="off">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="impact-site-verification" value="97d4e8cb-73d1-4102-96f1-ebc616f4cbee">
-<title>Yield · fights for your money</title>
-<meta name="description" content="Your card credits expire quietly. Your bills climb without a notice. The price of what you just bought falls a week later. Yield watches all of it and hands you the move while it still pays.">
-<meta name="theme-color" content="#0B0908">
+<title>Yield: more from the cards you already have</title>
+<meta name="description" content="Yield reads your credit cards and shows you what came back, what is still open, and what to do next. Coming to iPhone.">
+<meta name="theme-color" content="#d6f0ff">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/assets/yield-icon.png">
-<meta property="og:title" content="Yield · fights for your money">
-<meta property="og:description" content="Card credits, refund windows, creeping bills and the wrong card at checkout. Yield watches all of it and hands you the move while it still pays.">
+<meta property="og:title" content="Yield: more from the cards you already have">
+<meta property="og:description" content="Yield reads your credit cards and shows you what came back, what is still open, and what to do next.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getyield.io">
 <meta property="og:image" content="https://getyield.io/assets/yield-icon.png">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Schibsted+Grotesk:wght@400..800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="/assets/yield.css">
-<style>
-/* ── homepage composition ───────────────────────────────────── */
-header{padding:118px 0 88px;position:relative;overflow:hidden}
-.halo{position:absolute;width:1080px;height:1080px;right:-300px;top:-320px;
-  background:radial-gradient(circle,rgba(201,162,39,.14),transparent 60%);pointer-events:none}
-.halo2{position:absolute;width:760px;height:760px;left:-360px;bottom:-420px;
-  background:radial-gradient(circle,rgba(201,162,39,.06),transparent 64%);pointer-events:none}
-.hero{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,5vw,68px);
-  align-items:center;position:relative}
-.hero h1{font-size:clamp(42px,5.9vw,76px)}
-.hero .lede{font-size:20px;color:var(--grey);max-width:47ch;margin-top:24px;line-height:1.6}
-.hero .lede b{color:var(--bone);font-weight:600}
-.tagline{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--hair);
-  padding:7px 15px;border-radius:999px;margin-bottom:26px;background:rgba(201,162,39,.07)}
-.tagline .dot{width:6px;height:6px;border-radius:50%;background:var(--green);
-  box-shadow:0 0 10px var(--green);animation:pulse 2.6s var(--ease-soft) infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.tagline span{font-family:var(--mono);font-size:10px;letter-spacing:.15em;
-  text-transform:uppercase;color:var(--gold-l);font-weight:500}
-.trust-strip{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--hair-n)}
-.trust-strip div{font-size:13px;color:var(--muted);max-width:20ch;line-height:1.45}
-.trust-strip b{color:var(--gold-l);font-weight:600;display:block;font-size:13.5px;margin-bottom:2px}
-@media(max-width:960px){.hero{grid-template-columns:1fr}header{padding:104px 0 60px}}
-@media(max-width:560px){
-  .tagline .seg{display:none}
-  .tagline span{font-size:9px;letter-spacing:.12em}
-  .trust-strip{gap:18px}
-  .trust-strip div{max-width:none;flex:1 1 100%}
-}
-
-/* Section level colour, used semantically and sparingly: red where money
-   is leaving, green where it has landed, gold for the brand close. */
-#problem{background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,77,77,.055),transparent 68%)}
-#trust{background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(0,232,122,.05),transparent 68%)}
-#all{background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(201,162,39,.055),transparent 70%)}
-
-.leak-list > div{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
-  padding:18px 0;border-bottom:1px solid var(--hair-n)}
-.leak-list .w{font-size:16.5px;color:var(--grey);line-height:1.45}
-.leak-list .w b{color:var(--bone);font-weight:600}
-.leak-total{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
-  flex-wrap:wrap;padding-top:26px}
-
-.why-col{padding:26px 0;border-top:1px solid var(--hair)}
-.why-col .n{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:14px}
-.why-col h4{margin-bottom:10px}
-.why-col p{color:var(--grey);font-size:15.5px;line-height:1.55}
-
-.step-card{position:relative;overflow:hidden}
-.step-card .num{display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:10px;margin-bottom:16px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold-l);
-  background:linear-gradient(165deg,rgba(201,162,39,.18),rgba(201,162,39,.05));
-  border:1px solid var(--hair);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-.step-card .glow{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle 130px at 88% -6%,rgba(201,162,39,.11),transparent 70%)}
-.step-card h4{margin-bottom:10px;position:relative}
-.step-card p{color:var(--grey);font-size:15.5px;position:relative}
-
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,84px);align-items:center;
-  padding:clamp(58px,7vw,96px) 0;border-top:1px solid var(--hair-n)}
-.feat.rev .txt{order:2}
-.feat .txt .lab{display:block;margin-bottom:16px}
-.feat .txt p{color:var(--grey);font-size:17.5px;margin-top:18px;max-width:45ch;line-height:1.6}
-.feat .note{margin-top:26px;padding:14px 18px;border-radius:var(--r-sm);
-  background:rgba(201,162,39,.05);border:1px solid var(--hair);font-size:14px;color:var(--grey)}
-.feat .note b{color:var(--gold-l);font-weight:600}
-@media(max-width:960px){.feat{grid-template-columns:1fr}.feat.rev .txt{order:0}}
-
-.day{display:grid;grid-template-columns:100px 1fr;max-width:840px;margin:0 auto}
-.day-time{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--gold);
-  padding:22px 0;text-transform:uppercase}
-.day-item{padding:22px 0 22px 28px;border-left:1px solid var(--hair-n);position:relative}
-.day-item::before{content:"";position:absolute;left:-4.5px;top:29px;width:8px;height:8px;
-  border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--ground)}
-.day-item.q::before{background:var(--faint)}
-.day-item.g::before{background:var(--green);box-shadow:0 0 0 4px var(--ground),0 0 12px var(--green)}
-.day-item h4{font-size:17px;margin-bottom:5px}
-.day-item p{color:var(--muted);font-size:14.5px}
-@media(max-width:620px){.day{grid-template-columns:72px 1fr}}
-
-.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
-
-.not-grid{grid-template-columns:repeat(2,1fr)}
-@media(max-width:820px){.not-grid{grid-template-columns:1fr}}
-.faq{max-width:860px;margin:0 auto}
-details{border-bottom:1px solid var(--hair-n)}
-details summary{cursor:pointer;list-style:none;padding:22px 0;display:flex;justify-content:space-between;
-  align-items:center;gap:20px;font-size:18px;font-weight:600;color:var(--bone);transition:color .22s}
-details summary::-webkit-details-marker{display:none}
-details summary:hover{color:var(--gold-l)}
-details summary .plus{font-family:var(--mono);color:var(--gold);flex:none;
-  transition:transform .35s var(--ease)}
-details[open] summary .plus{transform:rotate(45deg)}
-details .ans{padding:0 0 24px;color:var(--grey);font-size:16px;max-width:74ch;line-height:1.65}
-
-.purpose{text-align:center;background:radial-gradient(ellipse 62% 54% at 50% 36%,rgba(201,162,39,.13),transparent 70%)}
-.purpose h2{font-size:clamp(36px,5.8vw,78px);line-height:1.0;letter-spacing:-.038em}
-.purpose p{color:var(--grey);font-size:18.5px;max-width:58ch;margin:28px auto 0;line-height:1.65}
-.purpose .mark-lg{height:64px;width:auto;margin:0 auto 32px;
-  filter:drop-shadow(0 8px 26px rgba(201,162,39,.45))}
-</style>
+<link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('moving');setTimeout(function(){if(!window.__yd)d.classList.remove('moving')},4000)}})(document.documentElement)</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-
-<nav>
-  <div class="nav-in">
-    <a href="/" class="mark" aria-label="Yield home">
-      <img src="/assets/yield-mark.png" alt="">
-      <span class="wm">yield</span>
-    </a>
-    <div class="nav-links">
-      <a href="#problem">The problem</a><a href="#work">The work</a><a href="#all">Everything</a>
-      <a href="#trust">Trust</a><a href="#not">Clarity</a><a href="#purpose">Purpose</a>
-    </div>
-    <a class="btn sm" href="#" onclick="soon(event)">Get the app</a>
+<a class="skip" href="#choose">Skip to the examples</a>
+<header class="hero" id="top"><div class="wrap">
+ <div class="bar">
+  <a class="lock" href="/" aria-label="Yield, home"><img src="/assets/y-tile-64.png" width="30" height="30" alt=""><svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="8 58 419 199" aria-hidden="true" focusable="false"><path fill="currentColor" d="M 103.5 139 C 106.4 131.2 109.4 125.4 112.5 121.6 C 115.5 117.7 119.1 115.8 123.1 115.8 C 125.6 115.8 127.6 116.6 129 118.2 C 130.4 119.7 131.1 121.8 131.1 124.3 C 131.1 127.8 129.9 130.9 127.4 133.6 C 124.9 136.4 121.5 138.8 117.3 140.9 C 115 141.9 113 142.9 111.2 144.1 C 109.4 145.2 107.7 146.6 106.2 148.3 C 104.6 149.9 103.2 152 101.9 154.5 C 100.5 157 99.2 160.1 97.8 163.7 L 76.7 220.7 C 73.7 229 70.3 235.7 66.5 240.7 C 62.6 245.8 58.1 249.5 52.8 251.8 C 47.6 254 41.5 255.2 34.5 255.2 C 26.5 255.2 20.5 254.1 16.4 251.9 C 12.3 249.7 10.2 246.8 10.2 243.4 C 10.2 241 11 239 12.6 237.4 C 14.1 235.8 16.1 234.9 18.6 234.9 C 20.5 234.9 22.3 235.5 24 236.6 C 25.7 237.7 27.3 239.1 28.9 240.8 C 30.6 242.4 32.2 244.1 33.8 245.7 C 35.5 247.4 37.2 248.8 39 249.9 C 40.7 251 42.6 251.6 44.6 251.6 C 47.2 251.6 49.6 250.8 51.8 249.4 C 53.9 247.9 55.8 246 57.3 243.6 C 58.9 241.3 60.1 238.7 61 235.9 C 61.8 233.1 62.2 230.3 62.2 227.6 C 62.2 226.1 62.1 223.2 61.8 218.6 C 61.4 214.1 61 208.7 60.5 202.3 C 60.1 196 59.5 189.3 59 182.3 C 58.4 175.3 57.8 168.6 57.2 162 C 56.7 155.5 56.1 149.8 55.7 144.9 C 55.3 140 55 136.6 54.7 134.6 C 54.5 132 54.1 130.1 53.6 129 C 53 127.9 52.3 127.4 51.3 127.4 C 50.1 127.4 48.9 128 47.8 129.2 C 46.6 130.3 45.2 132.4 43.7 135.2 C 43.4 135.6 43.2 136 43 136.2 C 42.8 136.3 42.6 136.4 42.3 136.3 C 42.1 136.3 41.9 136.1 41.8 135.8 C 41.7 135.5 41.8 135.1 42 134.7 C 43.9 130.7 46.1 127.2 48.7 124.5 C 51.3 121.7 54.2 119.6 57.2 118.1 C 60.3 116.6 63.4 115.9 66.7 115.9 C 69.8 115.9 72.2 116.8 73.9 118.6 C 75.6 120.4 76.6 123.1 76.9 126.8 C 77.1 128.7 77.3 131.9 77.6 136.4 C 77.9 140.8 78.2 145.9 78.6 151.8 C 79.1 157.6 79.5 163.6 79.9 169.9 C 80.3 176.1 80.7 182 81.1 187.7 C 81.6 193.4 81.9 198.2 82.2 202.2 L 80.8 202.4 Z M 103.5 139 M 153.8 183.5 C 151.9 189.2 151.3 193.1 151.8 195.1 C 152.3 197 153.3 198 155 198 C 156.4 198 157.9 197.5 159.6 196.3 C 161.2 195.1 163.3 193 165.8 189.9 C 166.2 189.4 166.5 189 166.7 188.8 C 166.9 188.6 167.2 188.6 167.4 188.7 C 167.7 188.7 167.8 188.9 167.8 189.4 C 167.8 189.8 167.6 190.3 167.2 191.1 C 164.5 196 160.8 199.9 156.1 202.9 C 151.4 205.9 145.7 207.4 139 207.4 C 135.1 207.4 132.2 206.7 130.2 205.3 C 128.3 203.8 127.3 201.6 127.1 198.6 C 127 195.7 127.6 192 129.1 187.5 L 144.1 141.4 C 145.9 135.9 146.6 132.1 146.3 130.1 C 146 128 145 127 143.2 127 C 141.9 127 140.4 127.6 138.6 128.7 C 136.8 129.9 134.5 132.1 131.5 135.5 C 131.2 135.9 130.9 136.2 130.7 136.3 C 130.4 136.5 130.2 136.5 129.9 136.5 C 129.7 136.4 129.6 136.2 129.6 135.9 C 129.7 135.6 129.8 135.3 130.1 134.9 C 133.8 129 138.1 124.4 143.1 120.9 C 148.1 117.5 153.3 115.8 158.7 115.8 C 162.1 115.8 164.8 116.5 166.9 118.1 C 168.9 119.6 170.1 122 170.5 125.1 C 171 128.2 170.4 132.2 168.8 137.1 Z M 162.3 103.2 C 159 103.2 156.4 102.3 154.6 100.6 C 152.8 98.9 151.9 96.7 151.9 94 C 151.9 91.4 152.7 88.6 154.3 85.7 C 155.9 82.9 158 80.4 160.7 78.4 C 163.4 76.4 166.4 75.4 169.8 75.4 C 173.7 75.4 176.6 76.3 178.3 78 C 180 79.7 180.9 81.9 180.9 84.5 C 180.9 87.6 180.1 90.5 178.6 93.4 C 177.1 96.3 174.9 98.6 172.2 100.4 C 169.4 102.3 166.1 103.2 162.3 103.2 Z M 162.3 103.2 M 188.3 163.5 C 188.3 163.5 189.5 163.1 191.9 162.3 C 194.3 161.5 197.4 160.4 201.3 159.1 C 205.1 157.7 209.1 156.3 213.3 154.9 C 217.5 153.4 221.5 152.1 225.2 150.8 C 228.9 149.6 231.8 148.6 233.9 147.9 L 231.5 150 C 232.3 148.1 232.9 145.8 233.5 142.9 C 234 140.1 234.3 136.7 234.3 132.8 C 234.4 128.3 233.7 124.7 232.4 122 C 231 119.2 229.1 117.9 226.7 117.9 C 224.1 117.9 221.4 118.9 218.7 121 C 216.1 123 213.6 126 211.2 129.9 C 208.8 133.8 206.8 138.5 204.9 144.1 C 203.1 149.6 201.8 155.8 200.8 162.7 C 199.4 173 200.4 180.9 203.7 186.4 C 207 192 212.3 194.7 219.8 194.7 C 223.5 194.7 227.1 194 230.4 192.4 C 233.8 190.9 236.9 188.5 239.8 185.4 C 242.7 182.2 245.2 178.3 247.5 173.5 C 247.8 173 248.1 172.7 248.3 172.5 C 248.6 172.3 248.8 172.2 249.1 172.3 C 249.4 172.3 249.6 172.5 249.7 172.9 C 249.8 173.3 249.8 173.7 249.5 174.3 C 246.7 181.3 243.1 187.3 238.8 192.2 C 234.4 197.1 229.3 200.9 223.5 203.5 C 217.7 206.1 211.2 207.4 204 207.4 C 197.4 207.4 191.7 205.9 187.1 203 C 182.5 200 179.1 195.7 177.1 189.9 C 175.1 184.2 174.6 177.1 175.6 168.8 C 176.6 161.4 178.6 154.5 181.6 148 C 184.7 141.5 188.6 135.9 193.2 130.9 C 197.9 126 203.2 122.2 209.1 119.4 C 215 116.6 221.2 115.2 227.7 115.2 C 233.4 115.2 238.1 116.3 241.8 118.6 C 245.5 120.8 248.2 123.8 250 127.4 C 251.7 131 252.6 135 252.4 139.2 C 252.4 140 252.6 140.6 253 141.1 C 253.4 141.5 254.1 141.8 255.2 141.8 C 255.7 141.8 256 141.9 256.2 142 C 256.4 142.2 256.5 142.4 256.5 142.6 C 256.6 142.8 256.5 143.1 256.3 143.3 C 256.1 143.5 255.8 143.7 255.2 143.9 C 254.2 144.2 251.9 144.9 248.3 146.1 C 244.6 147.2 240.3 148.6 235.3 150.3 C 230.3 152 225.1 153.7 219.7 155.4 C 214.3 157.2 209.3 158.9 204.6 160.4 C 199.9 162 196.1 163.2 193.2 164.2 C 190.3 165.2 188.9 165.7 188.9 165.7 Z M 188.3 163.5 M 315.7 60 C 320.6 60 324.1 60.8 326.4 62.6 C 328.7 64.3 329.9 66.4 329.9 68.8 C 329.9 70.9 329.2 72.7 327.7 74.1 C 326.2 75.5 324.1 76.2 321.5 76.2 C 319.6 76.2 317.7 75.8 315.7 75 C 313.7 74.2 311.8 73.3 309.8 72.2 C 307.9 71.2 306 70.3 304.3 69.5 C 302.5 68.7 300.9 68.3 299.5 68.3 C 298.2 68.3 296.9 68.8 295.8 69.7 C 294.6 70.6 293.6 71.8 292.9 73.2 C 292.2 74.7 291.8 76.2 291.8 77.8 C 291.8 79.4 292.3 81 293.2 82.5 C 294.1 84 295.2 85.7 296.5 87.4 C 297.8 89.1 298.9 91.1 300 93.4 C 301 95.6 301.7 98.2 301.9 101.2 C 302.2 104.2 301.8 107.7 300.7 111.8 L 279.9 183.4 C 278.2 189.3 277.6 193.2 278 195.1 C 278.4 197.1 279.5 198 281.2 198 C 282.6 198 284.2 197.4 285.9 196.3 C 287.5 195.1 289.6 193 292.1 189.9 C 292.5 189.3 292.8 188.9 293 188.7 C 293.2 188.6 293.4 188.5 293.7 188.6 C 294 188.6 294.1 188.9 294.1 189.3 C 294.1 189.7 293.9 190.3 293.5 191 C 291.7 194.3 289.5 197.1 286.7 199.6 C 284 202.1 280.9 204 277.3 205.4 C 273.8 206.7 269.9 207.4 265.8 207.4 C 261.9 207.4 259 206.7 257 205.2 C 255.1 203.7 254 201.4 253.7 198.5 C 253.5 195.5 254 191.9 255.2 187.5 L 285.1 84.1 C 287.5 75.7 291.3 69.6 296.4 65.7 C 301.5 61.9 308 60 315.7 60 Z M 315.7 60 M 375.5 127.4 L 368.1 127.8 C 368.7 125.1 368.6 122.9 367.7 121 C 366.8 119.1 364.6 118.1 361 118.1 C 357.6 118.1 354.2 119.4 350.7 122 C 347.3 124.6 344 128.1 340.8 132.5 C 337.7 136.9 334.9 141.9 332.4 147.3 C 329.8 152.8 327.8 158.5 326.1 164.3 C 324.5 170.1 323.5 175.8 323.1 181.2 C 322.5 188 322.8 192.7 324.3 195.4 C 325.8 198.1 327.8 199.5 330.3 199.5 C 332 199.5 334.1 198.6 336.6 196.7 C 339.2 194.9 341.8 192.2 344.6 188.7 C 347.4 185.1 350.1 180.8 352.7 175.7 C 355.4 170.5 357.6 164.7 359.5 158.2 L 380.3 84.3 C 382.7 75.8 386.4 69.7 391.4 65.8 C 396.5 61.9 403.1 60 411.2 60 C 415.9 60 419.5 60.8 421.8 62.6 C 424.2 64.3 425.4 66.4 425.4 68.8 C 425.4 70.9 424.7 72.7 423.3 74.1 C 421.8 75.5 419.8 76.2 417.1 76.2 C 415.2 76.2 413.3 75.8 411.4 74.9 C 409.4 74.1 407.5 73.1 405.6 72 C 403.7 70.9 401.9 69.9 400.1 69.1 C 398.4 68.2 396.8 67.8 395.4 67.8 C 393.5 67.8 391.8 68.7 390.3 70.3 C 388.7 71.9 387.9 74.1 387.9 76.7 C 387.9 78.3 388.3 79.8 389.3 81.2 C 390.2 82.6 391.3 84.1 392.5 85.7 C 393.8 87.3 395 89.2 396 91.3 C 397 93.4 397.7 95.9 398 98.7 C 398.3 101.5 397.9 104.9 396.8 108.9 L 375.6 184.2 C 374.2 189.5 373.6 193.1 373.8 195.1 C 374.1 197.1 375.2 198.1 377.1 198.1 C 378.5 198.1 380 197.5 381.7 196.3 C 383.3 195.2 385.3 193 387.8 189.9 C 388.2 189.4 388.6 189 388.8 188.8 C 389 188.7 389.2 188.6 389.4 188.7 C 389.7 188.7 389.8 189 389.8 189.4 C 389.8 189.8 389.6 190.4 389.2 191.1 C 387.4 194.4 385.2 197.2 382.5 199.7 C 379.8 202.1 376.8 204 373.4 205.4 C 370 206.7 366.3 207.4 362.3 207.4 C 358 207.4 354.8 206.5 352.9 204.7 C 350.9 202.9 349.9 200.4 349.9 197.1 C 349.9 195.5 350.1 193.6 350.4 191.4 C 350.8 189.3 351.4 186.5 352.3 183.1 C 353.2 179.7 354.4 175.4 355.9 170.3 L 357.8 170.6 C 354.4 178.4 350.6 185 346.4 190.5 C 342.1 196 337.6 200.2 332.8 203.1 C 328.1 206 323.1 207.4 318.1 207.4 C 313.9 207.4 310.3 206.4 307.2 204.4 C 304.1 202.5 301.8 199.4 300.3 195.3 C 298.8 191.3 298.3 186.1 298.8 179.9 C 299.3 172.3 301.3 164.7 304.7 157.2 C 308.1 149.6 312.6 142.7 318.2 136.4 C 323.7 130.2 330 125.2 337 121.4 C 344 117.6 351.3 115.7 358.9 115.7 C 363.1 115.7 366.5 116.2 368.9 117.2 C 371.4 118.2 373.2 119.6 374.2 121.4 C 375.2 123.1 375.6 125.1 375.5 127.4 Z M 375.5 127.4"/></svg></a>
+  <nav class="nav" aria-label="On this page"><a href="#choose">See it work</a><a href="#cards">Your cards</a><a href="#questions">Questions</a></nav>
+  <span class="soon sm off-only"><i></i>Coming to iPhone</span>
+  <a class="btn sm on-only" href="#notify">Notify me</a>
+ </div>
+ <div class="hgrid">
+  <div class="copy">
+   <h1>More from the cards you already have. <em>Less for you to remember.</em></h1>
+   <p class="sub">Yield reads your credit cards and shows you what came back and what to do next.</p>
   </div>
-</nav>
-
-<!-- ══ HERO ══ -->
-<header>
-  <div class="halo"></div><div class="halo2"></div>
-  <div class="wrap">
-    <div class="hero">
-      <div class="rv">
-        <div class="tagline"><i class="dot"></i><span>7 items on watch · 3 windows open<span class="seg"> · 2 bills flagged</span></span></div>
-        <h1>Yield fights for your money.</h1>
-        <p class="lede">The price fell after you bought it. The credit expires Friday. The bill went up nineteen dollars and nobody sent a notice. <b>Yield sees all three, and hands you the move while it still pays.</b></p>
-        <div class="flexrow mt32">
-          <a class="btn" href="#" onclick="soon(event)">Get the app</a>
-          <a class="btn ghost" href="#work">Watch it work</a>
-        </div>
-        <div class="trust-strip">
-          <div><b>Read only</b>Yield never sees your login and cannot move money</div>
-          <div><b>18 cards</b>Across six issuers, every benefit on its own clock</div>
-          <div><b>Nothing sold</b>Not to advertisers, not to brokers</div>
-        </div>
-      </div>
-      <div class="rv" style="transition-delay:.14s">
-        <div class="demo">
-          <div class="stage">
-            <div class="device"><div class="screen"><div class="notch"></div>
-              <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-              <div class="scr" data-demo="home"></div>
-            </div></div>
-          </div>
-          <div class="reflect"></div>
-          <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-        </div>
-      </div>
+  <div class="hdemo demo hero-demo" id="hero-demo" data-n="4" data-at="4" data-fresh data-durs="0,2600,2900,3000" role="group" aria-label="A card, in four steps">
+   <div class="hstage">
+    <div class="cardpos" aria-hidden="true"><div class="scene"><div class="cshadow"></div>
+     <div class="card3d"><i class="slab" style="--k:12"></i><i class="slab" style="--k:11"></i><i class="slab" style="--k:10"></i><i class="slab" style="--k:9"></i><i class="slab" style="--k:8"></i><i class="slab" style="--k:7"></i><i class="slab" style="--k:6"></i><i class="slab" style="--k:5"></i><i class="slab" style="--k:4"></i><i class="slab" style="--k:3"></i><i class="slab" style="--k:2"></i><i class="slab" style="--k:1"></i><div class="face"><div class="top"><span class="kind">Your travel card</span><span class="chip"></span></div>
+      <div class="bot"><span class="lab">Back this year</span><div class="figs"><span class="fig word" data-upto="2">Unknown</span><span class="fig" data-step="3"><sup>$</sup><span data-tally="180,290,410" data-tally-ms="80,400,720">410</span><small>of $695</small></span></div><span class="meter"><i></i></span></div></div><div class="wall"></div></div>
+    </div></div>
+    <div class="foldpos" aria-hidden="true">
+     <div class="fold" data-upto="1"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="86" height="108" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-2 100 236) translate(100 236) scale(1.025 0.95) translate(-100 -236)"><g class="ear el" style="--e:68.0deg"><g transform="rotate(-140 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-68.0deg"><g transform="rotate(140 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r32g-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r32c-1"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r32c-1)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r32g-1)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72" cy="138.9" rx="13.7" ry="19.4" fill="#1b1217"/><circle cx="67.6" cy="131.2" r="3.6" fill="#ffffff"/><ellipse cx="128" cy="138.9" rx="13.7" ry="19.4" fill="#1b1217"/><circle cx="123.6" cy="131.2" r="3.6" fill="#ffffff"/></g><path d="M60 112 Q72 104.3 84 100.8" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 112 Q128 104.3 116 100.8" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M86 173 q3.5 -4.6 7 0 t7 0 t7 0 t7 0" fill="none" stroke="#1b1217" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 160 Q36 163 54 152" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="54" cy="152" r="4.4" fill="#2a1d24"/><path d="M162 160 Q164 163 146 152" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="146" cy="152" r="4.4" fill="#2a1d24"/><rect x="159" y="205.8" width="26" height="16.4" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(34 172 214)"/><rect x="21" y="211.8" width="26" height="16.4" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-26 34 220)"/><rect x="168" y="178.4" width="24" height="15.1" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(58 180 186)"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+     <div class="fold" data-step="2" data-upto="2"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="86" height="108" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-3 100 236) translate(100 236) scale(0.96 1.08) translate(-100 -236)"><g class="ear el" style="--e:-32.0deg"><g transform="rotate(-40 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:32.0deg"><g transform="rotate(40 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r36g-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r36c-2"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r36c-2)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r36g-2)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72" cy="138" rx="13.9" ry="23.2" fill="#1b1217"/><circle cx="67.6" cy="128.7" r="3.6" fill="#ffffff"/><ellipse cx="128" cy="138" rx="13.9" ry="23.2" fill="#1b1217"/><circle cx="123.6" cy="128.7" r="3.6" fill="#ffffff"/></g><path d="M60 100.2 Q72 96.7 84 100.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 100.2 Q128 96.7 116 100.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="100" cy="174" rx="8.4" ry="10.8" fill="#1b1217"/><path d="M38 160 Q13 168 8 162" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="8" cy="162" r="4.4" fill="#2a1d24"/><path d="M162 160 Q187 168 192 162" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="192" cy="162" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+     <div class="fold" data-step="3" data-upto="3"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="86" height="108" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-5 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-3.2deg"><g transform="rotate(-68.8 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:3.2deg"><g transform="rotate(68.8 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r311g-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r311c-3"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r311c-3)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r311g-3)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="69.5" cy="141.8" rx="13.4" ry="13.7" fill="#1b1217"/><circle cx="65.2" cy="136.3" r="3.6" fill="#ffffff"/><ellipse cx="125.5" cy="141.8" rx="13.4" ry="13.7" fill="#1b1217"/><circle cx="121.2" cy="136.3" r="3.6" fill="#ffffff"/></g><path d="M60 110.2 Q72 106.1 84 108.6" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 110.2 Q128 106.1 116 108.6" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="100" cy="174" rx="3.9" ry="5" fill="#1b1217"/><path d="M38 160 Q35 190 52 206" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><path d="M52 206 l6.6 6.2" stroke="#2a1d24" stroke-width="3.4" stroke-linecap="round"/><circle cx="52" cy="206" r="4.4" fill="#2a1d24"/><path d="M162 160 Q178 184 174 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="174" cy="194" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+     <div class="fold hop" data-step="4"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="86" height="108" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(0 100 236) translate(100 236) scale(0.975 1.05) translate(-100 -236)"><g class="ear el" style="--e:-28.8deg"><g transform="rotate(-43.2 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:28.8deg"><g transform="rotate(43.2 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r37g-4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r37c-4"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r37c-4)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r37g-4)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M59 142 Q72 125 85 142" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M115 142 Q128 125 141 142" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/></g><path d="M60 106.9 Q72 103.4 84 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 106.9 Q128 103.4 116 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M83.5 172 Q100 177 116.5 172 Q100 231 83.5 172 Z" fill="#1b1217" stroke="#1b1217" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 160 Q15 152 12 130" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="12" cy="130" r="4.4" fill="#2a1d24"/><path d="M162 160 Q185 152 188 130" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="188" cy="130" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
     </div>
+    <div class="pstack">
+     <div class="panel" data-upto="1"><div class="plabel"><span>The fee</span></div>
+      <p class="pbig">This card costs <b>$695</b> a year.</p>
+      <p class="pline">What has come back so far: Unknown.</p></div>
+     <div class="panel" data-step="2" data-upto="2"><div class="plabel"><span>What it came with</span></div>
+      <div class="row"><b>Airline fees</b><span>$200 a year</span></div><div class="row"><b>Dining</b><span>$10 a month</span></div>
+      <div class="row"><b>Rides</b><span>$120 a year</span></div><div class="row"><b>Hotel</b><span>$100 a year</span></div>
+      <p class="pfoot">Four credits, already part of the fee.</p></div>
+     <div class="panel" data-step="3" data-upto="3"><div class="plabel"><span>Where you stand</span></div>
+      <div class="row"><b>Airline fees</b><span>$180 back<i class="tag open">$20 left</i></span></div><div class="row"><b>Dining</b><span>$110 back<i class="tag open">$10 left</i></span></div>
+      <div class="row"><b>Rides</b><span>$120 back<i class="tag ok">All back</i></span></div><div class="row"><b>Hotel</b><span>$0 back<i class="tag open">$100 left</i></span></div>
+      <div class="total"><span>Back this year</span><b>$410</b></div></div>
+     <div class="panel" data-step="4"><div class="plabel"><span>Your next step</span></div>
+      <p class="pbig">Use the <b>$100</b> hotel credit.</p>
+      <p class="pline">It closes Dec 31. You book the stay. Yield counts it when it posts.</p>
+      <span class="appbtn drawn"><em>In the app</em>Ways to use it</span>
+      <p class="pfoot">$410 back this year. $130 ready to use.</p></div>
+    </div>
+   </div>
+   <div class="hsteps"><button class="seg s1" data-go="1" aria-label="Step 1 of 4: The fee"><i></i>The fee</button><button class="seg s2" data-go="2" aria-label="Step 2 of 4: What it came with"><i></i>What it came with</button><button class="seg s3" data-go="3" aria-label="Step 3 of 4: Where you stand"><i></i>Where you stand</button><button class="seg s4" data-go="4" aria-label="Step 4 of 4: Your next step"><i></i>Your next step</button></div>
+   <div class="hctrl"><button class="rp" data-replay>Replay</button></div>
   </div>
-</header>
-
-<!-- ══ PROBLEM ══ -->
-<section class="sec sec-gold" id="problem">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">The problem</span>
-      <h2>Money leaves quietly. That is the design.</h2>
-      <p>An unused credit is profit. A quiet price increase is margin. A refund window that closes is a refund nobody had to pay. <b>Every one of these is somebody's plan, and none of them are yours.</b></p>
-    </div>
-    <div class="leak-list" data-stagger="300">
-      <div><div class="w">The hotel credit that expired in December. <b>Nobody sent a reminder.</b></div><div class="mv md r">$300</div></div>
-      <div><div class="w">The internet bill that climbed at renewal. <b>No announcement, no email.</b></div><div class="mv md r">$240</div></div>
-      <div><div class="w">The price that fell nine days after you bought it. <b>The window was still open.</b></div><div class="mv md r">$71</div></div>
-      <div><div class="w">The streaming bill one of your cards already covers. <b>Charged to the wrong one.</b></div><div class="mv md r">$84</div></div>
-      <div><div class="w">Groceries on the 1x card while the 4x sat in your wallet. <b>Every single week.</b></div><div class="mv md r">$188</div></div>
-    </div>
-    <div class="leak-total rv">
-      <span class="lab">One year, one household, nothing unusual</span>
-      <span class="mv xl r" data-count="883" data-pre="$" data-delay="1500">$0</span>
-    </div>
-    <p class="lab sm mt16">Illustrative figures from a simulated Yield account</p>
+  <div class="cta">
+   <span class="soon off-only"><i></i>Coming to iPhone.</span>
+   <a class="btn on-only" href="#notify">Notify me <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+   <p class="paid"><b>Yield is a paid app.</b></p>
   </div>
-</section>
+  <p class="note">A sample card with sample figures. Yours depend on your cards.</p>
+ </div>
+</div></header>
 
-<!-- ══ WHY ══ -->
-<section class="sec sec-hair">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Why it works</span>
-      <h2>Nobody on the other side is being careless.</h2>
-      <p>Every one of these systems is working exactly as intended. The friction is the product.</p>
-    </div>
-    <div class="grid-3">
-      <div class="why-col rv"><div class="n">01</div><h4>Your issuer will not remind you</h4>
-        <p>A credit that expires unused is margin that never had to be paid out. There is no department whose job is to make sure you spend it. There is a department whose job is to make sure you keep paying the fee.</p></div>
-      <div class="why-col rv" style="transition-delay:.09s"><div class="n">02</div><h4>The refund window is quiet on purpose</h4>
-        <p>Most large retailers will refund a price difference inside a set window. Almost nobody asks, because almost nobody is still watching the price of something they already own.</p></div>
-      <div class="why-col rv" style="transition-delay:.18s"><div class="n">03</div><h4>Your bills rise on a schedule</h4>
-        <p>Introductory rates end. Renewal premiums step up. The increase arrives inside a line item you stopped reading eleven months ago, and it compounds every year you do not challenge it.</p></div>
-    </div>
+<main>
+<section class="choose" id="choose" aria-labelledby="choose-h"><div class="wrap">
+ <h2 id="choose-h">Which of these <em>sounds familiar?</em></h2>
+ <p class="lede">Pick one and watch it get sorted.</p>
+ <ul class="choices">
+  <li><a class="choice" href="#benefits" data-open="benefits-demo"><span class="fi" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="56" height="70" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-2 100 236) translate(100 236) scale(1.025 0.95) translate(-100 -236)"><g class="ear el" style="--e:68.0deg"><g transform="rotate(-140 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-68.0deg"><g transform="rotate(140 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r32g-5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r32c-5"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r32c-5)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r32g-5)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72" cy="138.9" rx="13.7" ry="19.4" fill="#1b1217"/><circle cx="67.6" cy="131.2" r="3.6" fill="#ffffff"/><ellipse cx="128" cy="138.9" rx="13.7" ry="19.4" fill="#1b1217"/><circle cx="123.6" cy="131.2" r="3.6" fill="#ffffff"/></g><path d="M60 112 Q72 104.3 84 100.8" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 112 Q128 104.3 116 100.8" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M86 173 q3.5 -4.6 7 0 t7 0 t7 0 t7 0" fill="none" stroke="#1b1217" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 160 Q36 163 54 152" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="54" cy="152" r="4.4" fill="#2a1d24"/><path d="M162 160 Q164 163 146 152" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="146" cy="152" r="4.4" fill="#2a1d24"/><rect x="159" y="205.8" width="26" height="16.4" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(34 172 214)"/><rect x="21" y="211.8" width="26" height="16.4" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-26 34 220)"/><rect x="168" y="178.4" width="24" height="15.1" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(58 180 186)"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></span>I pay for a card and forget its credits.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#price-drop" data-open="price-drop-demo"><span class="fi" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="56" height="70" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-3 100 236) translate(100 236) scale(0.96 1.08) translate(-100 -236)"><g class="ear el" style="--e:-32.0deg"><g transform="rotate(-40 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:32.0deg"><g transform="rotate(40 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r36g-6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r36c-6"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r36c-6)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r36g-6)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72" cy="138" rx="13.9" ry="23.2" fill="#1b1217"/><circle cx="67.6" cy="128.7" r="3.6" fill="#ffffff"/><ellipse cx="128" cy="138" rx="13.9" ry="23.2" fill="#1b1217"/><circle cx="123.6" cy="128.7" r="3.6" fill="#ffffff"/></g><path d="M60 100.2 Q72 96.7 84 100.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 100.2 Q128 96.7 116 100.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="100" cy="174" rx="8.4" ry="10.8" fill="#1b1217"/><path d="M38 160 Q13 168 8 162" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="8" cy="162" r="4.4" fill="#2a1d24"/><path d="M162 160 Q187 168 192 162" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="192" cy="162" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></span>I bought it, then the price dropped.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#bills" data-open="bills-demo"><span class="fi" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="56" height="70" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-5 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:27.2deg"><g transform="rotate(-99.2 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-27.2deg"><g transform="rotate(99.2 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r33g-7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r33c-7"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r33c-7)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r33g-7)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M56.2 138 A13.6 17.6 0 0 0 83.4 138 Z" fill="#1b1217"/><path d="M54.7 138 H84.9" stroke="#1b1217" stroke-width="4" stroke-linecap="round"/><circle cx="65.7" cy="144.2" r="2.8" fill="#ffffff"/><path d="M112.2 138 A13.6 17.6 0 0 0 139.4 138 Z" fill="#1b1217"/><path d="M110.7 138 H140.9" stroke="#1b1217" stroke-width="4" stroke-linecap="round"/><circle cx="121.7" cy="144.2" r="2.8" fill="#ffffff"/></g><path d="M60 113.3 Q72 114.6 84 116.7" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 113.3 Q128 114.6 116 116.7" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M91 172 Q100 171 109 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q69 186 120 198" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="120" cy="198" r="4.4" fill="#2a1d24"/><path d="M162 160 Q131 186 80 198" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="80" cy="198" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></span>A bill went up and I noticed late.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#which-card" data-open="which-card-demo"><span class="fi" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="56" height="70" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(7 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-9.6deg"><g transform="rotate(-62.4 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-20.4deg"><g transform="rotate(92.4 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r34g-8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r34c-8"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r34c-8)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r34g-8)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="75.4" cy="134.6" rx="13.5" ry="15.8" fill="#1b1217"/><circle cx="71" cy="128.3" r="3.6" fill="#ffffff"/><ellipse cx="131.4" cy="134.6" rx="13.5" ry="15.8" fill="#1b1217"/><circle cx="127" cy="128.3" r="3.6" fill="#ffffff"/></g><path d="M60 109.9 Q72 107 84 111.6" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 101.8 Q128 98.9 116 103.5" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M97.5 172 Q105 174 112.5 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q149 181 116 188" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="116" cy="188" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/><circle cx="156" cy="72" r="4" fill="#2a1d24"/><circle cx="166" cy="56" r="5.6" fill="#2a1d24"/><circle cx="178" cy="36" r="7.4" fill="#2a1d24"/></g></g></svg></span>I guess which card to use.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#plan" data-open="plan-demo"><span class="fi" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="56" height="70" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(3 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-16.0deg"><g transform="rotate(-56 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:16.0deg"><g transform="rotate(56 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r39g-9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r39c-9"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r39c-9)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r39g-9)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M60.1 134.7 A13.6 16.7 0 1 0 86.6 134.7 Z" fill="#1b1217"/><circle cx="69" cy="139.7" r="3.4" fill="#ffffff"/><path d="M116.1 134.7 A13.6 16.7 0 1 0 142.6 134.7 Z" fill="#1b1217"/><circle cx="125" cy="139.7" r="3.4" fill="#ffffff"/></g><path d="M60 111 Q72 111 84 111" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 111 Q128 111 116 111" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M90 172 Q102 181 114 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q183 143 184 112" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="184" cy="112" r="6" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></span>I carry a balance and want a plan.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#quiet" data-open="quiet-demo"><span class="fi" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="56" height="70" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(3 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-12.8deg"><g transform="rotate(-59.2 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:12.8deg"><g transform="rotate(59.2 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r313g-10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r313c-10"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r313c-10)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r313g-10)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72.9" cy="136" rx="13.6" ry="18.5" fill="#1b1217"/><circle cx="68.5" cy="128.6" r="3.6" fill="#ffffff"/><ellipse cx="128.9" cy="136" rx="13.6" ry="18.5" fill="#1b1217"/><circle cx="124.5" cy="128.6" r="3.6" fill="#ffffff"/></g><path d="M60 109.2 Q72 103.9 84 104.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 109.2 Q128 103.9 116 104.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M89.5 172 Q100 181 110.5 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q55 185 92 196" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="92" cy="196" r="4.4" fill="#2a1d24"/><path d="M162 160 Q145 185 108 196" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="108" cy="196" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></span>I only want to hear when something needs me.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+ </ul>
+</div></section>
+
+<section class="ch stage" id="benefits" aria-labelledby="benefits-h"><div class="wrap chg demo ch-demo" id="benefits-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,1900">
+ <div>
+  <h2 id="benefits-h">You paid the bag fee. <em>Did it count?</em></h2>
+  <p class="lede">Yield tells you when a charge counts toward one of your card's credits, and how much of that credit is left.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Dec 3. You pay.</span><div class="mini"><div class="r"><b>Bag fee</b><b>$30.00</b></div><small>On your travel card.</small></div></li>
+   <li class="st" data-step="2"><span class="when">Dec 5. It counts.</span><div class="mini"><b>It counts toward your airline credit.</b><small>Yield matched the charge to the credit.</small></div></li>
+   <li class="st end" data-step="3"><span class="when">Dec 8. It came back.</span></li>
+  </ol>
+ </div>
+ <div class="cside">
+  <div class="cstage" data-kmax="1.45" data-fold="corner">
+   <div class="obj" aria-hidden="true"><div class="cardbox"><div class="cshadow"></div><div class="scene">
+     <div class="card3d"><i class="slab" style="--k:12"></i><i class="slab" style="--k:11"></i><i class="slab" style="--k:10"></i><i class="slab" style="--k:9"></i><i class="slab" style="--k:8"></i><i class="slab" style="--k:7"></i><i class="slab" style="--k:6"></i><i class="slab" style="--k:5"></i><i class="slab" style="--k:4"></i><i class="slab" style="--k:3"></i><i class="slab" style="--k:2"></i><i class="slab" style="--k:1"></i><div class="face"><div class="top"><span class="kind">Your travel card</span><span class="chip"></span></div>
+      <div class="bot"><span class="lab">Back this year</span><div class="figs"><span class="fig" data-upto="2"><sup>$</sup>380<small>of $695</small></span><span class="fig" data-step="3"><sup>$</sup><span data-count="410" data-from="380">410</span><small>of $695</small></span></div><span class="meter"><i></i></span></div></div><div class="wall"></div></div></div></div></div>
+   <div class="cfold" data-step="1" data-upto="2" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(7 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-9.6deg"><g transform="rotate(-62.4 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-20.4deg"><g transform="rotate(92.4 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#ddd5da" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r324g-11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r324c-11"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r324c-11)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r324g-11)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="75.4" cy="134.6" rx="13.5" ry="15.8" fill="#1b1217"/><circle cx="71" cy="128.3" r="3.6" fill="#ffffff"/><ellipse cx="131.4" cy="134.6" rx="13.5" ry="15.8" fill="#1b1217"/><circle cx="127" cy="128.3" r="3.6" fill="#ffffff"/></g><path d="M60 109.9 Q72 107 84 111.6" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 101.8 Q128 98.9 116 103.5" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M97.5 172 Q105 174 112.5 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#1b1217" stroke-width="8" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#ddd5da" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="6.1000000000000005" fill="#1b1217"/><circle cx="26" cy="194" r="4.4" fill="#ddd5da"/><path d="M162 160 Q149 181 116 188" fill="none" stroke="#1b1217" stroke-width="8" stroke-linecap="round"/><path d="M162 160 Q149 181 116 188" fill="none" stroke="#ddd5da" stroke-width="4.6" stroke-linecap="round"/><circle cx="116" cy="188" r="6.1000000000000005" fill="#1b1217"/><circle cx="116" cy="188" r="4.4" fill="#ddd5da"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#e7bd94" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#e7bd94" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#e7bd94" stroke-width="2" transform="rotate(-6 35.2 223.6)"/><circle cx="156" cy="72" r="4" fill="#ddd5da"/><circle cx="166" cy="56" r="5.6" fill="#ddd5da"/><circle cx="178" cy="36" r="7.4" fill="#ddd5da"/></g></g></svg></div>
+   <div class="cpanel" data-step="3">
+    <div class="fold hop" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(0 100 236) translate(100 236) scale(0.975 1.05) translate(-100 -236)"><g class="ear el" style="--e:-28.8deg"><g transform="rotate(-43.2 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:28.8deg"><g transform="rotate(43.2 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#ddd5da" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r327g-12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r327c-12"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r327c-12)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r327g-12)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M59 142 Q72 125 85 142" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M115 142 Q128 125 141 142" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/></g><path d="M60 106.9 Q72 103.4 84 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 106.9 Q128 103.4 116 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M83.5 172 Q100 177 116.5 172 Q100 231 83.5 172 Z" fill="#1b1217" stroke="#1b1217" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 160 Q15 152 12 130" fill="none" stroke="#1b1217" stroke-width="8" stroke-linecap="round"/><path d="M38 160 Q15 152 12 130" fill="none" stroke="#ddd5da" stroke-width="4.6" stroke-linecap="round"/><circle cx="12" cy="130" r="6.1000000000000005" fill="#1b1217"/><circle cx="12" cy="130" r="4.4" fill="#ddd5da"/><path d="M162 160 Q185 152 188 130" fill="none" stroke="#1b1217" stroke-width="8" stroke-linecap="round"/><path d="M162 160 Q185 152 188 130" fill="none" stroke="#ddd5da" stroke-width="4.6" stroke-linecap="round"/><circle cx="188" cy="130" r="6.1000000000000005" fill="#1b1217"/><circle cx="188" cy="130" r="4.4" fill="#ddd5da"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#e7bd94" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#e7bd94" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#e7bd94" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+    <div class="panel"><div class="plabel"><span>Airline credit</span><span class="seal"><i><img src="/assets/y-gold-64.png" width="15" height="24" alt=""></i>Counted</span></div>
+     <p class="ah">Your <b>$30</b> bag fee counted.</p>
+     <div class="kvs"><div class="kv"><span>Back this year</span><b>$180 of $200</b></div><div class="kv"><span>Left to use</span><b>$20</b></div><div class="kv"><span>Closes</span><b>Dec 31</b></div></div>
+     <p class="fine">Your card issuer posted it Dec 8.</p>
+     <span class="appbtn drawn"><em>In the app</em>Ways to use it</span></div>
+   </div>
   </div>
-</section>
+  <p class="you" data-step="3"><b>You do the buying.</b> Yield counts it when it comes back.</p>
+  <div class="ctrl" role="group" aria-label="Steps: the bag fee"><button class="go" data-go="1" aria-label="Step 1 of 3: You pay"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: It counts"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: It came back"><span>3</span></button><button class="rp" data-replay aria-describedby="benefits-h">Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ START ══ -->
-<section class="sec sec-hair">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Getting started</span>
-      <h2>Three minutes, then it goes quiet.</h2>
-      <p>Only the first step needs you at a keyboard. Yield takes its own time over the second, and comes back once, when it needs a name for something you keep buying.</p>
-    </div>
-    <div class="grid-4">
-      <div class="tile step-card rv"><div class="glow"></div><div class="num">01</div><h4>Connect your cards</h4>
-        <p>Plaid carries the link across more than twelve thousand institutions. Yield finds your cards on it and loads every benefit they owe you, each with its own clock. The connection is read only, and Yield never sees your login.</p></div>
-      <div class="tile step-card rv" style="transition-delay:.07s"><div class="glow"></div><div class="num">02</div><h4>Yield learns what you buy on repeat</h4>
-        <p>You do nothing here. Reading your own purchases, Yield works out what you buy on a rhythm, and roughly how often. Nothing is watched yet. It waits until the habit is clear, so it asks you about the things you actually repurchase.</p></div>
-      <div class="tile step-card rv" style="transition-delay:.14s"><div class="glow"></div><div class="num">03</div><h4>Name the item, once</h4>
-        <p>Yield surfaces the pattern and asks for the exact thing. Forward the order email to your private address and the watch locks on by name, size and store. A transaction says where you spent. A receipt says what you bought.</p></div>
-      <div class="tile step-card rv" style="transition-delay:.21s"><div class="glow"></div><div class="num">04</div><h4>Then nothing, until it matters</h4>
-        <p>No daily digest. No streak to maintain. Yield speaks when a credit is about to die, when a price falls inside a window, when a bill creeps, and when a credit finally posts.</p></div>
-    </div>
+<section class="ch blush" id="price-drop" aria-labelledby="price-drop-h"><div class="wrap chg demo ch-demo" id="price-drop-demo" data-n="3" data-at="3" data-fresh data-durs="500,1600,1900">
+ <div>
+  <h2 id="price-drop-h">You bought it. <em>Then the price dropped.</em></h2>
+  <p class="lede">Forward the receipt or paste a link. If the price falls while the store's refund window is open, Yield shows what you can ask for back and writes the message.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Dec 2. You buy.</span><p class="cap">You forward the receipt.</p></li>
+   <li class="st" data-step="2"><span class="when">Dec 12. The price falls.</span><p class="cap">The store's refund window is open until Dec 16.</p></li>
+   <li class="st end" data-step="3"><span class="when">Your next step</span></li>
+  </ol>
+ </div>
+ <div class="cside">
+  <div class="cstage" data-kmax="1.5">
+   <div class="obj"><div class="rcpt big"><div>
+    <div class="rh"><b>RECEIPT</b></div><p class="rdt">Ordered Dec 2</p>
+    <hr>
+    <div class="r"><span>HEADPHONES</span><span class="prices"><span class="was">$248.00</span> <span class="nowp" data-step="2">$<span data-count="210.00" data-from="248.00" data-dec="2" data-delay="300">210.00</span></span></span></div>
+    <p class="rdt" data-step="2">Price on Dec 12: $210.00</p>
+    <hr data-step="2">
+    <div class="r diff" data-step="2"><span>DIFFERENCE</span><span>$<span data-count="38.00" data-from="0" data-dec="2" data-delay="450">38.00</span></span></div>
+   </div></div></div>
+   <div class="cfold" data-step="1" data-upto="2" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-3 100 236) translate(100 236) scale(0.96 1.08) translate(-100 -236)"><g class="ear el" style="--e:-32.0deg"><g transform="rotate(-40 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:32.0deg"><g transform="rotate(40 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r36g-13" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r36c-13"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r36c-13)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r36g-13)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72" cy="138" rx="13.9" ry="23.2" fill="#1b1217"/><circle cx="67.6" cy="128.7" r="3.6" fill="#ffffff"/><ellipse cx="128" cy="138" rx="13.9" ry="23.2" fill="#1b1217"/><circle cx="123.6" cy="128.7" r="3.6" fill="#ffffff"/></g><path d="M60 100.2 Q72 96.7 84 100.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 100.2 Q128 96.7 116 100.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><ellipse cx="100" cy="174" rx="8.4" ry="10.8" fill="#1b1217"/><path d="M38 160 Q13 168 8 162" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="8" cy="162" r="4.4" fill="#2a1d24"/><path d="M162 160 Q187 168 192 162" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="192" cy="162" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+   <div class="cpanel" data-step="3">
+    <div class="fold hop" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(3 100 236) translate(100 236) scale(0.975 1.05) translate(-100 -236)"><g class="ear el" style="--e:-32.0deg"><g transform="rotate(-40 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:32.0deg"><g transform="rotate(40 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r310g-14" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r310c-14"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r310c-14)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r310g-14)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72.9" cy="136.4" rx="13.7" ry="20.8" fill="#1b1217"/><circle cx="68.5" cy="128.1" r="3.6" fill="#ffffff"/><ellipse cx="128.9" cy="136.4" rx="13.7" ry="20.8" fill="#1b1217"/><circle cx="124.5" cy="128.1" r="3.6" fill="#ffffff"/></g><path d="M60 103.8 Q72 100.3 84 103.8" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 103.8 Q128 100.3 116 103.8" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M87.3 172 Q100 175.8 112.8 172 Q100 215.8 87.3 172 Z" fill="#1b1217" stroke="#1b1217" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 160 Q15 152 12 130" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="12" cy="130" r="4.4" fill="#2a1d24"/><path d="M162 160 Q185 152 188 130" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="188" cy="130" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+    <div class="panel"><div class="plabel"><span>Price drop</span><span>Ask by Dec 16</span></div>
+     <p class="ah"><b>$38.00</b> to ask back.</p>
+     <div class="msg"><span class="mlab">Your message</span><span data-copy-src>Hello. I ordered the headphones on December 2, and paid $248.00. The same item is listed at $210.00 on the store's site today. Under the store's price match policy, could you adjust my price to $210.00 and refund the $38.00 difference? Thank you.</span><br><button type="button" class="appbtn fill" data-copy>Copy the message</button><span class="copied" role="status" aria-live="polite"></span></div></div>
+   </div>
   </div>
-</section>
+  <p class="you" data-step="3"><b>You send it. The store decides.</b> Yield keeps it marked as asked until the refund posts.</p>
+  <div class="ctrl" role="group" aria-label="Steps: the price drop"><button class="go" data-go="1" aria-label="Step 1 of 3: You buy"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: The price falls"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Your next step"><span>3</span></button><button class="rp" data-replay aria-describedby="price-drop-h">Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ THE WORK ══ -->
-<section class="sec sec-gold" id="work">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">The work</span>
-      <h2>Five fights, running in the background.</h2>
-      <p>Each one reads your own data. Each one ends with a move you make, and a result Yield counts only once the money actually lands.</p>
-    </div>
-
-    <div class="feat">
-      <div class="txt rv">
-        <span class="lab gold">01 · Switchboard</span>
-        <h3>Bills that could ride a benefit you already have.</h3>
-        <p>You are paying full price for something one of your cards already covers. Yield finds those bills and shows you what moving is worth, honestly, including the rewards you give up and the promotions you lose.</p>
-        <p>You make the change at the merchant. Yield watches your statement and confirms the credit only when it posts and matches the charge.</p>
-        <div class="note">Nothing is counted before it posts. <b>A record, not a promise.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="switchboard"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
-
-    <div class="feat rev">
-      <div class="txt rv">
-        <span class="lab gold">02 · Price Drop Refunds</span>
-        <h3>You bought it. The price fell. The window is still open.</h3>
-        <p>Most stores will refund the difference if you ask inside their window. The window is short, and it starts either the day you buy or the day it arrives.</p>
-        <p>Forward the order email. Yield holds the exact item, watches the price, and tells you the day it drops while you can still act. You make the ask. Yield never files anything as you.</p>
-        <div class="note">Exact items, not guesses. <b>Name, size and store.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="pricedrop"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
-
-    <div class="feat">
-      <div class="txt rv">
-        <span class="lab gold">03 · Watchdog</span>
-        <h3>It learns what you buy on repeat.</h3>
-        <p>This is the part no one else does. Before you track anything, Yield reads your own purchases and works out what you buy on a rhythm, and roughly how often. Then it brings you the pattern and asks for the exact item.</p>
-        <p>You name it once, by forwarding the order email, and the watch holds that thing by name, size and store. After that it stays silent for weeks. When a price moves in your favour on something you already buy, you hear about it, with the evidence behind the number.</p>
-        <div class="note">Prices read from public pages and your own receipts. <b>Never your inbox, never your location.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="watchdog"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
-
-    <div class="feat rev">
-      <div class="txt rv">
-        <span class="lab gold">04 · Bill Creep</span>
-        <h3>Your bill went up and nobody told you.</h3>
-        <p>Insurance renewals, internet and cable, home security monitoring. These climb on a schedule, and the increase never arrives as an announcement.</p>
-        <p>Yield watches your own recurring bills and speaks only when one creeps, with what you paid before, what you pay now, and what the going rate looks like so you know what to ask for.</p>
-        <div class="note">Creep in your own bills. <b>Nothing generic, nothing borrowed.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="billcreep"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
-
-    <div class="feat">
-      <div class="txt rv">
-        <span class="lab gold">05 · Point Max</span>
-        <h3>Every purchase that sat on the wrong card.</h3>
-        <p>Yield reads your last month end to end and finds the spend that earned one point where it could have earned four. It names the purchase, the card you used, the card you should have used, and what the gap cost.</p>
-        <p>When the month is clean, it tells you that instead of inventing a miss.</p>
-        <div class="note">"Every purchase already sat on your best card." <b>Also a valid result.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="pointmax"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
+<section class="ch sky bills" id="bills" aria-labelledby="bills-h"><div class="wrap chg demo ch-demo" id="bills-demo" data-n="3" data-at="3" data-fresh data-durs="500,1600,2000">
+ <div>
+  <h2 id="bills-h">Same service. <em>A different bill.</em></h2>
+  <p class="lede">Yield tells you the month a bill on your card goes up. Check rates then compares published plans against what you pay.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">November</span><p class="cap">Your internet bill is $77.00.</p></li>
+   <li class="st" data-step="2"><span class="when">December. It goes up.</span><p class="cap">Yield tells you that month.</p></li>
+   <li class="st end" data-step="3"><span class="when">You run Check rates.</span><p class="cap">8 published plans, compared with your $89, for your address and the speed you have now.</p></li>
+  </ol>
+ </div>
+ <div class="cside">
+  <div class="cstage" data-kmax="1.45">
+   <div class="obj"><div class="slips">
+    <div class="slip s1"><div class="sh"><b>Internet</b><span>November</span></div><p class="amt">$77.00</p></div>
+    <div class="slip s2" data-step="2"><div class="sh"><b>Internet</b><span>December</span></div><p class="amt">$<span data-count="89.00" data-from="77.00" data-dec="2" data-delay="350">89.00</span></p><p class="delta"><span class="up">Up $12 a month.</span></p></div>
+   </div></div>
+   <div class="cfold" data-step="1" data-upto="2" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-5 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:27.2deg"><g transform="rotate(-99.2 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-27.2deg"><g transform="rotate(99.2 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r33g-15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r33c-15"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r33c-15)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r33g-15)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M56.2 138 A13.6 17.6 0 0 0 83.4 138 Z" fill="#1b1217"/><path d="M54.7 138 H84.9" stroke="#1b1217" stroke-width="4" stroke-linecap="round"/><circle cx="65.7" cy="144.2" r="2.8" fill="#ffffff"/><path d="M112.2 138 A13.6 17.6 0 0 0 139.4 138 Z" fill="#1b1217"/><path d="M110.7 138 H140.9" stroke="#1b1217" stroke-width="4" stroke-linecap="round"/><circle cx="121.7" cy="144.2" r="2.8" fill="#ffffff"/></g><path d="M60 113.3 Q72 114.6 84 116.7" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 113.3 Q128 114.6 116 116.7" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M91 172 Q100 171 109 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q69 186 120 198" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="120" cy="198" r="4.4" fill="#2a1d24"/><path d="M162 160 Q131 186 80 198" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="80" cy="198" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+   <div class="cpanel" data-step="3">
+    <div class="fold hop" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-3 100 236) translate(100 236) scale(1.025 0.95) translate(-100 -236)"><g class="ear el" style="--e:34.0deg"><g transform="rotate(-106 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-34.0deg"><g transform="rotate(106 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r38g-16" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r38c-16"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r38c-16)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r38g-16)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M59 135 Q72 148 85 135" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M115 135 Q128 148 141 135" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/></g><path d="M60 111.9 Q72 106.6 84 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 111.9 Q128 106.6 116 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M86.5 172 Q100 183 113.5 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q178 184 174 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="174" cy="194" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+    <div class="panel"><div class="plabel"><span>Check rates</span><span>Internet</span></div>
+     <p class="ah"><b>6</b> of 8 cost less.</p>
+     <div class="kvs">
+      <div class="plan mine"><b>Your plan</b><em>$89 a month</em><span>300 Mbps</span><span></span></div>
+      <div class="plan best"><b>Lowest plan found</b><em>$69 a month</em><span>300 Mbps</span><span>$240 less over 12 months</span></div>
+      <div class="plan"><b>Next lowest</b><em>$75 a month</em><span>500 Mbps</span><span>$168 less over 12 months</span></div>
+     </div>
+     <span class="appbtn drawn"><em>In the app</em>Copy the script for the call</span>
+     <p class="fine">Published prices, not offers made to you.</p></div>
+   </div>
   </div>
-</section>
+  <p class="you" data-step="3"><b>You make the call or the switch.</b> The script is written for you.</p>
+  <div class="ctrl" role="group" aria-label="Steps: the bill"><button class="go" data-go="1" aria-label="Step 1 of 3: The bill goes up"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: It shows that month"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Your next step"><span>3</span></button><button class="rp" data-replay aria-describedby="bills-h">Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ EVERYTHING · drag rail ══ -->
-<section class="sec sec-gold" id="all">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Everything else</span>
-      <h2>The rest of what ships today.</h2>
-      <p>Not a roadmap. Every one of these is a surface in the app right now. <b>Drag to move along the shelf.</b></p>
-    </div>
+<section class="ch blush" id="which-card" aria-labelledby="which-card-h"><div class="wrap chg demo ch-demo wc-demo" id="which-card-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,1900">
+ <div>
+  <h2 id="which-card-h">Know which card <em>to reach for.</em></h2>
+  <p class="lede">Before you pay, ask Yield which card in your wallet gives the most back for what you are buying.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">What are you buying?</span>
+    <div class="cats" role="group" aria-label="What are you buying?"><button data-cat="groceries" aria-pressed="true">Groceries</button><button data-cat="dining" aria-pressed="false">Dining</button><button data-cat="travel" aria-pressed="false">Travel</button></div>
+    <p class="vh" aria-live="polite" data-wc="what">Groceries, $100</p></li>
+   <li class="st" data-step="2"><span class="when">From your wallet</span><p class="cap">The card that gives more back steps forward.</p></li>
+   <li class="st end" data-step="3"><span class="when">Your next step</span></li>
+  </ol>
+ </div>
+ <div class="cside">
+  <div class="cstage" data-kmax="1.3">
+   <div class="obj"><div class="wallet"><div class="wcard every is-best"><span class="best">Best</span><span class="nm">Everyday card</span><span class="rt"><span data-wc="every">3%</span><small>back on this</small></span></div><div class="wcard travel"><span class="best">Best</span><span class="nm">Travel card</span><span class="rt"><span data-wc="travel">1%</span><small>back on this</small></span></div></div></div>
+   <div class="cfold" data-step="1" data-upto="2" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(7 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-9.6deg"><g transform="rotate(-62.4 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-20.4deg"><g transform="rotate(92.4 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r34g-17" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r34c-17"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r34c-17)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r34g-17)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="75.4" cy="134.6" rx="13.5" ry="15.8" fill="#1b1217"/><circle cx="71" cy="128.3" r="3.6" fill="#ffffff"/><ellipse cx="131.4" cy="134.6" rx="13.5" ry="15.8" fill="#1b1217"/><circle cx="127" cy="128.3" r="3.6" fill="#ffffff"/></g><path d="M60 109.9 Q72 107 84 111.6" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 101.8 Q128 98.9 116 103.5" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M97.5 172 Q105 174 112.5 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q149 181 116 188" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="116" cy="188" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/><circle cx="156" cy="72" r="4" fill="#2a1d24"/><circle cx="166" cy="56" r="5.6" fill="#2a1d24"/><circle cx="178" cy="36" r="7.4" fill="#2a1d24"/></g></g></svg></div>
+   <div class="cpanel" data-step="3" aria-live="polite">
+    <div class="fold hop" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(8 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-9.6deg"><g transform="rotate(-62.4 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:9.6deg"><g transform="rotate(62.4 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r315g-18" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r315c-18"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r315c-18)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r315g-18)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72.7" cy="140" rx="13.5" ry="15.5" fill="#1b1217"/><circle cx="68.4" cy="133.8" r="3.6" fill="#ffffff"/><ellipse cx="128.7" cy="140" rx="13.5" ry="15.5" fill="#1b1217"/><circle cx="124.4" cy="133.8" r="3.6" fill="#ffffff"/></g><path d="M60 109.2 Q72 105.7 84 109.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 109.2 Q128 105.7 116 109.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M91 172 Q100 183 109 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q178 184 174 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="174" cy="194" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/><path d="M154 66 l8 8 l16 -19" fill="none" stroke="#16754a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div>
+    <div class="panel"><div class="plabel"><span>Which card</span><span>Per $100</span></div>
+     <p class="ah" data-wc="ans">Use your <b>everyday card</b>.</p>
+     <p class="pline" data-wc="line">$3.00 per $100 as a statement credit. Your travel card gives $1.00.</p>
+     <div class="msg"><span class="mlab">For next time</span><span data-wc="miss">In November, 4 grocery purchases went on your travel card. Missed rewards: $5.20.</span></div></div>
+   </div>
   </div>
-  <div class="wrap-wide">
-    <div class="rail-wrap rv" data-rail>
-      <div class="rail">
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">The reading</h4>
-          <p class="sub mt8" style="font-size:15px">What the bureaus will see, and the six mechanics that set it. Position is stated, never graded.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">Payment plans</h4>
-          <p class="sub mt8" style="font-size:15px">One amount, split across your revolving cards and timed to each statement close. The payment stays in your hands.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">AZEO</h4>
-          <p class="sub mt8" style="font-size:15px">Where your portfolio sits against all zero except one, and whether getting there is feasible this cycle.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">Limit increases</h4>
-          <p class="sub mt8" style="font-size:15px">Which issuers you are eligible with, and when their request windows open.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">Credit Assurance</h4>
-          <p class="sub mt8" style="font-size:15px">Watches whether your issuer reported a payment that met what each statement required, and keeps the proof row.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Benefit register</h4>
-          <p class="sub mt8" style="font-size:15px">Every credit on every card with its own clock. Reminders at fourteen, seven, three and one day.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Expiring sprint</h4>
-          <p class="sub mt8" style="font-size:15px">The credits that close this month, in the order they die.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Offer Radar</h4>
-          <p class="sub mt8" style="font-size:15px">Targeted offers across the issuers you carry, deduped and ranked by what they are worth to you.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Retention brief</h4>
-          <p class="sub mt8" style="font-size:15px">Your own numbers, gathered before the annual fee call. You make the call.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Card ROI</h4>
-          <p class="sub mt8" style="font-size:15px">Fees in against what actually came back. Verified value only, never projections.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Which card</h4>
-          <p class="sub mt8" style="font-size:15px">The instant answer, from your own wallet, before you pay.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Foundation</span><h4 class="mt16">Purchase patterns</h4>
-          <p class="sub mt8" style="font-size:15px">Yield works out what you buy on a rhythm, and roughly how often, from your own purchases. It brings you the pattern and asks you to name the item.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Foundation</span><h4 class="mt16">Receipt forwarding</h4>
-          <p class="sub mt8" style="font-size:15px">A private forwarding address, off until you turn it on. It is what makes the watch exact.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Foundation</span><h4 class="mt16">Trust Vault</h4>
-          <p class="sub mt8" style="font-size:15px">Every automated read on the record. If Yield read it, it is written here.</p></div>
-      </div>
-    </div>
-    <div class="rail-hint"><span class="lab sm">Drag</span><span class="bar"><i></i></span><span class="lab sm">or use the arrow keys</span></div>
-  </div>
-</section>
+  <p class="you" data-step="3"><b>You choose the card when you pay.</b> Yield shows the reason with it.</p>
+  <div class="ctrl" role="group" aria-label="Steps: which card"><button class="go" data-go="1" aria-label="Step 1 of 3: What you buy"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: Your cards compared"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Your next step"><span>3</span></button><button class="rp" data-replay aria-describedby="which-card-h">Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ A DAY ══ -->
-<section class="sec sec-hair">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">A day with it on</span>
-      <h2>Most days, it says nothing.</h2>
-      <p>This is a busy one. Six notices across sixteen hours, and one of them is the sound of nothing happening.</p>
+<section class="ch sky" id="plan" aria-labelledby="plan-h"><div class="wrap chg demo ch-demo plan-demo" id="plan-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,2000">
+ <div>
+  <h2 id="plan-h">If you carry a balance, <em>a plan from your payday.</em></h2>
+  <p class="lede">Tell Yield when you get paid and how much you will put toward your cards. It shows which card to pay first, how much, and by when.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Dec 15. Payday.</span><p class="cap">You choose $300 toward your cards.</p></li>
+   <li class="st" data-step="2"><span class="when">What each card needs</span><p class="cap">Each card's minimum first, then the rest to the highest rate.</p></li>
+   <li class="st end" data-step="3"><span class="when">Your plan</span></li>
+  </ol>
+ </div>
+ <div class="cside">
+  <div class="cstage" data-kmax="1.25">
+   <div class="obj"><div class="budgetcard">
+    <div class="r"><b>Toward your cards</b><b>$300.00</b></div>
+    <div class="budget" aria-hidden="true"><div class="bar3"><i class="a"></i><i class="b"></i><i class="c"></i></div></div>
+    <div class="bstack">
+     <div class="bkeys" data-upto="1"><span><i style="background:#1b1217"></i>Travel card</span><span><i style="background:#1b1217"></i>Store card</span><span class="bnote">From your Dec 15 payday.</span></div>
+     <div class="bkeys" data-step="2">
+      <span><i style="background:#4a78c4"></i>Travel card: $45 minimum. Its rate is about 22 percent.</span>
+      <span><i style="background:#ff9a8c"></i>Store card: $35 minimum. Its rate is about 29 percent.</span>
+      <span><i style="background:#ff7a6b"></i>The other $220 goes to the highest rate first.</span></div>
     </div>
-    <div class="day" data-stagger="260">
-      <div style="display:contents"><div class="day-time">7:04</div><div class="day-item"><h4>Point Max finished reading July</h4><p>Fourteen purchases sat on the wrong card. The gap was $41.20 in points.</p></div></div>
-      <div style="display:contents"><div class="day-time">9:12</div><div class="day-item g"><h4>CeraVe fell $4.82 at Target</h4><p>Below what you usually pay. Yield had the exact item from a receipt you forwarded in June.</p></div></div>
-      <div style="display:contents"><div class="day-time">1:30</div><div class="day-item q"><h4>Nothing</h4><p>Twenty two price checks ran. None of them were worth interrupting you for.</p></div></div>
-      <div style="display:contents"><div class="day-time">4:48</div><div class="day-item"><h4>Comcast crept $19.99</h4><p>Two bills at the new rate. Typical urban mid tier is $74. You are at $89.99.</p></div></div>
-      <div style="display:contents"><div class="day-time">6:15</div><div class="day-item"><h4>Statement closes in three days</h4><p>Sapphire Reserve reports on Aug 21. Bureaus see the statement, not what you owe today.</p></div></div>
-      <div style="display:contents"><div class="day-time">9:00</div><div class="day-item g"><h4>The Disney credit posted</h4><p>$7.00, matched to the charge and reconciled. Counted once, and only once.</p></div></div>
-    </div>
+   </div></div>
+   <div class="cfold" data-step="1" data-upto="2" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(3 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-16.0deg"><g transform="rotate(-56 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:16.0deg"><g transform="rotate(56 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r39g-19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r39c-19"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r39c-19)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r39g-19)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M60.1 134.7 A13.6 16.7 0 1 0 86.6 134.7 Z" fill="#1b1217"/><circle cx="69" cy="139.7" r="3.4" fill="#ffffff"/><path d="M116.1 134.7 A13.6 16.7 0 1 0 142.6 134.7 Z" fill="#1b1217"/><circle cx="125" cy="139.7" r="3.4" fill="#ffffff"/></g><path d="M60 111 Q72 111 84 111" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 111 Q128 111 116 111" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M90 172 Q102 181 114 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q183 143 184 112" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="184" cy="112" r="6" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+   <div class="cpanel" data-step="3">
+    <div class="fold" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(8 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:-9.6deg"><g transform="rotate(-62.4 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:9.6deg"><g transform="rotate(62.4 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r315g-20" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r315c-20"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r315c-20)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r315g-20)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72.7" cy="140" rx="13.5" ry="15.5" fill="#1b1217"/><circle cx="68.4" cy="133.8" r="3.6" fill="#ffffff"/><ellipse cx="128.7" cy="140" rx="13.5" ry="15.5" fill="#1b1217"/><circle cx="124.4" cy="133.8" r="3.6" fill="#ffffff"/></g><path d="M60 109.2 Q72 105.7 84 109.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 109.2 Q128 105.7 116 109.2" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M91 172 Q100 183 109 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q178 184 174 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="174" cy="194" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/><path d="M154 66 l8 8 l16 -19" fill="none" stroke="#16754a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div>
+    <div class="panel"><div class="plabel"><span>Your plan</span><span>Dec 15 payday</span></div>
+     <p class="ah">Pay <b>$255</b> on your store card by Dec 20.</p>
+     <div class="kvs"><div class="kv"><span>Travel card</span><b>$45 by Dec 22</b></div><div class="kv"><span>This pay period</span><b>$300</b></div></div>
+     <p class="fine">Rates are approximate: your card companies don't report how much of each balance is at each rate.</p></div>
+   </div>
   </div>
-</section>
+  <p class="you" data-step="3"><b>Nothing is paid until you pay it at your card company.</b> You choose the amount. Yield doesn't decide what you can afford.</p>
+  <div class="ctrl" role="group" aria-label="Steps: the plan"><button class="go" data-go="1" aria-label="Step 1 of 3: Payday"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: What each card needs"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Your plan"><span>3</span></button><button class="rp" data-replay aria-describedby="plan-h">Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ TRUST ══ -->
-<section class="sec sec-gold" id="trust">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Trust</span>
-      <h2>The log is the contract.</h2>
-      <p>Yield asks for a lot of visibility into your money. Here is exactly what that buys, and exactly where it stops.</p>
-    </div>
-    <div class="grid-2">
-      <div class="tile rv">
-        <span class="lab gold">What Yield reads</span>
-        <div class="mt24 stack g16">
-          <div class="row"><div class="mono-chip sm icon">◈</div><div class="grow"><div class="t">Card transactions</div><div class="s">To match benefits and verify that credits actually posted</div></div></div>
-          <div class="rule"></div>
-          <div class="row"><div class="mono-chip sm icon">◧</div><div class="grow"><div class="t">Balances and limits</div><div class="s">For statement closes and reporting dates</div></div></div>
-          <div class="rule"></div>
-          <div class="row"><div class="mono-chip sm icon">✉</div><div class="grow"><div class="t">Receipts you forward</div><div class="s">Only ever the ones you send. Off until you turn it on.</div></div></div>
-        </div>
-      </div>
-      <div class="tile gold rv" style="transition-delay:.09s">
-        <span class="lab gold">Where it stops</span>
-        <div class="mt24 stack g16">
-          <div class="row"><div class="grow"><div class="t">Yield never sees your login</div><div class="s">Plaid carries the link. Yield holds no credentials.</div></div></div>
-          <div class="rule gold"></div>
-          <div class="row"><div class="grow"><div class="t">Yield cannot move money</div><div class="s">The connection is read only. Every payment, call and claim is made by you.</div></div></div>
-          <div class="rule gold"></div>
-          <div class="row"><div class="grow"><div class="t">Your data is not for sale</div><div class="s">Not to advertisers, not to brokers.</div></div></div>
-          <div class="rule gold"></div>
-          <div class="row"><div class="grow"><div class="t">Delete it in the app</div><div class="s">Settings, then delete my account. It happens during the request and you get a reference number.</div></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="tile rv mt24" style="border-color:var(--hair-str)">
-      <div class="between">
-        <div style="max-width:62ch">
-          <span class="lab gold">The decisive line</span>
-          <p class="sub mt8" style="font-size:17px"><b>A claim earns its seal when the charge is seen, the credit posts, and the two are matched once.</b> Pending money never lands in the verified column. Estimates stay labelled as estimates.</p>
-        </div>
-        <div class="pill g nodot">Verified value, counted once</div>
-      </div>
-    </div>
+<section class="ch paper quiet" id="quiet" aria-labelledby="quiet-h"><div class="wrap chg demo ch-demo" id="quiet-demo" data-n="3" data-at="3" data-fresh data-durs="500,1300,1500">
+ <div>
+  <h2 id="quiet-h">Some days, <em>nothing needs you.</em></h2>
+  <p class="lede">When there is nothing to do, Yield says so.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Your credits</span><div class="mini">Nothing of yours closes this week.</div></li>
+   <li class="st" data-step="2"><span class="when">Your bills</span><div class="mini">No bills went up.</div></li>
+   <li class="st end" data-step="3"><span class="when">Today</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(0 100 236) translate(100 236) scale(1 1) translate(-100 -236)"><g class="ear el" style="--e:0.0deg"><g transform="rotate(-72 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:0.0deg"><g transform="rotate(72 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r31g-21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r31c-21"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r31c-21)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r31g-21)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72" cy="138" rx="13.6" ry="17.6" fill="#1b1217"/><circle cx="67.6" cy="131" r="3.6" fill="#ffffff"/><ellipse cx="128" cy="138" rx="13.6" ry="17.6" fill="#1b1217"/><circle cx="123.6" cy="131" r="3.6" fill="#ffffff"/></g><path d="M60 111.4 Q72 107.9 84 111.4" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 111.4 Q128 107.9 116 111.4" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M88 172 Q100 179 112 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q178 184 174 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="174" cy="194" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+   <div class="fold" data-step="3" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="84" height="105" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-3 100 236) translate(100 236) scale(1.025 0.95) translate(-100 -236)"><g class="ear el" style="--e:34.0deg"><g transform="rotate(-106 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-34.0deg"><g transform="rotate(106 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r38g-22" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r38c-22"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r38c-22)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r38g-22)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M59 135 Q72 148 85 135" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M115 135 Q128 148 141 135" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/></g><path d="M60 111.9 Q72 106.6 84 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 111.9 Q128 106.6 116 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M86.5 172 Q100 183 113.5 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q178 184 174 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="174" cy="194" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+   <div class="panel qcard" data-step="3"><div class="plabel"><span>Thursday</span><span></span></div>
+    <p class="ah">Nothing needs you.</p></div>
   </div>
-</section>
+  <div class="ctrl" role="group" aria-label="Steps: the quiet day"><button class="go" data-go="1" aria-label="Step 1 of 3: Credits"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: Bills"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Today"><span>3</span></button><button class="rp" data-replay aria-describedby="quiet-h">Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ NOT THIS ══ -->
-<section class="sec sec-hair" id="not">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Clarity</span>
-      <h2>Four things Yield is not.</h2>
-      <p>Knowing where a product stops is worth as much as knowing what it does. These are deliberate, and they are not on a roadmap.</p>
-    </div>
-    <div class="grid-2 not-grid">
-      <div class="tile rv"><span class="lab red">Not this</span><h4 class="mt16">A budgeting app</h4>
-        <p class="sub mt8" style="font-size:15.5px">Yield does not categorise your spending or build envelopes. It is not trying to change how you spend. It works on money that is already leaving.</p></div>
-      <div class="tile rv" style="transition-delay:.06s"><span class="lab red">Not this</span><h4 class="mt16">A fraud monitor</h4>
-        <p class="sub mt8" style="font-size:15.5px">Your issuer already watches for fraud and is better placed to. Yield reads your transactions to match benefits and verify credits, not to police them.</p></div>
-      <div class="tile rv" style="transition-delay:.12s"><span class="lab red">Not this</span><h4 class="mt16">A card recommendation engine</h4>
-        <p class="sub mt8" style="font-size:15.5px">Yield will not tell you which card to apply for, and earns nothing if you open one. It squeezes value out of the cards you already carry.</p></div>
-      <div class="tile rv" style="transition-delay:.18s"><span class="lab red">Not this</span><h4 class="mt16">A financial advisor</h4>
-        <p class="sub mt8" style="font-size:15.5px">No allocation advice, no investment opinions, no tax guidance, and no promises about your credit score. Informational tools, stated as such.</p></div>
-    </div>
-    <div class="tile gold rv mt24">
-      <div class="between">
-        <div style="max-width:64ch">
-          <span class="lab gold">What it is</span>
-          <p class="sub mt8" style="font-size:17px"><b>The layer that does the work on the cards and bills you already have.</b> One job, done properly, with the receipts to prove it.</p>
-        </div>
-        <a class="btn" href="#work">See the work</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="start" id="start" aria-labelledby="start-h"><div class="wrap">
+ <h2 id="start-h">Connect your credit cards. <em>Yield does the reading.</em></h2>
+ <div class="startfold" aria-hidden="true"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="96" height="120" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(3 100 236) translate(100 236) scale(0.975 1.05) translate(-100 -236)"><g class="ear el" style="--e:-32.0deg"><g transform="rotate(-40 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:32.0deg"><g transform="rotate(40 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r310g-23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r310c-23"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r310c-23)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r310g-23)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><ellipse cx="72.9" cy="136.4" rx="13.7" ry="20.8" fill="#1b1217"/><circle cx="68.5" cy="128.1" r="3.6" fill="#ffffff"/><ellipse cx="128.9" cy="136.4" rx="13.7" ry="20.8" fill="#1b1217"/><circle cx="124.5" cy="128.1" r="3.6" fill="#ffffff"/></g><path d="M60 103.8 Q72 100.3 84 103.8" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 103.8 Q128 100.3 116 103.8" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M87.3 172 Q100 175.8 112.8 172 Q100 215.8 87.3 172 Z" fill="#1b1217" stroke="#1b1217" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 160 Q15 152 12 130" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="12" cy="130" r="4.4" fill="#2a1d24"/><path d="M162 160 Q185 152 188 130" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="188" cy="130" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+ <ol class="steps3">
+  <li><b>Connect your credit cards.</b><span>You sign in with your card issuer. Credit cards only, from United States card issuers.</span></li>
+  <li><b>Yield reads them.</b><span>What each card includes, what has come back, and what is still open.</span></li>
+  <li><b>See what it found.</b><span>Your own figures, and the next step for each one.</span></li>
+ </ol>
+</div></section>
 
-<!-- ══ CARDS ══ -->
-<section class="sec sec-hair" id="cards">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Supported cards</span>
-      <h2>Eighteen cards. Six issuers.</h2>
-      <p>Every benefit matched to the catalog, with its own reset rule and expiry window. More get added as the catalog grows.</p>
-    </div>
-    <div class="cardgrid rv">
-      <div class="card-tile">
-        <div data-face="amex-platinum"></div>
-        <div class="meta"><div><div class="cn">Amex Platinum</div><div class="ci">American Express</div></div><div class="mv sm">$895</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="chase-sapphire-reserve"></div>
-        <div class="meta"><div><div class="cn">Sapphire Reserve</div><div class="ci">Chase</div></div><div class="mv sm">$795</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="amex-delta-reserve"></div>
-        <div class="meta"><div><div class="cn">Delta SkyMiles Reserve</div><div class="ci">American Express</div></div><div class="mv sm">$650</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="capital-one-venture-x"></div>
-        <div class="meta"><div><div class="cn">Venture X</div><div class="ci">Capital One</div></div><div class="mv sm">$395</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="amex-gold"></div>
-        <div class="meta"><div><div class="cn">Amex Gold</div><div class="ci">American Express</div></div><div class="mv sm">$325</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="amex-green"></div>
-        <div class="meta"><div><div class="cn">Amex Green</div><div class="ci">American Express</div></div><div class="mv sm">$150</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="chase-united-explorer"></div>
-        <div class="meta"><div><div class="cn">United Explorer</div><div class="ci">Chase</div></div><div class="mv sm">$150</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="chase-sapphire-preferred"></div>
-        <div class="meta"><div><div class="cn">Sapphire Preferred</div><div class="ci">Chase</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="amex-blue-cash-preferred"></div>
-        <div class="meta"><div><div class="cn">Blue Cash Preferred</div><div class="ci">American Express</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="capital-one-venture"></div>
-        <div class="meta"><div><div class="cn">Venture</div><div class="ci">Capital One</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="citi-strata-premier"></div>
-        <div class="meta"><div><div class="cn">Strata Premier</div><div class="ci">Citi</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="bofa-premium-rewards"></div>
-        <div class="meta"><div><div class="cn">Premium Rewards</div><div class="ci">Bank of America</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="wells-fargo-autograph-journey"></div>
-        <div class="meta"><div><div class="cn">Autograph Journey</div><div class="ci">Wells Fargo</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="chase-freedom-unlimited"></div>
-        <div class="meta"><div><div class="cn">Freedom Unlimited</div><div class="ci">Chase</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="capital-one-savorone"></div>
-        <div class="meta"><div><div class="cn">SavorOne</div><div class="ci">Capital One</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="citi-double-cash"></div>
-        <div class="meta"><div><div class="cn">Double Cash</div><div class="ci">Citi</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="bofa-travel-rewards"></div>
-        <div class="meta"><div><div class="cn">Travel Rewards</div><div class="ci">Bank of America</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="wells-fargo-active-cash"></div>
-        <div class="meta"><div><div class="cn">Active Cash</div><div class="ci">Wells Fargo</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="cards" id="cards" aria-labelledby="cards-h"><div class="wrap">
+ <h2 id="cards-h">Will it work <em>with my cards?</em></h2>
+ <p class="lede">Type a card's name or its issuer. Yield lists each card it knows, and what it tracks for it.</p>
+ <div class="search"><label><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.5 12.5L16 16"/></svg><span class="vh">Card name</span><input type="search" autocomplete="off" spellcheck="false"></label>
+  <ul aria-live="polite"></ul><p class="miss" hidden></p></div>
+ <p class="read">List as of Dec 4, 2026.</p>
+</div></section>
 
-<!-- ══ FAQ ══ -->
-<section class="sec sec-hair">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="lab gold">Questions</span><h2>The ones worth answering.</h2></div>
-    <div class="faq rv">
-      <details><summary>Does Yield actually do things for me, or just tell me?<span class="plus">+</span></summary>
-        <div class="ans">It prepares and stops. Yield reads your own data, works out the move, and puts it in front of you ready to go. Scripts get copied, orders get placed, calls get made, refunds get asked for, by you. Nothing is filed or purchased in your name. That is a deliberate line, not a missing feature.</div></details>
-      <details><summary>What can Yield see?<span class="plus">+</span></summary>
-        <div class="ans">Card transactions, balances and limits through a read only Plaid connection, plus any receipt emails you choose to forward. Not your checking or savings accounts, not your card numbers, not your login. Receipt forwarding is off until you switch it on, and only reaches emails you send yourself.</div></details>
-      <details><summary>Will this improve my credit score?<span class="plus">+</span></summary>
-        <div class="ans">Yield does not promise score outcomes and will not claim any. What it does is show you what the bureaus will see before they see it: your utilization, which cards report when, and what a payment before a close would change. Position is stated, never graded, and payments always stay in your hands.</div></details>
-      <details><summary>How does Yield decide what is worth watching?<span class="plus">+</span></summary>
-        <div class="ans">From your own purchases. Yield works out what you buy on a rhythm, and roughly how often, then brings you that pattern instead of a catalogue of things you have never bought. Nothing is watched until you name the item, and naming it is one tap or one forwarded order email.</div></details>
-      <details><summary>How does it know a price actually dropped?<span class="plus">+</span></summary>
-        <div class="ans">It holds the exact item from your own receipt, by name, size and store, and reads prices from public product pages. When it shows you a drop it shows the evidence behind the number, including what you paid and what the price has done since.</div></details>
-      <details><summary>What counts as money Yield got back?<span class="plus">+</span></summary>
-        <div class="ans">Only a credit that posted to your statement and matched a charge, counted once. Expected value, modeled value and anything still in flight stay in their own columns, clearly labelled. Yield will not show a number it cannot stand behind.</div></details>
-      <details><summary>How often will it interrupt me?<span class="plus">+</span></summary>
-        <div class="ans">Rarely. There is no daily digest and no streak. You hear from Yield when a credit is about to expire, when a tracked price drops inside a window, when one of your own bills creeps, and when a credit finally posts.</div></details>
-      <details><summary>What does it cost?<span class="plus">+</span></summary>
-        <div class="ans">Pricing is not set yet. Yield is in build and not on the App Store or Google Play. Leave your email and you will hear from us the day it is, with the pricing stated plainly before you sign up for anything.</div></details>
-    </div>
-  </div>
-</section>
+<section class="faq" id="questions" aria-labelledby="questions-h"><div class="wrap">
+ <h2 id="questions-h">Questions</h2>
+ <div class="qs">
+  <details><summary>Does Yield ask the store for me?</summary><p>No. Yield shows what you can ask for back, writes the message and tells you by when. You send it, and the store decides.</p></details>
+  <details><summary>What do I still do myself?</summary><p>You make the purchases, send the refund message, make the call or the switch, and pay your cards with your card issuer. Yield finds each one, says why, and gets the details ready.</p></details>
+  <details><summary>Which cards work?</summary><p>Credit cards from United States card issuers. Not every card's credits are tracked yet. Coverage grows issuer by issuer.</p></details>
+  <details><summary>What does Yield read?</summary><p>The purchases on the credit cards you connect, and any receipt you choose to forward to your private forwarding address.</p></details>
+  <details><summary>Is Yield paid?</summary><p>Yes. Yield is a paid app.</p></details>
+  <details><summary>When can I get it?</summary><p>Yield is coming to iPhone.<span class="on-only"> Notify me sends one email on the day it is in the App Store, and then your address is deleted.</span></p></details>
+ </div>
+</div></section>
 
-<!-- ══ PURPOSE ══ -->
-<section class="sec purpose sec-gold" id="purpose">
-  <div class="wrap">
-    <img class="mark-lg rv" src="/assets/yield-mark.png" alt="Yield">
-    <h2 class="rv" style="transition-delay:.06s">Yield fights for your money.</h2>
-    <p class="rv" style="transition-delay:.12s">Every party in this arrangement has someone working for it. The issuer has a department. The merchant has a policy. The insurer has a renewal schedule. You had nobody. Yield is the one on your side of the table, and it counts a win only when the money actually lands.</p>
-    <div class="flexrow mid mt32 rv" style="transition-delay:.18s">
-      <a class="btn" href="#" onclick="soon(event)">Get the app</a>
-      <a class="btn ghost" href="#work">Watch it work</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <a href="/" class="mark"><img src="/assets/yield-mark.png" alt=""><span class="wm">yield</span></a>
-        <p class="sub mt16" style="font-size:14.5px;max-width:32ch;color:var(--muted)">The money layer on the cards you already carry.</p>
-        <div class="badges">
-          <div class="badge" onclick="soon(event)" role="button" tabindex="0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.5c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8s-1.8-.8-2.9-.8c-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.7.7 2.9.7 2-1.1 2.7-2.1c.8-1.2 1.2-2.4 1.2-2.5 0 0-2.2-.9-2.2-3.7zM14.8 5.9c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
-            <span><span class="bt">Download on the</span><span class="bn">App Store</span></span>
-          </div>
-          <div class="badge" onclick="soon(event)" role="button" tabindex="0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.6 2.3zM16.4 15.4l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.8 2zM15.5 16.3l-3.2-3.2-9.3 9.3c.3.4.9.4 1.5.1l11-6.2zM15.5 7.7l-11-6.2c-.6-.4-1.2-.3-1.5.1l9.3 9.3 3.2-3.2z"/></svg>
-            <span><span class="bt">Get it on</span><span class="bn">Google Play</span></span>
-          </div>
-        </div>
-      </div>
-      <div class="f-col"><h5>The work</h5><a href="#work">Switchboard</a><a href="#work">Price Drop Refunds</a><a href="#work">Watchdog</a><a href="#work">Bill Creep</a><a href="#work">Point Max</a></div>
-      <div class="f-col"><h5>More</h5><a href="#all">Credit Manager</a><a href="#all">Benefit register</a><a href="#all">Offer Radar</a><a href="#all">Trust Vault</a><a href="#cards">Supported cards</a></div>
-      <div class="f-col"><h5>Company</h5><a href="#purpose">Purpose</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:support@getyield.io">Support</a></div>
-    </div>
-    <div class="f-legal">
-      Yield is not a financial advisor and does not provide financial advice. Yield is not affiliated with, endorsed by, or sponsored by any card issuer. Card names, logos and benefit programs are trademarks of their respective owners. Product screens and animated demonstrations on this page are simulated and illustrate how Yield presents information. They are not a guarantee of any particular outcome, and all figures shown are illustrative. Benefit terms, prices, merchant refund policies and issuer offers change without notice. Always verify details with your issuer or merchant.
-      <br><br>© 2026 Yield LLC. All rights reserved.
-    </div>
-  </div>
-</footer>
-
-<div class="modal" id="soon" onclick="if(event.target.id==='soon')closeSoon()">
-  <div class="modal-in tile gold" role="dialog" aria-modal="true" aria-label="Coming soon">
-    <img src="/assets/yield-mark.png" alt="">
-    <span class="lab gold">Not yet</span>
-    <h3>Coming to your phone.</h3>
-    <p>Yield is in build. The App Store and Google Play listings are not live yet. Send a note and you will hear from us the day they are.</p>
-    <a class="btn" href="mailto:ben@getyield.io?subject=Yield%20early%20access">Email us</a>
-  </div>
-</div>
-
-<script src="/assets/yield-cards.js"></script>
-<script src="/assets/yield-demos.js"></script>
+<section class="close" id="notify" aria-labelledby="notify-h"><div class="wrap">
+ <div class="closeg">
+ <div class="closecopy">
+ <h2 id="notify-h">More from the cards <em>you already have.</em></h2>
+ <div class="cta off-only"><span class="soon"><i></i>Coming to iPhone.</span><p class="paid"><b>Yield is a paid app.</b></p></div>
+ <form class="notify on-only" action="" method="post" data-notify-form novalidate>
+  <label for="email">Your email</label>
+  <div class="frow"><input id="email" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">Notify me</button></div>
+  <p class="fine">One email, the day Yield is in the App Store. Then we delete your address. <b>Yield is a paid app.</b></p>
+  <p class="result" role="status"></p>
+ </form>
+ </div>
+ <div class="closeobj" aria-hidden="true">
+  <div class="cardbox"><div class="cshadow"></div><div class="scene">
+   <div class="card3d"><i class="slab" style="--k:12"></i><i class="slab" style="--k:11"></i><i class="slab" style="--k:10"></i><i class="slab" style="--k:9"></i><i class="slab" style="--k:8"></i><i class="slab" style="--k:7"></i><i class="slab" style="--k:6"></i><i class="slab" style="--k:5"></i><i class="slab" style="--k:4"></i><i class="slab" style="--k:3"></i><i class="slab" style="--k:2"></i><i class="slab" style="--k:1"></i><div class="face"><div class="top"><span class="kind">Your travel card</span><span class="chip"></span></div>
+    <div class="bot"><span class="lab">Back this year</span><div class="figs"><span class="fig"><sup>$</sup>410<small>of $695</small></span></div><span class="meter"><i></i></span></div></div><div class="wall"></div></div></div></div>
+  <div class="closefold"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" width="110" height="138" viewBox="0 0 140 175" overflow="visible" aria-hidden="true" focusable="false"><g transform="scale(0.7)"><g transform="rotate(-3 100 236) translate(100 236) scale(1.025 0.95) translate(-100 -236)"><g class="ear el" style="--e:34.0deg"><g transform="rotate(-106 37 124)"><ellipse cx="37" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><g class="ear er" style="--e:-34.0deg"><g transform="rotate(106 163 124)"><ellipse cx="163" cy="112" rx="11" ry="16" fill="#ffb054"/></g></g><path d="M84 210 V236 M116 210 V236 M84 236 H74 M116 236 H126" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="r38g-24" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb054"/><stop offset="1" stop-color="#ff7a6b"/></linearGradient><clipPath id="r38c-24"><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z"/></clipPath></defs><g clip-path="url(#r38c-24)"><rect x="20" y="70" width="160" height="160" fill="#f2695d"/><path d="M100 84 C142 84 170 113.69999999999999 170 152 C170 190.92000000000002 140.6 216 100 216 C59.400000000000006 216 30 190.92000000000002 30 152 C30 113.69999999999999 58 84 100 84Z" fill="url(#r38g-24)" transform="translate(-9 -10)"/></g><g transform="rotate(-10 138 199)"><rect x="126" y="191" width="24" height="17" rx="4.2" fill="#c9a227" stroke="#9c7e45" stroke-width="1.6"/><path d="M126 199.5 H150 M138 191 V208" fill="none" stroke="#9c7e45" stroke-width="1.4"/></g><g class="eyes"><path d="M59 135 Q72 148 85 135" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M115 135 Q128 148 141 135" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/></g><path d="M60 111.9 Q72 106.6 84 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M140 111.9 Q128 106.6 116 106.9" fill="none" stroke="#1b1217" stroke-width="4.4" stroke-linecap="round"/><path d="M86.5 172 Q100 183 113.5 172" fill="none" stroke="#1b1217" stroke-width="4.6" stroke-linecap="round"/><path d="M38 160 Q22 184 26 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="194" r="4.4" fill="#2a1d24"/><path d="M162 160 Q178 184 174 194" fill="none" stroke="#2a1d24" stroke-width="4.6" stroke-linecap="round"/><circle cx="174" cy="194" r="4.4" fill="#2a1d24"/><rect x="15" y="222.6" width="30" height="18.9" rx="3.4" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 30 232)"/><rect x="17.6" y="218.4" width="30" height="18.9" rx="3.4" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(6 32.6 227.8)"/><rect x="20.2" y="214.2" width="30" height="18.9" rx="3.4" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(-6 35.2 223.6)"/></g></g></svg></div>
+ </div>
+ </div>
+ <footer class="foot"><span>&copy; 2026 Yield LLC. All rights reserved.</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@getyield.io">Support</a>
+  <p class="legalnote">Yield is not a financial advisor and does not provide financial advice. Yield is not affiliated with, endorsed by, or sponsored by any card issuer. Card names, logos and benefit programs are trademarks of their respective owners. Product screens and animated demonstrations on this page are simulated and illustrate how Yield presents information. They are not a guarantee of any particular outcome, and all figures shown are illustrative. Benefit terms, prices, merchant refund policies and issuer offers change without notice. Always verify details with your issuer or merchant.</p></footer>
+</div></section>
+</main>
 </body>
 </html>

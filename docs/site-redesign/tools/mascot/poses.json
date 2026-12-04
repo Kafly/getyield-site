@@ -1,0 +1,830 @@
+{
+ "character": "Final: round, soft, amber to coral, side ears, a gold card chip, no cheek tint",
+ "box": "viewBox 0 0 140 175, Fold's own; draw at width = size, height = size x 1.25, overflow visible (cards, ears and extras reach past the box), as OnbFold does",
+ "design_space": "the numbers are in a 200 x 250 design space drawn at scale 0.7; body centred at (100, 150), rx 70, ry 66; feet at y 236; tilt and stretch pivot on (100, 236)",
+ "names": {
+  "fold": [
+   "neutral",
+   "worried",
+   "annoyed",
+   "thinking",
+   "sly",
+   "surprised",
+   "delighted",
+   "relieved",
+   "determined",
+   "eager",
+   "counting",
+   "proud",
+   "hopeful",
+   "celebrating",
+   "nod"
+  ],
+  "mine": [
+   "calm",
+   "hello",
+   "heads-up",
+   "reassuring",
+   "oops"
+  ]
+ },
+ "fields": {
+  "eyes": "left, right: dot | happy (arc up) | calm (arc down, closed) | lid (half-lidded) | set (top cut flat by setCut) | squeeze (> <)",
+  "open": "eye height, 1 = drawn size",
+  "look": "-1..1 x, y; the body leans toward it",
+  "setCut": "the share of a set eye cut flat at the top",
+  "brow": "lift (up), worry (inner ends up; negative = inner ends down), raise (right brow extra), flat (1 = straight)",
+  "mouth": "curve | o | wobble | smirk, with curve, open, width, offset, size",
+  "arms": "rest | wave | open | chin | joy | heart | cheer | scratch | worried | crossed | fist | hips | countPoint",
+  "tilt": "degrees; positive leans right",
+  "stretch": "squash (-) or stretch (+)",
+  "ears": "left, right: 1 perked (40 deg from upright), 0 resting (72), -1 drooped (140)",
+  "cards": "stack: gathered at its feet | slip: its count gathered, three more slipping (Fold's P1) | fanGround: its count fanned out where it lies (proud, celebrating)",
+  "extra": "dots (thinking) | check (nod) | confetti (celebrating)"
+ },
+ "fill": "Fold's rule: cards = round(fill x 7), 0 to 7; with no fill, 3. The per-pose SVGs carry 3; the story SVGs carry each page's count.",
+ "story": [
+  {
+   "page": "P1",
+   "pose": "worried",
+   "fill": 0.14,
+   "cards": 1
+  },
+  {
+   "page": "P2",
+   "pose": "hopeful",
+   "fill": 0.29,
+   "cards": 2
+  },
+  {
+   "page": "P3A",
+   "pose": "thinking",
+   "fill": 0.43,
+   "cards": 3
+  },
+  {
+   "page": "P3B",
+   "pose": "nod",
+   "fill": 0.43,
+   "cards": 3
+  },
+  {
+   "page": "P4",
+   "pose": "surprised",
+   "fill": 0.57,
+   "cards": 4
+  },
+  {
+   "page": "P5",
+   "pose": "delighted",
+   "fill": 0.71,
+   "cards": 5
+  },
+  {
+   "page": "P6A",
+   "pose": "heads-up",
+   "fill": 0.86,
+   "cards": 6
+  },
+  {
+   "page": "P6B",
+   "pose": "relieved",
+   "fill": 0.86,
+   "cards": 6
+  },
+  {
+   "page": "P7",
+   "pose": "determined",
+   "fill": 1,
+   "cards": 7
+  },
+  {
+   "page": "P8",
+   "pose": "eager",
+   "fill": 0,
+   "cards": 0
+  },
+  {
+   "page": "P9",
+   "pose": "hopeful",
+   "fill": 0,
+   "cards": 0
+  },
+  {
+   "page": "P11",
+   "pose": "eager",
+   "fill": 0,
+   "cards": 0
+  },
+  {
+   "page": "P13",
+   "pose": "counting",
+   "fill": 0.29,
+   "cards": 2
+  },
+  {
+   "page": "P14",
+   "pose": "proud",
+   "fill": 0.96,
+   "cards": 7
+  },
+  {
+   "page": "P15",
+   "pose": "hopeful",
+   "fill": 0.96,
+   "cards": 7
+  },
+  {
+   "page": "P16",
+   "pose": "celebrating",
+   "fill": 1,
+   "cards": 7
+  }
+ ],
+ "poses": {
+  "neutral": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 1,
+   "look": [
+    0,
+    0
+   ],
+   "brow": {
+    "lift": 0,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.35,
+    "open": 0,
+    "width": 0.8,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "rest",
+   "tilt": 0,
+   "stretch": 0,
+   "ears": [
+    0,
+    0
+   ],
+   "cards": "stack"
+  },
+  "worried": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 1.1,
+   "look": [
+    0,
+    0.2
+   ],
+   "brow": {
+    "lift": 0.4,
+    "worry": 1,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "wobble",
+    "curve": 0.35,
+    "open": 0,
+    "width": 0.8,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "worried",
+   "tilt": -2,
+   "stretch": -0.05,
+   "ears": [
+    -1,
+    -1
+   ],
+   "cards": "slip"
+  },
+  "annoyed": {
+   "fold": true,
+   "eyes": [
+    "lid",
+    "lid"
+   ],
+   "open": 1,
+   "look": [
+    -0.5,
+    0
+   ],
+   "brow": {
+    "lift": -0.35,
+    "worry": -0.3,
+    "raise": 0,
+    "flat": 1
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": -0.05,
+    "open": 0,
+    "width": 0.6,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "crossed",
+   "tilt": -5,
+   "stretch": 0,
+   "ears": [
+    -0.4,
+    -0.4
+   ],
+   "cards": "stack"
+  },
+  "thinking": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 0.9,
+   "look": [
+    0.75,
+    -0.75
+   ],
+   "brow": {
+    "lift": 0.1,
+    "worry": -0.15,
+    "raise": 0.9,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.1,
+    "open": 0,
+    "width": 0.5,
+    "offset": 5,
+    "size": 1
+   },
+   "arms": "chin",
+   "tilt": 7,
+   "stretch": 0,
+   "ears": [
+    0.3,
+    -0.3
+   ],
+   "cards": "stack",
+   "extra": "dots"
+  },
+  "sly": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "happy"
+   ],
+   "open": 1,
+   "look": [
+    0.5,
+    0
+   ],
+   "brow": {
+    "lift": -0.1,
+    "worry": 0,
+    "raise": 0.7,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "smirk",
+    "curve": 0.5,
+    "open": 0,
+    "width": 0.8,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "hips",
+   "tilt": 5,
+   "stretch": 0,
+   "ears": [
+    0.2,
+    0.7
+   ],
+   "cards": "stack"
+  },
+  "surprised": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 1.32,
+   "look": [
+    0,
+    0
+   ],
+   "brow": {
+    "lift": 1.25,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "o",
+    "curve": 0.35,
+    "open": 0,
+    "width": 0.8,
+    "offset": 0,
+    "size": 1.2
+   },
+   "arms": "open",
+   "tilt": -3,
+   "stretch": 0.08,
+   "ears": [
+    1,
+    1
+   ],
+   "cards": "stack"
+  },
+  "delighted": {
+   "fold": true,
+   "eyes": [
+    "happy",
+    "happy"
+   ],
+   "open": 1,
+   "look": [
+    0,
+    0
+   ],
+   "brow": {
+    "lift": 0.5,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 1,
+    "open": 0.75,
+    "width": 1.1,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "joy",
+   "tilt": 0,
+   "stretch": 0.05,
+   "ears": [
+    0.9,
+    0.9
+   ],
+   "cards": "stack"
+  },
+  "relieved": {
+   "fold": true,
+   "eyes": [
+    "calm",
+    "calm"
+   ],
+   "open": 1,
+   "look": [
+    0,
+    0
+   ],
+   "brow": {
+    "lift": 0.15,
+    "worry": 0.45,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.55,
+    "open": 0,
+    "width": 0.9,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "rest",
+   "tilt": -3,
+   "stretch": -0.05,
+   "ears": [
+    -0.5,
+    -0.5
+   ],
+   "cards": "stack"
+  },
+  "determined": {
+   "fold": true,
+   "eyes": [
+    "set",
+    "set"
+   ],
+   "open": 0.95,
+   "look": [
+    0.3,
+    0
+   ],
+   "brow": {
+    "lift": 0.05,
+    "worry": 0,
+    "raise": 0,
+    "flat": 1
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.45,
+    "open": 0,
+    "width": 0.8,
+    "offset": 2,
+    "size": 1
+   },
+   "arms": "fist",
+   "tilt": 3,
+   "stretch": 0,
+   "ears": [
+    0.5,
+    0.5
+   ],
+   "cards": "stack",
+   "setCut": 0.2
+  },
+  "eager": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 1.18,
+   "look": [
+    0.2,
+    -0.35
+   ],
+   "brow": {
+    "lift": 0.85,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.75,
+    "open": 0.55,
+    "width": 0.85,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "joy",
+   "tilt": 3,
+   "stretch": 0.05,
+   "ears": [
+    1,
+    1
+   ],
+   "cards": "stack"
+  },
+  "counting": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 0.78,
+   "look": [
+    -0.55,
+    0.85
+   ],
+   "brow": {
+    "lift": 0.2,
+    "worry": 0.15,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "o",
+    "curve": 0.35,
+    "open": 0,
+    "width": 0.8,
+    "offset": 0,
+    "size": 0.55
+   },
+   "arms": "countPoint",
+   "tilt": -5,
+   "stretch": 0,
+   "ears": [
+    0.1,
+    0.1
+   ],
+   "cards": "stack"
+  },
+  "proud": {
+   "fold": true,
+   "eyes": [
+    "calm",
+    "calm"
+   ],
+   "open": 1,
+   "look": [
+    0,
+    0
+   ],
+   "brow": {
+    "lift": 0.65,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.7,
+    "open": 0.32,
+    "width": 1.15,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "hips",
+   "tilt": -5,
+   "stretch": 0.03,
+   "ears": [
+    0.8,
+    0.8
+   ],
+   "cards": "fanGround"
+  },
+  "hopeful": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 1.05,
+   "look": [
+    0.2,
+    -0.45
+   ],
+   "brow": {
+    "lift": 0.45,
+    "worry": 0.45,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.45,
+    "open": 0,
+    "width": 0.7,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "heart",
+   "tilt": 3,
+   "stretch": 0,
+   "ears": [
+    0.4,
+    0.4
+   ],
+   "cards": "stack"
+  },
+  "celebrating": {
+   "fold": true,
+   "eyes": [
+    "squeeze",
+    "squeeze"
+   ],
+   "open": 1,
+   "look": [
+    0,
+    0
+   ],
+   "brow": {
+    "lift": 0.8,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 1,
+    "open": 1,
+    "width": 1.2,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "cheer",
+   "tilt": 0,
+   "stretch": 0.08,
+   "ears": [
+    1,
+    1
+   ],
+   "cards": "fanGround",
+   "extra": "confetti"
+  },
+  "nod": {
+   "fold": true,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 0.88,
+   "look": [
+    0.15,
+    0.45
+   ],
+   "brow": {
+    "lift": 0.25,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.55,
+    "open": 0,
+    "width": 0.6,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "rest",
+   "tilt": 8,
+   "stretch": 0,
+   "ears": [
+    0.3,
+    0.3
+   ],
+   "cards": "stack",
+   "extra": "check"
+  },
+  "calm": {
+   "fold": false,
+   "eyes": [
+    "calm",
+    "calm"
+   ],
+   "open": 1,
+   "look": [
+    0,
+    0
+   ],
+   "brow": {
+    "lift": -0.15,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.5,
+    "open": 0,
+    "width": 0.85,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "rest",
+   "tilt": 0,
+   "stretch": -0.03,
+   "ears": [
+    -0.2,
+    -0.2
+   ],
+   "cards": "stack"
+  },
+  "hello": {
+   "fold": false,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 1.05,
+   "look": [
+    0.3,
+    0
+   ],
+   "brow": {
+    "lift": 0.45,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.9,
+    "open": 0.5,
+    "width": 1,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "wave",
+   "tilt": 4,
+   "stretch": 0,
+   "ears": [
+    0.6,
+    0.9
+   ],
+   "cards": "stack"
+  },
+  "heads-up": {
+   "fold": false,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 1.25,
+   "look": [
+    0.4,
+    -0.3
+   ],
+   "brow": {
+    "lift": 1,
+    "worry": 0,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "o",
+    "curve": 0.35,
+    "open": 0,
+    "width": 0.8,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "open",
+   "tilt": 5,
+   "stretch": 0.05,
+   "ears": [
+    1,
+    1
+   ],
+   "cards": "stack"
+  },
+  "reassuring": {
+   "fold": false,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 0.85,
+   "look": [
+    -0.2,
+    0.15
+   ],
+   "brow": {
+    "lift": 0.25,
+    "worry": 0.6,
+    "raise": 0,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "curve",
+    "curve": 0.5,
+    "open": 0,
+    "width": 0.8,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "heart",
+   "tilt": -6,
+   "stretch": 0,
+   "ears": [
+    -0.3,
+    -0.3
+   ],
+   "cards": "stack"
+  },
+  "oops": {
+   "fold": false,
+   "eyes": [
+    "dot",
+    "dot"
+   ],
+   "open": 0.95,
+   "look": [
+    -0.6,
+    0.1
+   ],
+   "brow": {
+    "lift": 0.35,
+    "worry": 0.8,
+    "raise": 0.3,
+    "flat": 0
+   },
+   "mouth": {
+    "shape": "wobble",
+    "curve": 0.35,
+    "open": 0,
+    "width": 0.8,
+    "offset": 0,
+    "size": 1
+   },
+   "arms": "scratch",
+   "tilt": -7,
+   "stretch": 0,
+   "ears": [
+    -0.7,
+    0.2
+   ],
+   "cards": "stack"
+  }
+ }
+}
