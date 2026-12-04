@@ -1,634 +1,297 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-notify="off">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="impact-site-verification" value="97d4e8cb-73d1-4102-96f1-ebc616f4cbee">
-<title>Yield · fights for your money</title>
-<meta name="description" content="Your card credits expire quietly. Your bills climb without a notice. The price of what you just bought falls a week later. Yield watches all of it and hands you the move while it still pays.">
-<meta name="theme-color" content="#0B0908">
+<title>Yield: more from the cards you already have</title>
+<meta name="description" content="Yield reads your credit cards and shows you what came back, what is still open, and what to do next. Coming to iPhone.">
+<meta name="theme-color" content="#d6f0ff">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/assets/yield-icon.png">
-<meta property="og:title" content="Yield · fights for your money">
-<meta property="og:description" content="Card credits, refund windows, creeping bills and the wrong card at checkout. Yield watches all of it and hands you the move while it still pays.">
+<meta property="og:title" content="Yield: more from the cards you already have">
+<meta property="og:description" content="Yield reads your credit cards and shows you what came back, what is still open, and what to do next.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getyield.io">
 <meta property="og:image" content="https://getyield.io/assets/yield-icon.png">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Schibsted+Grotesk:wght@400..800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="/assets/yield.css">
-<style>
-/* ── homepage composition ───────────────────────────────────── */
-header{padding:118px 0 88px;position:relative;overflow:hidden}
-.halo{position:absolute;width:1080px;height:1080px;right:-300px;top:-320px;
-  background:radial-gradient(circle,rgba(201,162,39,.14),transparent 60%);pointer-events:none}
-.halo2{position:absolute;width:760px;height:760px;left:-360px;bottom:-420px;
-  background:radial-gradient(circle,rgba(201,162,39,.06),transparent 64%);pointer-events:none}
-.hero{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,5vw,68px);
-  align-items:center;position:relative}
-.hero h1{font-size:clamp(42px,5.9vw,76px)}
-.hero .lede{font-size:20px;color:var(--grey);max-width:47ch;margin-top:24px;line-height:1.6}
-.hero .lede b{color:var(--bone);font-weight:600}
-.tagline{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--hair);
-  padding:7px 15px;border-radius:999px;margin-bottom:26px;background:rgba(201,162,39,.07)}
-.tagline .dot{width:6px;height:6px;border-radius:50%;background:var(--green);
-  box-shadow:0 0 10px var(--green);animation:pulse 2.6s var(--ease-soft) infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.tagline span{font-family:var(--mono);font-size:10px;letter-spacing:.15em;
-  text-transform:uppercase;color:var(--gold-l);font-weight:500}
-.trust-strip{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--hair-n)}
-.trust-strip div{font-size:13px;color:var(--muted);max-width:20ch;line-height:1.45}
-.trust-strip b{color:var(--gold-l);font-weight:600;display:block;font-size:13.5px;margin-bottom:2px}
-@media(max-width:960px){.hero{grid-template-columns:1fr}header{padding:104px 0 60px}}
-@media(max-width:560px){
-  .tagline .seg{display:none}
-  .tagline span{font-size:9px;letter-spacing:.12em}
-  .trust-strip{gap:18px}
-  .trust-strip div{max-width:none;flex:1 1 100%}
-}
-
-/* Section level colour, used semantically and sparingly: red where money
-   is leaving, green where it has landed, gold for the brand close. */
-#problem{background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,77,77,.055),transparent 68%)}
-#trust{background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(0,232,122,.05),transparent 68%)}
-#all{background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(201,162,39,.055),transparent 70%)}
-
-.leak-list > div{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
-  padding:18px 0;border-bottom:1px solid var(--hair-n)}
-.leak-list .w{font-size:16.5px;color:var(--grey);line-height:1.45}
-.leak-list .w b{color:var(--bone);font-weight:600}
-.leak-total{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
-  flex-wrap:wrap;padding-top:26px}
-
-.why-col{padding:26px 0;border-top:1px solid var(--hair)}
-.why-col .n{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:14px}
-.why-col h4{margin-bottom:10px}
-.why-col p{color:var(--grey);font-size:15.5px;line-height:1.55}
-
-.step-card{position:relative;overflow:hidden}
-.step-card .num{display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:10px;margin-bottom:16px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold-l);
-  background:linear-gradient(165deg,rgba(201,162,39,.18),rgba(201,162,39,.05));
-  border:1px solid var(--hair);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-.step-card .glow{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle 130px at 88% -6%,rgba(201,162,39,.11),transparent 70%)}
-.step-card h4{margin-bottom:10px;position:relative}
-.step-card p{color:var(--grey);font-size:15.5px;position:relative}
-
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,84px);align-items:center;
-  padding:clamp(58px,7vw,96px) 0;border-top:1px solid var(--hair-n)}
-.feat.rev .txt{order:2}
-.feat .txt .lab{display:block;margin-bottom:16px}
-.feat .txt p{color:var(--grey);font-size:17.5px;margin-top:18px;max-width:45ch;line-height:1.6}
-.feat .note{margin-top:26px;padding:14px 18px;border-radius:var(--r-sm);
-  background:rgba(201,162,39,.05);border:1px solid var(--hair);font-size:14px;color:var(--grey)}
-.feat .note b{color:var(--gold-l);font-weight:600}
-@media(max-width:960px){.feat{grid-template-columns:1fr}.feat.rev .txt{order:0}}
-
-.day{display:grid;grid-template-columns:100px 1fr;max-width:840px;margin:0 auto}
-.day-time{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--gold);
-  padding:22px 0;text-transform:uppercase}
-.day-item{padding:22px 0 22px 28px;border-left:1px solid var(--hair-n);position:relative}
-.day-item::before{content:"";position:absolute;left:-4.5px;top:29px;width:8px;height:8px;
-  border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--ground)}
-.day-item.q::before{background:var(--faint)}
-.day-item.g::before{background:var(--green);box-shadow:0 0 0 4px var(--ground),0 0 12px var(--green)}
-.day-item h4{font-size:17px;margin-bottom:5px}
-.day-item p{color:var(--muted);font-size:14.5px}
-@media(max-width:620px){.day{grid-template-columns:72px 1fr}}
-
-.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
-
-.not-grid{grid-template-columns:repeat(2,1fr)}
-@media(max-width:820px){.not-grid{grid-template-columns:1fr}}
-.faq{max-width:860px;margin:0 auto}
-details{border-bottom:1px solid var(--hair-n)}
-details summary{cursor:pointer;list-style:none;padding:22px 0;display:flex;justify-content:space-between;
-  align-items:center;gap:20px;font-size:18px;font-weight:600;color:var(--bone);transition:color .22s}
-details summary::-webkit-details-marker{display:none}
-details summary:hover{color:var(--gold-l)}
-details summary .plus{font-family:var(--mono);color:var(--gold);flex:none;
-  transition:transform .35s var(--ease)}
-details[open] summary .plus{transform:rotate(45deg)}
-details .ans{padding:0 0 24px;color:var(--grey);font-size:16px;max-width:74ch;line-height:1.65}
-
-.purpose{text-align:center;background:radial-gradient(ellipse 62% 54% at 50% 36%,rgba(201,162,39,.13),transparent 70%)}
-.purpose h2{font-size:clamp(36px,5.8vw,78px);line-height:1.0;letter-spacing:-.038em}
-.purpose p{color:var(--grey);font-size:18.5px;max-width:58ch;margin:28px auto 0;line-height:1.65}
-.purpose .mark-lg{height:64px;width:auto;margin:0 auto 32px;
-  filter:drop-shadow(0 8px 26px rgba(201,162,39,.45))}
-</style>
+<link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('moving');setTimeout(function(){if(!window.__yd)d.classList.remove('moving')},4000)}})(document.documentElement)</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-
-<nav>
-  <div class="nav-in">
-    <a href="/" class="mark" aria-label="Yield home">
-      <img src="/assets/yield-mark.png" alt="">
-      <span class="wm">yield</span>
-    </a>
-    <div class="nav-links">
-      <a href="#problem">The problem</a><a href="#work">The work</a><a href="#all">Everything</a>
-      <a href="#trust">Trust</a><a href="#not">Clarity</a><a href="#purpose">Purpose</a>
-    </div>
-    <a class="btn sm" href="#" onclick="soon(event)">Get the app</a>
+<a class="skip" href="#choose">Skip to the examples</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="f-worried-day-1" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 108Q8 100 12 88M120 108Q132 100 128 88" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="74" width="88" height="24" rx="3" fill="#2a1a12"/><rect x="30" y="78" width="11" height="18" rx="2" fill="#1d3b6e"/><rect x="20" y="18" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="25" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 37.22 L62.16 32.32 M77.84 32.32 L89.6 37.22" stroke="#fff3e6" stroke-width="2.548" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="46.04" rx="4.9" ry="6.37" fill="#fff3e6"/><ellipse cx="82.74" cy="46.04" rx="4.9" ry="6.37" fill="#fff3e6"/><circle cx="58.828" cy="43.492" r="1.764" fill="#fff"/><circle cx="84.30799999999999" cy="43.492" r="1.764" fill="#fff"/><path d="M62.16 61.72 Q66.08 56.82 70 60.74 Q73.92 56.82 77.84 61.72" stroke="#fff3e6" stroke-width="2.548" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M93.52 30.36 q3.92 6.859999999999999 0 8.82 q-3.92 -1.96 0 -8.82Z" fill="#015477"/><g><rect x="104" y="150" width="24" height="16" rx="3" fill="#b8862e" stroke="#2a1d24" stroke-width="2" transform="rotate(30 116 158)"/><rect x="10" y="154" width="24" height="16" rx="3" fill="#1d3b6e" stroke="#2a1d24" stroke-width="2" transform="rotate(-24 22 162)"/><rect x="112" y="128" width="22" height="14" rx="3" fill="#f08a3c" stroke="#2a1d24" stroke-width="2" transform="rotate(50 123 135)"/></g></symbol><symbol id="f-surprised-day-4" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="66" width="88" height="32" rx="3" fill="#2a1a12"/><rect x="30" y="70" width="11" height="26" rx="2" fill="#1d3b6e"/><rect x="43.5" y="72" width="11" height="26" rx="2" fill="#b8862e"/><rect x="57" y="70" width="11" height="26" rx="2" fill="#f08a3c"/><rect x="70.5" y="72" width="11" height="26" rx="2" fill="#16754a"/><rect x="20" y="10" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="17" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 21.38 Q57.26 17.46 63.14 21.38 M76.86 21.38 Q82.74 17.46 89.6 21.38" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="37.06" rx="5.88" ry="7.35" fill="#fff3e6"/><ellipse cx="82.74" cy="37.06" rx="5.88" ry="7.35" fill="#fff3e6"/><circle cx="59.22" cy="34.12" r="1.764" fill="#fff"/><circle cx="84.7" cy="34.12" r="1.764" fill="#fff"/><ellipse cx="70" cy="52.74" rx="4.41" ry="5.39" fill="#fff3e6"/></symbol><symbol id="f-counting-day-4" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="76" width="88" height="22" rx="3" fill="#2a1a12"/><rect x="30" y="80" width="11" height="16" rx="2" fill="#1d3b6e"/><rect x="43.5" y="82" width="11" height="16" rx="2" fill="#b8862e"/><rect x="57" y="80" width="11" height="16" rx="2" fill="#f08a3c"/><rect x="70.5" y="82" width="11" height="16" rx="2" fill="#16754a"/><rect x="20" y="20" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="27" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 38.24 Q57.26 35.3 63.14 38.24 M76.86 38.24 Q82.74 35.3 89.6 38.24" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="51.96" rx="4.41" ry="4.9" fill="#fff3e6"/><ellipse cx="82.74" cy="51.96" rx="4.41" ry="4.9" fill="#fff3e6"/><circle cx="58.632" cy="50" r="1.764" fill="#fff"/><circle cx="84.112" cy="50" r="1.764" fill="#fff"/><ellipse cx="71.96" cy="62.74" rx="2.94" ry="2.548" fill="#fff3e6"/></symbol><symbol id="f-delighted-day-4" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 106Q4 98 6 78M120 106Q136 98 134 78" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="64" width="88" height="34" rx="3" fill="#2a1a12"/><rect x="30" y="68" width="11" height="28" rx="2" fill="#1d3b6e"/><rect x="43.5" y="70" width="11" height="28" rx="2" fill="#b8862e"/><rect x="57" y="68" width="11" height="28" rx="2" fill="#f08a3c"/><rect x="70.5" y="70" width="11" height="28" rx="2" fill="#16754a"/><rect x="20" y="8" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="15" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 23.3 Q57.26 19.38 63.14 23.3 M76.86 23.3 Q82.74 19.38 89.6 23.3" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.379999999999995 37.02 Q57.26 29.18 63.14 37.02 M76.86 37.02 Q82.74 29.18 88.62 37.02" stroke="#fff3e6" stroke-width="2.94" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.2 44.86 Q70 61.519999999999996 79.8 44.86Z" fill="#fff3e6"/><path d="M65.1 51.72 Q70 56.620000000000005 74.9 51.72" fill="#ff8a8a"/><circle cx="48.44" cy="45.84" r="4.41" fill="#ff9a9a" opacity=".75"/><circle cx="91.56" cy="45.84" r="4.41" fill="#ff9a9a" opacity=".75"/><path d="M36.68 12.52 l-3.92 -4.9 M43.54 5.660000000000004 l-0.98 -6.859999999999999 M103.32 12.52 l3.92 -4.9 M96.46000000000001 5.660000000000004 l0.98 -6.859999999999999" stroke="#9a5200" stroke-width="2.548" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="f-surprised-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="66" width="88" height="32" rx="3" fill="#2a1a12"/><rect x="30" y="70" width="11" height="26" rx="2" fill="#1d3b6e"/><rect x="43.5" y="72" width="11" height="26" rx="2" fill="#b8862e"/><rect x="57" y="70" width="11" height="26" rx="2" fill="#f08a3c"/><rect x="20" y="10" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="17" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 21.38 Q57.26 17.46 63.14 21.38 M76.86 21.38 Q82.74 17.46 89.6 21.38" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="37.06" rx="5.88" ry="7.35" fill="#fff3e6"/><ellipse cx="82.74" cy="37.06" rx="5.88" ry="7.35" fill="#fff3e6"/><circle cx="59.22" cy="34.12" r="1.764" fill="#fff"/><circle cx="84.7" cy="34.12" r="1.764" fill="#fff"/><ellipse cx="70" cy="52.74" rx="4.41" ry="5.39" fill="#fff3e6"/></symbol><symbol id="f-annoyed-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q10 122 26 126M120 112Q130 122 114 126" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="83" width="88" height="15" rx="3" fill="#2a1a12"/><rect x="30" y="87" width="11" height="9" rx="2" fill="#1d3b6e"/><rect x="43.5" y="89" width="11" height="9" rx="2" fill="#b8862e"/><rect x="57" y="87" width="11" height="9" rx="2" fill="#f08a3c"/><rect x="20" y="27" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="34" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 45.24 Q57.26 44.26 63.14 46.22 M76.86 46.22 Q82.74 44.26 89.6 45.24" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.379999999999995 54.06 L63.14 54.06 M76.86 54.06 L88.62 54.06" stroke="#fff3e6" stroke-width="2.94" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="57" rx="3.92" ry="2.94" fill="#fff3e6"/><ellipse cx="82.74" cy="57" rx="3.92" ry="2.94" fill="#fff3e6"/><path d="M63.14 69.74 Q67.06 66.8 70 69.74 Q72.94 72.68 76.86 69.74" stroke="#fff3e6" stroke-width="2.548" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.48 64.84 q5.88 -2.94 9.8 0 q3.92 2.94 8.82 -0.98" stroke="#6b6067" stroke-width="2.156" fill="none" stroke-linecap="round"/><circle cx="48.44" cy="65.82" r="3.4299999999999997" fill="#ff9a9a" opacity=".55"/><circle cx="91.56" cy="65.82" r="3.4299999999999997" fill="#ff9a9a" opacity=".55"/></symbol><symbol id="f-thinking-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="79" width="88" height="19" rx="3" fill="#2a1a12"/><rect x="30" y="83" width="11" height="13" rx="2" fill="#1d3b6e"/><rect x="43.5" y="85" width="11" height="13" rx="2" fill="#b8862e"/><rect x="57" y="83" width="11" height="13" rx="2" fill="#f08a3c"/><rect x="20" y="23" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="30" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 39.28 Q57.26 38.3 63.14 39.28 M76.86 35.36 Q82.74 31.44 89.6 36.34" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="59.22" cy="49.08" rx="4.41" ry="5.88" fill="#fff3e6"/><ellipse cx="84.7" cy="49.08" rx="4.41" ry="5.88" fill="#fff3e6"/><circle cx="60.69" cy="46.63" r="1.764" fill="#fff"/><circle cx="86.17" cy="46.63" r="1.764" fill="#fff"/><path d="M66.08 64.76 L75.88 63.78" stroke="#fff3e6" stroke-width="2.548" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="95.48" cy="31.44" r="2.156" fill="#fff3e6"/><circle cx="100.38" cy="24.580000000000002" r="2.94" fill="#fff3e6"/></symbol><symbol id="f-determined-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 110Q8 112 10 124M120 110Q136 104 130 90" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="130" cy="88" r="5" fill="#2a1d24"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="77" width="88" height="21" rx="3" fill="#2a1a12"/><rect x="30" y="81" width="11" height="15" rx="2" fill="#1d3b6e"/><rect x="43.5" y="83" width="11" height="15" rx="2" fill="#b8862e"/><rect x="57" y="81" width="11" height="15" rx="2" fill="#f08a3c"/><rect x="20" y="21" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="28" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 36.3 L63.14 36.3 M76.86 36.3 L89.6 36.3" stroke="#fff3e6" stroke-width="2.7439999999999998" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="49.04" rx="4.9" ry="6.37" fill="#fff3e6"/><ellipse cx="82.74" cy="49.04" rx="4.9" ry="6.37" fill="#fff3e6"/><circle cx="58.828" cy="46.492" r="1.764" fill="#fff"/><circle cx="84.30799999999999" cy="46.492" r="1.764" fill="#fff"/><path d="M62.16 60.8 Q70.98 66.68 78.82 58.84" stroke="#fff3e6" stroke-width="2.94" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M99.4 25.52 l1.96 4.9 l4.9 1.96 l-4.9 1.96 l-1.96 4.9 l-1.96 -4.9 l-4.9 -1.96 l4.9 -1.96Z" fill="#1565a6"/></symbol><symbol id="f-hopeful-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="76" width="88" height="22" rx="3" fill="#2a1a12"/><rect x="30" y="80" width="11" height="16" rx="2" fill="#1d3b6e"/><rect x="43.5" y="82" width="11" height="16" rx="2" fill="#b8862e"/><rect x="57" y="80" width="11" height="16" rx="2" fill="#f08a3c"/><rect x="20" y="20" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="27" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 37.26 Q57.26 33.34 63.14 35.3 M76.86 35.3 Q82.74 33.34 89.6 37.26" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="48.04" rx="4.9" ry="6.37" fill="#fff3e6"/><ellipse cx="82.74" cy="48.04" rx="4.9" ry="6.37" fill="#fff3e6"/><circle cx="58.828" cy="45.492" r="1.764" fill="#fff"/><circle cx="84.30799999999999" cy="45.492" r="1.764" fill="#fff"/><path d="M64.12 59.8 Q70 63.72 75.88 59.8" stroke="#fff3e6" stroke-width="2.548" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="f-thinking-night-4" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#ddd5da" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#ddd5da" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#ddd5da" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#9c6540" stroke="#e7bd94" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="79" width="88" height="19" rx="3" fill="#2a1a12"/><rect x="30" y="83" width="11" height="13" rx="2" fill="#1d3b6e"/><rect x="43.5" y="85" width="11" height="13" rx="2" fill="#b8862e"/><rect x="57" y="83" width="11" height="13" rx="2" fill="#f08a3c"/><rect x="70.5" y="85" width="11" height="13" rx="2" fill="#5fd8a0"/><rect x="20" y="23" width="100" height="60" rx="14" fill="#b8794d" stroke="#e7bd94" stroke-width="3"/><rect x="27" y="30" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 39.28 Q57.26 38.3 63.14 39.28 M76.86 35.36 Q82.74 31.44 89.6 36.34" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="59.22" cy="49.08" rx="4.41" ry="5.88" fill="#fff3e6"/><ellipse cx="84.7" cy="49.08" rx="4.41" ry="5.88" fill="#fff3e6"/><circle cx="60.69" cy="46.63" r="1.764" fill="#fff"/><circle cx="86.17" cy="46.63" r="1.764" fill="#fff"/><path d="M66.08 64.76 L75.88 63.78" stroke="#fff3e6" stroke-width="2.548" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="95.48" cy="31.44" r="2.156" fill="#fff3e6"/><circle cx="100.38" cy="24.580000000000002" r="2.94" fill="#fff3e6"/></symbol><symbol id="f-delighted-night-4" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 106Q4 98 6 78M120 106Q136 98 134 78" stroke="#ddd5da" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#ddd5da" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#ddd5da" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#9c6540" stroke="#e7bd94" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="64" width="88" height="34" rx="3" fill="#2a1a12"/><rect x="30" y="68" width="11" height="28" rx="2" fill="#1d3b6e"/><rect x="43.5" y="70" width="11" height="28" rx="2" fill="#b8862e"/><rect x="57" y="68" width="11" height="28" rx="2" fill="#f08a3c"/><rect x="70.5" y="70" width="11" height="28" rx="2" fill="#5fd8a0"/><rect x="20" y="8" width="100" height="60" rx="14" fill="#b8794d" stroke="#e7bd94" stroke-width="3"/><rect x="27" y="15" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 23.3 Q57.26 19.38 63.14 23.3 M76.86 23.3 Q82.74 19.38 89.6 23.3" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.379999999999995 37.02 Q57.26 29.18 63.14 37.02 M76.86 37.02 Q82.74 29.18 88.62 37.02" stroke="#fff3e6" stroke-width="2.94" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M60.2 44.86 Q70 61.519999999999996 79.8 44.86Z" fill="#fff3e6"/><path d="M65.1 51.72 Q70 56.620000000000005 74.9 51.72" fill="#ff8a8a"/><circle cx="48.44" cy="45.84" r="4.41" fill="#ff9a9a" opacity=".75"/><circle cx="91.56" cy="45.84" r="4.41" fill="#ff9a9a" opacity=".75"/><path d="M36.68 12.52 l-3.92 -4.9 M43.54 5.660000000000004 l-0.98 -6.859999999999999 M103.32 12.52 l3.92 -4.9 M96.46000000000001 5.660000000000004 l0.98 -6.859999999999999" stroke="#ffb85a" stroke-width="2.548" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="f-eager-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 106Q4 98 6 78M120 106Q136 98 134 78" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="68" width="88" height="30" rx="3" fill="#2a1a12"/><rect x="30" y="72" width="11" height="24" rx="2" fill="#1d3b6e"/><rect x="43.5" y="74" width="11" height="24" rx="2" fill="#b8862e"/><rect x="57" y="72" width="11" height="24" rx="2" fill="#f08a3c"/><rect x="20" y="12" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="19" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 25.34 Q57.26 21.42 63.14 25.34 M76.86 25.34 Q82.74 21.42 89.6 25.34" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="39.06" rx="5.39" ry="6.859999999999999" fill="#fff3e6"/><ellipse cx="82.74" cy="39.06" rx="5.39" ry="6.859999999999999" fill="#fff3e6"/><circle cx="59.22" cy="36.12" r="1.764" fill="#fff"/><circle cx="84.7" cy="36.12" r="1.764" fill="#fff"/><path d="M56.28 35.14 l1.96 1.96" stroke="#fff" stroke-width="1.176"/><path d="M62.16 49.84 Q70 61.6 77.84 49.84Z" fill="#fff3e6"/></symbol><symbol id="f-relieved-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="74" width="88" height="24" rx="3" fill="#2a1a12"/><rect x="30" y="78" width="11" height="18" rx="2" fill="#1d3b6e"/><rect x="43.5" y="80" width="11" height="18" rx="2" fill="#b8862e"/><rect x="57" y="78" width="11" height="18" rx="2" fill="#f08a3c"/><rect x="20" y="18" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="25" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 35.26 Q57.26 32.32 63.14 35.26 M76.86 35.26 Q82.74 32.32 89.6 35.26" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.379999999999995 46.04 Q57.26 50.94 63.14 46.04 M76.86 46.04 Q82.74 50.94 88.62 46.04" stroke="#fff3e6" stroke-width="2.94" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M62.16 57.8 Q70 63.68 77.84 57.8" stroke="#fff3e6" stroke-width="2.7439999999999998" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.6 61.72 q-5.88 -1.96 -8.82 2.94 M39.620000000000005 67.6 q-4.9 0 -7.84 3.92" stroke="#6b6067" stroke-width="1.96" fill="none" stroke-linecap="round"/></symbol><symbol id="f-nod-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="74" width="88" height="24" rx="3" fill="#2a1a12"/><rect x="30" y="78" width="11" height="18" rx="2" fill="#1d3b6e"/><rect x="43.5" y="80" width="11" height="18" rx="2" fill="#b8862e"/><rect x="57" y="78" width="11" height="18" rx="2" fill="#f08a3c"/><rect x="20" y="18" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="25" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 35.26 Q57.26 32.32 63.14 35.26 M76.86 35.26 Q82.74 32.32 89.6 35.26" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.379999999999995 48 Q57.26 42.12 63.14 48 M76.86 48 Q82.74 42.12 88.62 48" stroke="#fff3e6" stroke-width="2.94" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M62.16 56.82 Q70 64.66 77.84 56.82" stroke="#fff3e6" stroke-width="2.94" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M99.4 28.4 l3.92 3.92 l7.84 -8.82" stroke="#16754a" stroke-width="2.94" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="f-neutral-day-d" viewBox="0 0 140 175" style="overflow:visible"><path d="M20 112Q6 118 8 132M120 112Q134 118 132 132" stroke="#2a1d24" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M52 148v12M88 148v12" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><path d="M44 162h14M82 162h14" stroke="#2a1d24" stroke-width="4" stroke-linecap="round"/><rect x="20" y="92" width="100" height="58" rx="14" fill="#8f5d3b" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="99" width="86" height="44" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".7"/><rect x="26" y="77" width="88" height="21" rx="3" fill="#2a1a12"/><rect x="30" y="81" width="11" height="15" rx="2" fill="#1d3b6e"/><rect x="43.5" y="83" width="11" height="15" rx="2" fill="#b8862e"/><rect x="57" y="81" width="11" height="15" rx="2" fill="#f08a3c"/><rect x="20" y="21" width="100" height="60" rx="14" fill="#a8704a" stroke="#2a1d24" stroke-width="3"/><rect x="27" y="28" width="86" height="46" rx="10" fill="none" stroke="#f6d7b8" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/><path d="M50.4 38.26 Q57.26 35.32 63.14 38.26 M76.86 38.26 Q82.74 35.32 89.6 38.26" stroke="#fff3e6" stroke-width="2.352" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="57.26" cy="49.04" rx="4.9" ry="6.37" fill="#fff3e6"/><ellipse cx="82.74" cy="49.04" rx="4.9" ry="6.37" fill="#fff3e6"/><circle cx="58.828" cy="46.492" r="1.764" fill="#fff"/><circle cx="84.30799999999999" cy="46.492" r="1.764" fill="#fff"/><path d="M63.14 60.8 Q70 66.68 76.86 60.8" stroke="#fff3e6" stroke-width="2.7439999999999998" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="hero" id="top"><div class="wrap">
+ <div class="bar">
+  <a class="lock" href="/" aria-label="Yield, home"><img src="/assets/y-tile-64.png" width="30" height="30" alt=""><span>Yield</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#choose">See it work</a><a href="#cards" data-cards-link hidden>Your cards</a><a href="#questions">Questions</a></nav>
+  <span class="soon sm off-only"><i></i>Coming to iPhone</span>
+  <a class="btn sm on-only" href="#notify">Notify me</a>
+ </div>
+ <div class="hgrid">
+  <div class="copy">
+   <h1>More from the cards you already have. <em>Less for you to remember.</em></h1>
+   <p class="sub">Yield reads your credit cards and shows you what came back and what to do next.</p>
   </div>
-</nav>
-
-<!-- ══ HERO ══ -->
-<header>
-  <div class="halo"></div><div class="halo2"></div>
-  <div class="wrap">
-    <div class="hero">
-      <div class="rv">
-        <div class="tagline"><i class="dot"></i><span>7 items on watch · 3 windows open<span class="seg"> · 2 bills flagged</span></span></div>
-        <h1>Yield fights for your money.</h1>
-        <p class="lede">The price fell after you bought it. The credit expires Friday. The bill went up nineteen dollars and nobody sent a notice. <b>Yield sees all three, and hands you the move while it still pays.</b></p>
-        <div class="flexrow mt32">
-          <a class="btn" href="#" onclick="soon(event)">Get the app</a>
-          <a class="btn ghost" href="#work">Watch it work</a>
-        </div>
-        <div class="trust-strip">
-          <div><b>Read only</b>Yield never sees your login and cannot move money</div>
-          <div><b>18 cards</b>Across six issuers, every benefit on its own clock</div>
-          <div><b>Nothing sold</b>Not to advertisers, not to brokers</div>
-        </div>
-      </div>
-      <div class="rv" style="transition-delay:.14s">
-        <div class="demo">
-          <div class="stage">
-            <div class="device"><div class="screen"><div class="notch"></div>
-              <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-              <div class="scr" data-demo="home"></div>
-            </div></div>
-          </div>
-          <div class="reflect"></div>
-          <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-        </div>
-      </div>
+  <div class="hdemo demo hero-demo" id="hero-demo" data-n="4" data-at="4" data-fresh data-durs="0,2600,2900,3000" role="group" aria-label="A sample card, in four steps">
+   <div class="hstage">
+    <div class="cardpos" aria-hidden="true"><div class="scene"><div class="cshadow"></div>
+     <div class="card3d"><i class="slab" style="--k:12"></i><i class="slab" style="--k:11"></i><i class="slab" style="--k:10"></i><i class="slab" style="--k:9"></i><i class="slab" style="--k:8"></i><i class="slab" style="--k:7"></i><i class="slab" style="--k:6"></i><i class="slab" style="--k:5"></i><i class="slab" style="--k:4"></i><i class="slab" style="--k:3"></i><i class="slab" style="--k:2"></i><i class="slab" style="--k:1"></i><div class="face"><div class="top"><span class="kind">Your travel card</span><span class="chip"></span></div>
+      <div class="bot"><span class="lab">Back this year</span><div class="figs"><span class="fig word" data-upto="2">Unknown</span><span class="fig" data-step="3"><sup>$</sup>410<small>of $695</small></span></div><span class="meter"><i></i></span></div></div><div class="wall"></div></div>
+    </div></div>
+    <div class="foldpos" aria-hidden="true">
+     <div class="fold" data-upto="1"><svg width="86" height="108" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-worried-day-1"/></svg></div>
+     <div class="fold" data-step="2" data-upto="2"><svg width="86" height="108" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-surprised-day-4"/></svg></div>
+     <div class="fold" data-step="3" data-upto="3"><svg width="86" height="108" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-counting-day-4"/></svg></div>
+     <div class="fold hop" data-step="4"><svg width="86" height="108" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-delighted-day-4"/></svg></div>
     </div>
+    <div class="pstack">
+     <div class="panel" data-upto="1"><div class="plabel"><span>The fee</span><span>Sample</span></div>
+      <p class="pbig">This card costs <b>$695</b> a year.</p>
+      <p class="pline">What has come back so far: Unknown.</p></div>
+     <div class="panel" data-step="2" data-upto="2"><div class="plabel"><span>What it came with</span><span>Sample</span></div>
+      <div class="row"><b>Airline fees</b><span>$200 a year</span></div><div class="row"><b>Dining</b><span>$10 a month</span></div>
+      <div class="row"><b>Rides</b><span>$120 a year</span></div><div class="row"><b>Hotel</b><span>$100 a year</span></div>
+      <p class="pfoot">Four credits, already part of the fee.</p></div>
+     <div class="panel" data-step="3" data-upto="3"><div class="plabel"><span>Where you stand</span><span>Sample</span></div>
+      <div class="row"><b>Airline fees</b><span>$180 back<i class="tag open">$20 left</i></span></div><div class="row"><b>Dining</b><span>$110 back<i class="tag open">$10 left</i></span></div>
+      <div class="row"><b>Rides</b><span>$120 back<i class="tag ok">All back</i></span></div><div class="row"><b>Hotel</b><span>$0 back<i class="tag open">$100 left</i></span></div>
+      <div class="total"><span>Back this year</span><b>$410</b></div></div>
+     <div class="panel" data-step="4"><div class="plabel"><span>Your next step</span><span>Sample</span></div>
+      <p class="pbig">Use the <b>$100</b> hotel credit.</p>
+      <p class="pline">It closes Dec 31. You book the stay. Yield counts it when it posts.</p>
+      <span class="appbtn">Ways to use it</span>
+      <p class="pfoot">$410 back this year. $130 ready to use.</p></div>
+    </div>
+   </div>
+   <div class="hsteps"><button class="seg s1" data-go="1"><i></i>The fee</button><button class="seg s2" data-go="2"><i></i>What it came with</button><button class="seg s3" data-go="3"><i></i>Where you stand</button><button class="seg s4" data-go="4"><i></i>Your next step</button></div>
+   <div class="hctrl"><span class="smp">Sample</span><button class="rp" data-replay>Replay</button></div>
   </div>
-</header>
-
-<!-- ══ PROBLEM ══ -->
-<section class="sec sec-gold" id="problem">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">The problem</span>
-      <h2>Money leaves quietly. That is the design.</h2>
-      <p>An unused credit is profit. A quiet price increase is margin. A refund window that closes is a refund nobody had to pay. <b>Every one of these is somebody's plan, and none of them are yours.</b></p>
-    </div>
-    <div class="leak-list" data-stagger="300">
-      <div><div class="w">The hotel credit that expired in December. <b>Nobody sent a reminder.</b></div><div class="mv md r">$300</div></div>
-      <div><div class="w">The internet bill that climbed at renewal. <b>No announcement, no email.</b></div><div class="mv md r">$240</div></div>
-      <div><div class="w">The price that fell nine days after you bought it. <b>The window was still open.</b></div><div class="mv md r">$71</div></div>
-      <div><div class="w">The streaming bill one of your cards already covers. <b>Charged to the wrong one.</b></div><div class="mv md r">$84</div></div>
-      <div><div class="w">Groceries on the 1x card while the 4x sat in your wallet. <b>Every single week.</b></div><div class="mv md r">$188</div></div>
-    </div>
-    <div class="leak-total rv">
-      <span class="lab">One year, one household, nothing unusual</span>
-      <span class="mv xl r" data-count="883" data-pre="$" data-delay="1500">$0</span>
-    </div>
-    <p class="lab sm mt16">Illustrative figures from a simulated Yield account</p>
+  <div class="cta">
+   <span class="soon off-only"><i></i>Coming to iPhone.</span>
+   <a class="btn on-only" href="#notify">Notify me <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+   <p class="paid"><b>Yield is a paid app.</b></p>
   </div>
-</section>
+  <p class="note">A sample card with sample figures. Yours depend on your cards and what you buy.</p>
+ </div>
+</div></header>
 
-<!-- ══ WHY ══ -->
-<section class="sec sec-hair">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Why it works</span>
-      <h2>Nobody on the other side is being careless.</h2>
-      <p>Every one of these systems is working exactly as intended. The friction is the product.</p>
-    </div>
-    <div class="grid-3">
-      <div class="why-col rv"><div class="n">01</div><h4>Your issuer will not remind you</h4>
-        <p>A credit that expires unused is margin that never had to be paid out. There is no department whose job is to make sure you spend it. There is a department whose job is to make sure you keep paying the fee.</p></div>
-      <div class="why-col rv" style="transition-delay:.09s"><div class="n">02</div><h4>The refund window is quiet on purpose</h4>
-        <p>Most large retailers will refund a price difference inside a set window. Almost nobody asks, because almost nobody is still watching the price of something they already own.</p></div>
-      <div class="why-col rv" style="transition-delay:.18s"><div class="n">03</div><h4>Your bills rise on a schedule</h4>
-        <p>Introductory rates end. Renewal premiums step up. The increase arrives inside a line item you stopped reading eleven months ago, and it compounds every year you do not challenge it.</p></div>
-    </div>
+<main>
+<section class="choose" id="choose" aria-labelledby="choose-h"><div class="wrap">
+ <h2 id="choose-h">Which of these <em>sounds familiar?</em></h2>
+ <p class="lede">Pick one and watch it get sorted. Each is a sample.</p>
+ <ul class="choices">
+  <li><a class="choice" href="#benefits" data-open="benefits-demo"><span class="fi" aria-hidden="true"><svg width="56" height="70" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-worried-day-1"/></svg></span>I pay for a card and forget its credits.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#price-drop" data-open="price-drop-demo"><span class="fi" aria-hidden="true"><svg width="56" height="70" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-surprised-day-d"/></svg></span>I bought it, then the price dropped.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#bills" data-open="bills-demo"><span class="fi" aria-hidden="true"><svg width="56" height="70" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-annoyed-day-d"/></svg></span>A bill went up and I noticed late.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#which-card" data-open="which-card-demo"><span class="fi" aria-hidden="true"><svg width="56" height="70" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-thinking-day-d"/></svg></span>I guess which card to use.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#plan" data-open="plan-demo"><span class="fi" aria-hidden="true"><svg width="56" height="70" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-determined-day-d"/></svg></span>I carry a balance and want a plan.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+  <li><a class="choice" href="#quiet" data-open="quiet-demo"><span class="fi" aria-hidden="true"><svg width="56" height="70" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-hopeful-day-d"/></svg></span>I only want to hear when something needs me.<span class="go" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></li>
+ </ul>
+</div></section>
+
+<section class="ch stage" id="benefits" aria-labelledby="benefits-h"><div class="wrap chg demo ch-demo" id="benefits-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,1900">
+ <div>
+  <h2 id="benefits-h">You paid the bag fee. <em>Did it count?</em></h2>
+  <p class="lede">Yield tells you when a charge counts toward one of your card's credits, and how much of that credit is left.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Dec 3. You pay.</span><div class="mini"><div class="r"><b>Bag fee</b><b>$30.00</b></div><small>On your travel card.</small></div></li>
+   <li class="st" data-step="2"><span class="when">Dec 5. It counts.</span><div class="mini"><b>It counts toward your airline credit.</b><small>Yield matched the charge to the credit.</small></div></li>
+   <li class="st end" data-step="3"><span class="when">Dec 8. It came back.</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="stagebox" aria-hidden="true"><div class="cshadow"></div><div class="scene">
+   <div class="card3d"><i class="slab" style="--k:12"></i><i class="slab" style="--k:11"></i><i class="slab" style="--k:10"></i><i class="slab" style="--k:9"></i><i class="slab" style="--k:8"></i><i class="slab" style="--k:7"></i><i class="slab" style="--k:6"></i><i class="slab" style="--k:5"></i><i class="slab" style="--k:4"></i><i class="slab" style="--k:3"></i><i class="slab" style="--k:2"></i><i class="slab" style="--k:1"></i><div class="face"><div class="top"><span class="kind">Your travel card</span><span class="chip"></span></div>
+    <div class="bot"><span class="lab">Back this year</span><div class="figs"><span class="fig" data-upto="2"><sup>$</sup>380<small>of $695</small></span><span class="fig" data-step="3"><sup>$</sup>410<small>of $695</small></span></div><span class="meter"><i></i></span></div></div><div class="wall"></div></div>
+  </div></div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-thinking-night-4"/></svg></div>
+   <div class="fold hop" data-step="3" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-delighted-night-4"/></svg></div>
+   <div class="panel" data-step="3"><div class="plabel"><span>Airline credit · Sample</span><span class="seal"><i><img src="/assets/y-gold-64.png" width="15" height="24" alt=""></i>Counted</span></div>
+    <p class="ah">Your <b>$30</b> bag fee counted.</p>
+    <div class="kvs"><div class="kv"><span>Back this year</span><b>$180 of $200</b></div><div class="kv"><span>Left to use</span><b>$20</b></div><div class="kv"><span>Closes</span><b>Dec 31</b></div></div>
+    <p class="fine">Your card issuer posted it Dec 8.</p>
+    <span class="appbtn">Ways to use it</span></div>
+   <p class="you" data-step="3"><b>You do the buying.</b> Yield counts it when it comes back.</p>
   </div>
-</section>
+  <div class="ctrl" role="group" aria-label="Steps of this sample"><span class="smp">Sample</span><button class="go" data-go="1" aria-label="Step 1 of 3: You pay"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: It counts"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: It came back"><span>3</span></button><button class="rp" data-replay>Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ START ══ -->
-<section class="sec sec-hair">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Getting started</span>
-      <h2>Three minutes, then it goes quiet.</h2>
-      <p>Only the first step needs you at a keyboard. Yield takes its own time over the second, and comes back once, when it needs a name for something you keep buying.</p>
-    </div>
-    <div class="grid-4">
-      <div class="tile step-card rv"><div class="glow"></div><div class="num">01</div><h4>Connect your cards</h4>
-        <p>Plaid carries the link across more than twelve thousand institutions. Yield finds your cards on it and loads every benefit they owe you, each with its own clock. The connection is read only, and Yield never sees your login.</p></div>
-      <div class="tile step-card rv" style="transition-delay:.07s"><div class="glow"></div><div class="num">02</div><h4>Yield learns what you buy on repeat</h4>
-        <p>You do nothing here. Reading your own purchases, Yield works out what you buy on a rhythm, and roughly how often. Nothing is watched yet. It waits until the habit is clear, so it asks you about the things you actually repurchase.</p></div>
-      <div class="tile step-card rv" style="transition-delay:.14s"><div class="glow"></div><div class="num">03</div><h4>Name the item, once</h4>
-        <p>Yield surfaces the pattern and asks for the exact thing. Forward the order email to your private address and the watch locks on by name, size and store. A transaction says where you spent. A receipt says what you bought.</p></div>
-      <div class="tile step-card rv" style="transition-delay:.21s"><div class="glow"></div><div class="num">04</div><h4>Then nothing, until it matters</h4>
-        <p>No daily digest. No streak to maintain. Yield speaks when a credit is about to die, when a price falls inside a window, when a bill creeps, and when a credit finally posts.</p></div>
-    </div>
+<section class="ch blush" id="price-drop" aria-labelledby="price-drop-h"><div class="wrap chg demo ch-demo" id="price-drop-demo" data-n="3" data-at="3" data-fresh data-durs="500,1600,1900">
+ <div>
+  <h2 id="price-drop-h">You bought it. <em>Then the price dropped.</em></h2>
+  <p class="lede">Forward the receipt or paste a link. If the price falls while the store's refund window is open, Yield shows what you can ask for back and writes the message.</p>
+  <ol class="rail">
+   <li class="st" data-step="1" style="--from:-24px 0"><span class="when">Dec 2. You buy.</span><div class="rcpt"><div><div class="r"><span>HEADPHONES</span><span>$248.00</span></div><small>Receipt forwarded. Sample.</small></div></div></li>
+   <li class="st newprice" data-step="2"><span class="when">Dec 12. The price falls.</span><div class="mini" style="max-width:320px"><div class="r"><b>Now $210.00</b><span class="less">$38.00 less</span></div><small>The store's refund window is open until Dec 16.</small></div></li>
+   <li class="st end" data-step="3"><span class="when">Your next step</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-surprised-day-d"/></svg></div>
+   <div class="fold hop" data-step="3" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-eager-day-d"/></svg></div>
+   <div class="panel" data-step="3"><div class="plabel"><span>Price drop · Sample</span><span>Ask by Dec 16</span></div>
+    <p class="ah"><b>$38.00</b> to ask back.</p>
+    <div class="msg"><span>Your message</span>Hello. I bought these on Dec 2 for $248.00 and they are now $210.00. May I have the $38.00 difference back? My order number is below.<br><span class="appbtn fill">Copy the message</span></div></div>
+   <p class="you" data-step="3"><b>You send it. The store decides.</b> Yield keeps it marked as asked until the refund posts.</p>
   </div>
-</section>
+  <div class="ctrl" role="group" aria-label="Steps of this sample"><span class="smp">Sample</span><button class="go" data-go="1" aria-label="Step 1 of 3: You buy"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: The price falls"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Your next step"><span>3</span></button><button class="rp" data-replay>Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ THE WORK ══ -->
-<section class="sec sec-gold" id="work">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">The work</span>
-      <h2>Five fights, running in the background.</h2>
-      <p>Each one reads your own data. Each one ends with a move you make, and a result Yield counts only once the money actually lands.</p>
+<section class="ch sky bills" id="bills" aria-labelledby="bills-h"><div class="wrap chg demo ch-demo" id="bills-demo" data-n="3" data-at="3" data-fresh data-durs="500,1500,2000">
+ <div>
+  <h2 id="bills-h">Same service. <em>A different bill.</em></h2>
+  <p class="lede">Yield tells you the month a bill on your card goes up. Check rates then compares published plans against what you pay.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Your internet bill</span><div class="mini"><div class="r"><span>November</span><b>$77.00</b></div><div class="r r2" data-step="2"><span>December</span><b>$89.00</b></div><small data-step="2"><span class="up">Up $12 a month.</span> Yield tells you that month.</small></div></li>
+   <li class="st" data-step="3"><span class="when">You run Check rates.</span><div class="mini"><b>8 published plans, compared with your $89.</b><small>For your address and the speed you have now.</small></div></li>
+   <li class="st end" data-step="3"><span class="when">Your next step</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-annoyed-day-d"/></svg></div>
+   <div class="fold hop" data-step="3" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-relieved-day-d"/></svg></div>
+   <div class="panel" data-step="3"><div class="plabel"><span>Check rates · Sample</span><span>Internet</span></div>
+    <p class="ah"><b>6</b> of 8 cost less.</p>
+    <div class="kvs">
+     <div class="plan mine"><b>Your plan</b><em>$89 a month</em><span>300 Mbps</span><span></span></div>
+     <div class="plan best"><b>Lowest plan found</b><em>$69 a month</em><span>300 Mbps</span><span>$240 less over 12 months</span></div>
+     <div class="plan"><b>Next lowest</b><em>$75 a month</em><span>500 Mbps</span><span>$168 less over 12 months</span></div>
     </div>
-
-    <div class="feat">
-      <div class="txt rv">
-        <span class="lab gold">01 · Switchboard</span>
-        <h3>Bills that could ride a benefit you already have.</h3>
-        <p>You are paying full price for something one of your cards already covers. Yield finds those bills and shows you what moving is worth, honestly, including the rewards you give up and the promotions you lose.</p>
-        <p>You make the change at the merchant. Yield watches your statement and confirms the credit only when it posts and matches the charge.</p>
-        <div class="note">Nothing is counted before it posts. <b>A record, not a promise.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="switchboard"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
-
-    <div class="feat rev">
-      <div class="txt rv">
-        <span class="lab gold">02 · Price Drop Refunds</span>
-        <h3>You bought it. The price fell. The window is still open.</h3>
-        <p>Most stores will refund the difference if you ask inside their window. The window is short, and it starts either the day you buy or the day it arrives.</p>
-        <p>Forward the order email. Yield holds the exact item, watches the price, and tells you the day it drops while you can still act. You make the ask. Yield never files anything as you.</p>
-        <div class="note">Exact items, not guesses. <b>Name, size and store.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="pricedrop"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
-
-    <div class="feat">
-      <div class="txt rv">
-        <span class="lab gold">03 · Watchdog</span>
-        <h3>It learns what you buy on repeat.</h3>
-        <p>This is the part no one else does. Before you track anything, Yield reads your own purchases and works out what you buy on a rhythm, and roughly how often. Then it brings you the pattern and asks for the exact item.</p>
-        <p>You name it once, by forwarding the order email, and the watch holds that thing by name, size and store. After that it stays silent for weeks. When a price moves in your favour on something you already buy, you hear about it, with the evidence behind the number.</p>
-        <div class="note">Prices read from public pages and your own receipts. <b>Never your inbox, never your location.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="watchdog"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
-
-    <div class="feat rev">
-      <div class="txt rv">
-        <span class="lab gold">04 · Bill Creep</span>
-        <h3>Your bill went up and nobody told you.</h3>
-        <p>Insurance renewals, internet and cable, home security monitoring. These climb on a schedule, and the increase never arrives as an announcement.</p>
-        <p>Yield watches your own recurring bills and speaks only when one creeps, with what you paid before, what you pay now, and what the going rate looks like so you know what to ask for.</p>
-        <div class="note">Creep in your own bills. <b>Nothing generic, nothing borrowed.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="billcreep"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
-
-    <div class="feat">
-      <div class="txt rv">
-        <span class="lab gold">05 · Point Max</span>
-        <h3>Every purchase that sat on the wrong card.</h3>
-        <p>Yield reads your last month end to end and finds the spend that earned one point where it could have earned four. It names the purchase, the card you used, the card you should have used, and what the gap cost.</p>
-        <p>When the month is clean, it tells you that instead of inventing a miss.</p>
-        <div class="note">"Every purchase already sat on your best card." <b>Also a valid result.</b></div>
-      </div>
-      <div class="rv" style="transition-delay:.12s"><div class="demo">
-        <div class="stage"><div class="device sm"><div class="screen"><div class="notch"></div>
-          <div class="sbar"><span>9:41</span><span>· · ·</span></div>
-          <div class="scr" data-demo="pointmax"></div></div></div></div>
-        <div class="demo-cap"><div class="step"></div><div class="ticks"></div></div>
-      </div></div>
-    </div>
+    <span class="appbtn">Copy the script for the call</span>
+    <p class="fine">Published prices, not offers made to you.</p></div>
+   <p class="you" data-step="3"><b>You make the call or the switch.</b> The script is written for you.</p>
   </div>
-</section>
+  <div class="ctrl" role="group" aria-label="Steps of this sample"><span class="smp">Sample</span><button class="go" data-go="1" aria-label="Step 1 of 3: The bill goes up"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: It shows that month"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Your next step"><span>3</span></button><button class="rp" data-replay>Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ EVERYTHING · drag rail ══ -->
-<section class="sec sec-gold" id="all">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Everything else</span>
-      <h2>The rest of what ships today.</h2>
-      <p>Not a roadmap. Every one of these is a surface in the app right now. <b>Drag to move along the shelf.</b></p>
-    </div>
+<section class="ch blush" id="which-card" aria-labelledby="which-card-h"><div class="wrap chg demo ch-demo wc-demo" id="which-card-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,1900">
+ <div>
+  <h2 id="which-card-h">Know which card <em>to reach for.</em></h2>
+  <p class="lede">Before you pay, ask Yield which card in your wallet gives the most back for what you are buying.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">What are you buying?</span>
+    <div class="cats" role="group" aria-label="What are you buying? A sample"><button data-cat="groceries" aria-pressed="true">Groceries</button><button data-cat="dining" aria-pressed="false">Dining</button><button data-cat="travel" aria-pressed="false">Travel</button></div>
+    <p class="vh" aria-live="polite" data-wc="what">Groceries, $100</p></li>
+   <li class="st" data-step="2"><span class="when">From your wallet</span>
+    <div class="wallet"><div class="wcard every is-best"><span class="best">Best</span><span class="nm">Everyday card</span><span class="rt"><span data-wc="every">3%</span><small>back on this</small></span></div><div class="wcard travel"><span class="best">Best</span><span class="nm">Travel card</span><span class="rt"><span data-wc="travel">1%</span><small>back on this</small></span></div></div></li>
+   <li class="st end" data-step="3"><span class="when">Your next step</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-thinking-day-d"/></svg></div>
+   <div class="fold hop" data-step="3" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-nod-day-d"/></svg></div>
+   <div class="panel" data-step="3" aria-live="polite"><div class="plabel"><span>Which card · Sample</span><span>Per $100</span></div>
+    <p class="ah" data-wc="ans">Use your <b>everyday card</b>.</p>
+    <p class="pline" data-wc="line">$3.00 per $100 as a statement credit. Your travel card gives $1.00.</p>
+    <div class="msg"><span>For next time</span><span data-wc="miss" style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none;font-weight:400;color:inherit;margin:0">In November, 4 grocery purchases went on your travel card. Missed rewards: $5.20.</span></div></div>
+   <p class="you" data-step="3"><b>You choose the card when you pay.</b> Yield shows the reason with it.</p>
   </div>
-  <div class="wrap-wide">
-    <div class="rail-wrap rv" data-rail>
-      <div class="rail">
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">The reading</h4>
-          <p class="sub mt8" style="font-size:15px">What the bureaus will see, and the six mechanics that set it. Position is stated, never graded.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">Payment plans</h4>
-          <p class="sub mt8" style="font-size:15px">One amount, split across your revolving cards and timed to each statement close. The payment stays in your hands.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">AZEO</h4>
-          <p class="sub mt8" style="font-size:15px">Where your portfolio sits against all zero except one, and whether getting there is feasible this cycle.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">Limit increases</h4>
-          <p class="sub mt8" style="font-size:15px">Which issuers you are eligible with, and when their request windows open.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Credit Manager</span><h4 class="mt16">Credit Assurance</h4>
-          <p class="sub mt8" style="font-size:15px">Watches whether your issuer reported a payment that met what each statement required, and keeps the proof row.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Benefit register</h4>
-          <p class="sub mt8" style="font-size:15px">Every credit on every card with its own clock. Reminders at fourteen, seven, three and one day.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Expiring sprint</h4>
-          <p class="sub mt8" style="font-size:15px">The credits that close this month, in the order they die.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Offer Radar</h4>
-          <p class="sub mt8" style="font-size:15px">Targeted offers across the issuers you carry, deduped and ranked by what they are worth to you.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Retention brief</h4>
-          <p class="sub mt8" style="font-size:15px">Your own numbers, gathered before the annual fee call. You make the call.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Card ROI</h4>
-          <p class="sub mt8" style="font-size:15px">Fees in against what actually came back. Verified value only, never projections.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Benefits</span><h4 class="mt16">Which card</h4>
-          <p class="sub mt8" style="font-size:15px">The instant answer, from your own wallet, before you pay.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Foundation</span><h4 class="mt16">Purchase patterns</h4>
-          <p class="sub mt8" style="font-size:15px">Yield works out what you buy on a rhythm, and roughly how often, from your own purchases. It brings you the pattern and asks you to name the item.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Foundation</span><h4 class="mt16">Receipt forwarding</h4>
-          <p class="sub mt8" style="font-size:15px">A private forwarding address, off until you turn it on. It is what makes the watch exact.</p></div>
-        <div class="tile rail-card link"><span class="lab gold">Foundation</span><h4 class="mt16">Trust Vault</h4>
-          <p class="sub mt8" style="font-size:15px">Every automated read on the record. If Yield read it, it is written here.</p></div>
-      </div>
-    </div>
-    <div class="rail-hint"><span class="lab sm">Drag</span><span class="bar"><i></i></span><span class="lab sm">or use the arrow keys</span></div>
-  </div>
-</section>
+  <div class="ctrl" role="group" aria-label="Steps of this sample"><span class="smp">Sample</span><button class="go" data-go="1" aria-label="Step 1 of 3: What you buy"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: Your cards compared"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Your next step"><span>3</span></button><button class="rp" data-replay>Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ A DAY ══ -->
-<section class="sec sec-hair">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">A day with it on</span>
-      <h2>Most days, it says nothing.</h2>
-      <p>This is a busy one. Six notices across sixteen hours, and one of them is the sound of nothing happening.</p>
-    </div>
-    <div class="day" data-stagger="260">
-      <div style="display:contents"><div class="day-time">7:04</div><div class="day-item"><h4>Point Max finished reading July</h4><p>Fourteen purchases sat on the wrong card. The gap was $41.20 in points.</p></div></div>
-      <div style="display:contents"><div class="day-time">9:12</div><div class="day-item g"><h4>CeraVe fell $4.82 at Target</h4><p>Below what you usually pay. Yield had the exact item from a receipt you forwarded in June.</p></div></div>
-      <div style="display:contents"><div class="day-time">1:30</div><div class="day-item q"><h4>Nothing</h4><p>Twenty two price checks ran. None of them were worth interrupting you for.</p></div></div>
-      <div style="display:contents"><div class="day-time">4:48</div><div class="day-item"><h4>Comcast crept $19.99</h4><p>Two bills at the new rate. Typical urban mid tier is $74. You are at $89.99.</p></div></div>
-      <div style="display:contents"><div class="day-time">6:15</div><div class="day-item"><h4>Statement closes in three days</h4><p>Sapphire Reserve reports on Aug 21. Bureaus see the statement, not what you owe today.</p></div></div>
-      <div style="display:contents"><div class="day-time">9:00</div><div class="day-item g"><h4>The Disney credit posted</h4><p>$7.00, matched to the charge and reconciled. Counted once, and only once.</p></div></div>
-    </div>
+<section class="ch sky" id="plan" aria-labelledby="plan-h"><div class="wrap chg demo ch-demo plan-demo" id="plan-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,2000">
+ <div>
+  <h2 id="plan-h">If you carry a balance, <em>a plan from your payday.</em></h2>
+  <p class="lede">Tell Yield when you get paid and how much you will put toward your cards. It shows which card to pay first, how much, and by when.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Dec 15. Payday.</span><div class="mini"><div class="r"><b>Toward your cards</b><b>$300.00</b></div>
+    <div class="budget" aria-hidden="true"><div class="bar3"><i class="a"></i><i class="b"></i><i class="c"></i></div></div></div></li>
+   <li class="st" data-step="2"><span class="when">What each card needs</span><div class="mini"><div class="bkeys">
+    <span><i style="background:#4a78c4"></i>Travel card minimum, $45. About 22 percent.</span>
+    <span><i style="background:#ff9a8c"></i>Store card minimum, $35. About 29 percent.</span>
+    <span><i style="background:#ff7a6b"></i>The other $220 to the highest rate first.</span></div></div></li>
+   <li class="st end" data-step="3"><span class="when">Your plan</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-determined-day-d"/></svg></div>
+   <div class="fold" data-step="3" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-nod-day-d"/></svg></div>
+   <div class="panel" data-step="3"><div class="plabel"><span>Your plan · Sample</span><span>From your Dec 15 payday</span></div>
+    <p class="ah">Pay <b>$255</b> on your store card by Dec 20.</p>
+    <div class="kvs"><div class="kv"><span>Travel card</span><b>$45 by Dec 22</b></div><div class="kv"><span>This pay period</span><b>$300</b></div></div>
+    <p class="fine">Rates are approximate: your card companies don't report how much of each balance is at each rate.</p></div>
+   <p class="you" data-step="3"><b>Nothing is paid until you pay it at your card company.</b> You choose the amount. Yield doesn't decide what you can afford.</p>
   </div>
-</section>
+  <div class="ctrl" role="group" aria-label="Steps of this sample"><span class="smp">Sample</span><button class="go" data-go="1" aria-label="Step 1 of 3: Payday"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: What each card needs"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Your plan"><span>3</span></button><button class="rp" data-replay>Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ TRUST ══ -->
-<section class="sec sec-gold" id="trust">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Trust</span>
-      <h2>The log is the contract.</h2>
-      <p>Yield asks for a lot of visibility into your money. Here is exactly what that buys, and exactly where it stops.</p>
-    </div>
-    <div class="grid-2">
-      <div class="tile rv">
-        <span class="lab gold">What Yield reads</span>
-        <div class="mt24 stack g16">
-          <div class="row"><div class="mono-chip sm icon">◈</div><div class="grow"><div class="t">Card transactions</div><div class="s">To match benefits and verify that credits actually posted</div></div></div>
-          <div class="rule"></div>
-          <div class="row"><div class="mono-chip sm icon">◧</div><div class="grow"><div class="t">Balances and limits</div><div class="s">For statement closes and reporting dates</div></div></div>
-          <div class="rule"></div>
-          <div class="row"><div class="mono-chip sm icon">✉</div><div class="grow"><div class="t">Receipts you forward</div><div class="s">Only ever the ones you send. Off until you turn it on.</div></div></div>
-        </div>
-      </div>
-      <div class="tile gold rv" style="transition-delay:.09s">
-        <span class="lab gold">Where it stops</span>
-        <div class="mt24 stack g16">
-          <div class="row"><div class="grow"><div class="t">Yield never sees your login</div><div class="s">Plaid carries the link. Yield holds no credentials.</div></div></div>
-          <div class="rule gold"></div>
-          <div class="row"><div class="grow"><div class="t">Yield cannot move money</div><div class="s">The connection is read only. Every payment, call and claim is made by you.</div></div></div>
-          <div class="rule gold"></div>
-          <div class="row"><div class="grow"><div class="t">Your data is not for sale</div><div class="s">Not to advertisers, not to brokers.</div></div></div>
-          <div class="rule gold"></div>
-          <div class="row"><div class="grow"><div class="t">Delete it in the app</div><div class="s">Settings, then delete my account. It happens during the request and you get a reference number.</div></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="tile rv mt24" style="border-color:var(--hair-str)">
-      <div class="between">
-        <div style="max-width:62ch">
-          <span class="lab gold">The decisive line</span>
-          <p class="sub mt8" style="font-size:17px"><b>A claim earns its seal when the charge is seen, the credit posts, and the two are matched once.</b> Pending money never lands in the verified column. Estimates stay labelled as estimates.</p>
-        </div>
-        <div class="pill g nodot">Verified value, counted once</div>
-      </div>
-    </div>
+<section class="ch paper quiet" id="quiet" aria-labelledby="quiet-h"><div class="wrap chg demo ch-demo" id="quiet-demo" data-n="3" data-at="3" data-fresh data-durs="500,1300,1500">
+ <div>
+  <h2 id="quiet-h">Some days, <em>nothing needs you.</em></h2>
+  <p class="lede">When there is nothing to do, Yield says so, and that is all it says.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Your credits</span><div class="mini">Nothing of yours closes this week.</div></li>
+   <li class="st" data-step="2"><span class="when">Your bills</span><div class="mini">No bills went up.</div></li>
+   <li class="st end" data-step="3"><span class="when">Today</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-neutral-day-d"/></svg></div>
+   <div class="fold" data-step="3" aria-hidden="true"><svg width="84" height="105" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-relieved-day-d"/></svg></div>
+   <div class="panel qcard" data-step="3"><div class="plabel"><span>Thursday · Sample</span><span></span></div>
+    <p class="ah">Nothing needs you.</p>
+    <p class="pline">Nothing of yours closes this week.</p></div>
   </div>
-</section>
+  <div class="ctrl" role="group" aria-label="Steps of this sample"><span class="smp">Sample</span><button class="go" data-go="1" aria-label="Step 1 of 3: Credits"><span>1</span></button><button class="go" data-go="2" aria-label="Step 2 of 3: Bills"><span>2</span></button><button class="go" data-go="3" aria-label="Step 3 of 3: Today"><span>3</span></button><button class="rp" data-replay>Replay</button></div>
+ </div>
+</div></section>
 
-<!-- ══ NOT THIS ══ -->
-<section class="sec sec-hair" id="not">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Clarity</span>
-      <h2>Four things Yield is not.</h2>
-      <p>Knowing where a product stops is worth as much as knowing what it does. These are deliberate, and they are not on a roadmap.</p>
-    </div>
-    <div class="grid-2 not-grid">
-      <div class="tile rv"><span class="lab red">Not this</span><h4 class="mt16">A budgeting app</h4>
-        <p class="sub mt8" style="font-size:15.5px">Yield does not categorise your spending or build envelopes. It is not trying to change how you spend. It works on money that is already leaving.</p></div>
-      <div class="tile rv" style="transition-delay:.06s"><span class="lab red">Not this</span><h4 class="mt16">A fraud monitor</h4>
-        <p class="sub mt8" style="font-size:15.5px">Your issuer already watches for fraud and is better placed to. Yield reads your transactions to match benefits and verify credits, not to police them.</p></div>
-      <div class="tile rv" style="transition-delay:.12s"><span class="lab red">Not this</span><h4 class="mt16">A card recommendation engine</h4>
-        <p class="sub mt8" style="font-size:15.5px">Yield will not tell you which card to apply for, and earns nothing if you open one. It squeezes value out of the cards you already carry.</p></div>
-      <div class="tile rv" style="transition-delay:.18s"><span class="lab red">Not this</span><h4 class="mt16">A financial advisor</h4>
-        <p class="sub mt8" style="font-size:15.5px">No allocation advice, no investment opinions, no tax guidance, and no promises about your credit score. Informational tools, stated as such.</p></div>
-    </div>
-    <div class="tile gold rv mt24">
-      <div class="between">
-        <div style="max-width:64ch">
-          <span class="lab gold">What it is</span>
-          <p class="sub mt8" style="font-size:17px"><b>The layer that does the work on the cards and bills you already have.</b> One job, done properly, with the receipts to prove it.</p>
-        </div>
-        <a class="btn" href="#work">See the work</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="start" id="start" aria-labelledby="start-h"><div class="wrap">
+ <h2 id="start-h">Connect your credit cards. <em>Yield does the reading.</em></h2>
+ <div class="startfold" aria-hidden="true"><svg width="96" height="120" viewBox="0 0 140 175" aria-hidden="true" focusable="false"><use href="#f-eager-day-d"/></svg></div>
+ <ol class="steps3">
+  <li><b>Connect your credit cards.</b><span>You sign in with your card issuer. Credit cards only, from United States card issuers.</span></li>
+  <li><b>Yield reads them.</b><span>What each card includes, what has come back, and what is still open.</span></li>
+  <li><b>See what it found.</b><span>Your own figures, and the next step for each one.</span></li>
+ </ol>
+</div></section>
 
-<!-- ══ CARDS ══ -->
-<section class="sec sec-hair" id="cards">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="lab gold">Supported cards</span>
-      <h2>Eighteen cards. Six issuers.</h2>
-      <p>Every benefit matched to the catalog, with its own reset rule and expiry window. More get added as the catalog grows.</p>
-    </div>
-    <div class="cardgrid rv">
-      <div class="card-tile">
-        <div data-face="amex-platinum"></div>
-        <div class="meta"><div><div class="cn">Amex Platinum</div><div class="ci">American Express</div></div><div class="mv sm">$895</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="chase-sapphire-reserve"></div>
-        <div class="meta"><div><div class="cn">Sapphire Reserve</div><div class="ci">Chase</div></div><div class="mv sm">$795</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="amex-delta-reserve"></div>
-        <div class="meta"><div><div class="cn">Delta SkyMiles Reserve</div><div class="ci">American Express</div></div><div class="mv sm">$650</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="capital-one-venture-x"></div>
-        <div class="meta"><div><div class="cn">Venture X</div><div class="ci">Capital One</div></div><div class="mv sm">$395</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="amex-gold"></div>
-        <div class="meta"><div><div class="cn">Amex Gold</div><div class="ci">American Express</div></div><div class="mv sm">$325</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="amex-green"></div>
-        <div class="meta"><div><div class="cn">Amex Green</div><div class="ci">American Express</div></div><div class="mv sm">$150</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="chase-united-explorer"></div>
-        <div class="meta"><div><div class="cn">United Explorer</div><div class="ci">Chase</div></div><div class="mv sm">$150</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="chase-sapphire-preferred"></div>
-        <div class="meta"><div><div class="cn">Sapphire Preferred</div><div class="ci">Chase</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="amex-blue-cash-preferred"></div>
-        <div class="meta"><div><div class="cn">Blue Cash Preferred</div><div class="ci">American Express</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="capital-one-venture"></div>
-        <div class="meta"><div><div class="cn">Venture</div><div class="ci">Capital One</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="citi-strata-premier"></div>
-        <div class="meta"><div><div class="cn">Strata Premier</div><div class="ci">Citi</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="bofa-premium-rewards"></div>
-        <div class="meta"><div><div class="cn">Premium Rewards</div><div class="ci">Bank of America</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="wells-fargo-autograph-journey"></div>
-        <div class="meta"><div><div class="cn">Autograph Journey</div><div class="ci">Wells Fargo</div></div><div class="mv sm">$95</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="chase-freedom-unlimited"></div>
-        <div class="meta"><div><div class="cn">Freedom Unlimited</div><div class="ci">Chase</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="capital-one-savorone"></div>
-        <div class="meta"><div><div class="cn">SavorOne</div><div class="ci">Capital One</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="citi-double-cash"></div>
-        <div class="meta"><div><div class="cn">Double Cash</div><div class="ci">Citi</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="bofa-travel-rewards"></div>
-        <div class="meta"><div><div class="cn">Travel Rewards</div><div class="ci">Bank of America</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-      <div class="card-tile">
-        <div data-face="wells-fargo-active-cash"></div>
-        <div class="meta"><div><div class="cn">Active Cash</div><div class="ci">Wells Fargo</div></div><div class="mv sm dim">No fee</div></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="cards" id="cards" aria-labelledby="cards-h" hidden><div class="wrap">
+ <h2 id="cards-h">Will it work <em>with my cards?</em></h2>
+ <p class="lede">Type a card's name.</p>
+ <div class="search"><label><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.5 12.5L16 16"/></svg><span class="vh">Card name</span><input type="search" autocomplete="off" spellcheck="false"></label>
+  <ul aria-live="polite"></ul><p class="miss" hidden>Not here yet. Coverage grows issuer by issuer.</p></div>
+ <p class="read">List read <span data-read></span>.</p>
+</div></section>
 
-<!-- ══ FAQ ══ -->
-<section class="sec sec-hair">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="lab gold">Questions</span><h2>The ones worth answering.</h2></div>
-    <div class="faq rv">
-      <details><summary>Does Yield actually do things for me, or just tell me?<span class="plus">+</span></summary>
-        <div class="ans">It prepares and stops. Yield reads your own data, works out the move, and puts it in front of you ready to go. Scripts get copied, orders get placed, calls get made, refunds get asked for, by you. Nothing is filed or purchased in your name. That is a deliberate line, not a missing feature.</div></details>
-      <details><summary>What can Yield see?<span class="plus">+</span></summary>
-        <div class="ans">Card transactions, balances and limits through a read only Plaid connection, plus any receipt emails you choose to forward. Not your checking or savings accounts, not your card numbers, not your login. Receipt forwarding is off until you switch it on, and only reaches emails you send yourself.</div></details>
-      <details><summary>Will this improve my credit score?<span class="plus">+</span></summary>
-        <div class="ans">Yield does not promise score outcomes and will not claim any. What it does is show you what the bureaus will see before they see it: your utilization, which cards report when, and what a payment before a close would change. Position is stated, never graded, and payments always stay in your hands.</div></details>
-      <details><summary>How does Yield decide what is worth watching?<span class="plus">+</span></summary>
-        <div class="ans">From your own purchases. Yield works out what you buy on a rhythm, and roughly how often, then brings you that pattern instead of a catalogue of things you have never bought. Nothing is watched until you name the item, and naming it is one tap or one forwarded order email.</div></details>
-      <details><summary>How does it know a price actually dropped?<span class="plus">+</span></summary>
-        <div class="ans">It holds the exact item from your own receipt, by name, size and store, and reads prices from public product pages. When it shows you a drop it shows the evidence behind the number, including what you paid and what the price has done since.</div></details>
-      <details><summary>What counts as money Yield got back?<span class="plus">+</span></summary>
-        <div class="ans">Only a credit that posted to your statement and matched a charge, counted once. Expected value, modeled value and anything still in flight stay in their own columns, clearly labelled. Yield will not show a number it cannot stand behind.</div></details>
-      <details><summary>How often will it interrupt me?<span class="plus">+</span></summary>
-        <div class="ans">Rarely. There is no daily digest and no streak. You hear from Yield when a credit is about to expire, when a tracked price drops inside a window, when one of your own bills creeps, and when a credit finally posts.</div></details>
-      <details><summary>What does it cost?<span class="plus">+</span></summary>
-        <div class="ans">Pricing is not set yet. Yield is in build and not on the App Store or Google Play. Leave your email and you will hear from us the day it is, with the pricing stated plainly before you sign up for anything.</div></details>
-    </div>
-  </div>
-</section>
+<section class="faq" id="questions" aria-labelledby="questions-h"><div class="wrap">
+ <h2 id="questions-h">Questions</h2>
+ <div class="qs">
+  <details><summary>Does Yield ask the store for me?</summary><p>No. Yield shows what you can ask for back, writes the message and tells you by when. You send it, and the store decides.</p></details>
+  <details><summary>What do I still do myself?</summary><p>You make the purchases, send the refund message, make the call or the switch, and pay your cards at your card company. Yield finds each one, says why, and gets the details ready.</p></details>
+  <details><summary>Which cards work?</summary><p>Credit cards from United States card issuers. Not every card's credits are tracked yet. Coverage grows issuer by issuer.</p></details>
+  <details><summary>What does Yield read?</summary><p>The purchases on the credit cards you connect, and any receipt you choose to forward to your private forwarding address.</p></details>
+  <details><summary>When can I get it?</summary><p>Yield is coming to iPhone.<span class="on-only"> Notify me sends one email on the day it is in the App Store, and then your address is deleted.</span></p></details>
+ </div>
+</div></section>
 
-<!-- ══ PURPOSE ══ -->
-<section class="sec purpose sec-gold" id="purpose">
-  <div class="wrap">
-    <img class="mark-lg rv" src="/assets/yield-mark.png" alt="Yield">
-    <h2 class="rv" style="transition-delay:.06s">Yield fights for your money.</h2>
-    <p class="rv" style="transition-delay:.12s">Every party in this arrangement has someone working for it. The issuer has a department. The merchant has a policy. The insurer has a renewal schedule. You had nobody. Yield is the one on your side of the table, and it counts a win only when the money actually lands.</p>
-    <div class="flexrow mid mt32 rv" style="transition-delay:.18s">
-      <a class="btn" href="#" onclick="soon(event)">Get the app</a>
-      <a class="btn ghost" href="#work">Watch it work</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="f-grid">
-      <div>
-        <a href="/" class="mark"><img src="/assets/yield-mark.png" alt=""><span class="wm">yield</span></a>
-        <p class="sub mt16" style="font-size:14.5px;max-width:32ch;color:var(--muted)">The money layer on the cards you already carry.</p>
-        <div class="badges">
-          <div class="badge" onclick="soon(event)" role="button" tabindex="0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.5c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8s-1.8-.8-2.9-.8c-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.7.7 2.9.7 2-1.1 2.7-2.1c.8-1.2 1.2-2.4 1.2-2.5 0 0-2.2-.9-2.2-3.7zM14.8 5.9c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
-            <span><span class="bt">Download on the</span><span class="bn">App Store</span></span>
-          </div>
-          <div class="badge" onclick="soon(event)" role="button" tabindex="0">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.6 2.3zM16.4 15.4l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.8 2zM15.5 16.3l-3.2-3.2-9.3 9.3c.3.4.9.4 1.5.1l11-6.2zM15.5 7.7l-11-6.2c-.6-.4-1.2-.3-1.5.1l9.3 9.3 3.2-3.2z"/></svg>
-            <span><span class="bt">Get it on</span><span class="bn">Google Play</span></span>
-          </div>
-        </div>
-      </div>
-      <div class="f-col"><h5>The work</h5><a href="#work">Switchboard</a><a href="#work">Price Drop Refunds</a><a href="#work">Watchdog</a><a href="#work">Bill Creep</a><a href="#work">Point Max</a></div>
-      <div class="f-col"><h5>More</h5><a href="#all">Credit Manager</a><a href="#all">Benefit register</a><a href="#all">Offer Radar</a><a href="#all">Trust Vault</a><a href="#cards">Supported cards</a></div>
-      <div class="f-col"><h5>Company</h5><a href="#purpose">Purpose</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:support@getyield.io">Support</a></div>
-    </div>
-    <div class="f-legal">
-      Yield is not a financial advisor and does not provide financial advice. Yield is not affiliated with, endorsed by, or sponsored by any card issuer. Card names, logos and benefit programs are trademarks of their respective owners. Product screens and animated demonstrations on this page are simulated and illustrate how Yield presents information. They are not a guarantee of any particular outcome, and all figures shown are illustrative. Benefit terms, prices, merchant refund policies and issuer offers change without notice. Always verify details with your issuer or merchant.
-      <br><br>© 2026 Yield LLC. All rights reserved.
-    </div>
-  </div>
-</footer>
-
-<div class="modal" id="soon" onclick="if(event.target.id==='soon')closeSoon()">
-  <div class="modal-in tile gold" role="dialog" aria-modal="true" aria-label="Coming soon">
-    <img src="/assets/yield-mark.png" alt="">
-    <span class="lab gold">Not yet</span>
-    <h3>Coming to your phone.</h3>
-    <p>Yield is in build. The App Store and Google Play listings are not live yet. Send a note and you will hear from us the day they are.</p>
-    <a class="btn" href="mailto:ben@getyield.io?subject=Yield%20early%20access">Email us</a>
-  </div>
-</div>
-
-<script src="/assets/yield-cards.js"></script>
-<script src="/assets/yield-demos.js"></script>
+<section class="close" id="notify" aria-labelledby="notify-h"><div class="wrap">
+ <h2 id="notify-h">More from the cards <em>you already have.</em></h2>
+ <div class="cta off-only"><span class="soon"><i></i>Coming to iPhone.</span><p class="paid"><b>Yield is a paid app.</b></p></div>
+ <form class="notify on-only" action="" method="post" data-notify-form novalidate>
+  <label for="email">Your email</label>
+  <div class="frow"><input id="email" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">Notify me</button></div>
+  <p class="fine">One email, the day Yield is in the App Store. Then we delete your address. <b>Yield is a paid app.</b></p>
+  <p class="result" role="status"></p>
+ </form>
+ <footer class="foot"><span>&copy; 2026 Yield LLC. All rights reserved.</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@getyield.io">Support</a></footer>
+</div></section>
+</main>
 </body>
 </html>

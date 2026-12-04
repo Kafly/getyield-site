@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-notify="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="impact-site-verification" value="97d4e8cb-73d1-4102-96f1-ebc616f4cbee">
+<title>Yield: more from the cards you already have</title>
+<meta name="description" content="Yield reads your credit cards and shows you what came back, what is still open, and what to do next. Coming to iPhone.">
+<meta name="theme-color" content="#d6f0ff">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/assets/yield-icon.png">
+<meta property="og:title" content="Yield: more from the cards you already have">
+<meta property="og:description" content="Yield reads your credit cards and shows you what came back, what is still open, and what to do next.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getyield.io">
+<meta property="og:image" content="https://getyield.io/assets/yield-icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('moving');setTimeout(function(){if(!window.__yd)d.classList.remove('moving')},4000)}})(document.documentElement)</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#choose">Skip to the examples</a>
+{{sprite}}
+<header class="hero" id="top"><div class="wrap">
+ <div class="bar">
+  <a class="lock" href="/" aria-label="Yield, home"><img src="/assets/y-tile-64.png" width="30" height="30" alt=""><span>Yield</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#choose">See it work</a><a href="#cards" data-cards-link hidden>Your cards</a><a href="#questions">Questions</a></nav>
+  <span class="soon sm off-only"><i></i>Coming to iPhone</span>
+  <a class="btn sm on-only" href="#notify">Notify me</a>
+ </div>
+ <div class="hgrid">
+  <div class="copy">
+   <h1>More from the cards you already have. <em>Less for you to remember.</em></h1>
+   <p class="sub">Yield reads your credit cards and shows you what came back and what to do next.</p>
+  </div>
+  <div class="hdemo demo hero-demo" id="hero-demo" data-n="4" data-at="4" data-fresh data-durs="0,2600,2900,3000" role="group" aria-label="A sample card, in four steps">
+   <div class="hstage">
+    <div class="cardpos" aria-hidden="true"><div class="scene"><div class="cshadow"></div>
+     <div class="card3d">{{slabs}}<div class="face"><div class="top"><span class="kind">Your travel card</span><span class="chip"></span></div>
+      <div class="bot"><span class="lab">Back this year</span><div class="figs"><span class="fig word" data-upto="2">Unknown</span><span class="fig" data-step="3"><sup>$</sup>410<small>of $695</small></span></div><span class="meter"><i></i></span></div></div><div class="wall"></div></div>
+    </div></div>
+    <div class="foldpos" aria-hidden="true">
+     <div class="fold" data-upto="1">{{fold:worried:day:1:86}}</div>
+     <div class="fold" data-step="2" data-upto="2">{{fold:surprised:day:4:86}}</div>
+     <div class="fold" data-step="3" data-upto="3">{{fold:counting:day:4:86}}</div>
+     <div class="fold hop" data-step="4">{{fold:delighted:day:4:86}}</div>
+    </div>
+    <div class="pstack">
+     <div class="panel" data-upto="1"><div class="plabel"><span>The fee</span><span>Sample</span></div>
+      <p class="pbig">This card costs <b>$695</b> a year.</p>
+      <p class="pline">What has come back so far: Unknown.</p></div>
+     <div class="panel" data-step="2" data-upto="2"><div class="plabel"><span>What it came with</span><span>Sample</span></div>
+      <div class="row"><b>Airline fees</b><span>$200 a year</span></div><div class="row"><b>Dining</b><span>$10 a month</span></div>
+      <div class="row"><b>Rides</b><span>$120 a year</span></div><div class="row"><b>Hotel</b><span>$100 a year</span></div>
+      <p class="pfoot">Four credits, already part of the fee.</p></div>
+     <div class="panel" data-step="3" data-upto="3"><div class="plabel"><span>Where you stand</span><span>Sample</span></div>
+      <div class="row"><b>Airline fees</b><span>$180 back<i class="tag open">$20 left</i></span></div><div class="row"><b>Dining</b><span>$110 back<i class="tag open">$10 left</i></span></div>
+      <div class="row"><b>Rides</b><span>$120 back<i class="tag ok">All back</i></span></div><div class="row"><b>Hotel</b><span>$0 back<i class="tag open">$100 left</i></span></div>
+      <div class="total"><span>Back this year</span><b>$410</b></div></div>
+     <div class="panel" data-step="4"><div class="plabel"><span>Your next step</span><span>Sample</span></div>
+      <p class="pbig">Use the <b>$100</b> hotel credit.</p>
+      <p class="pline">It closes Dec 31. You book the stay. Yield counts it when it posts.</p>
+      <span class="appbtn">Ways to use it</span>
+      <p class="pfoot">$410 back this year. $130 ready to use.</p></div>
+    </div>
+   </div>
+   <div class="hsteps"><button class="seg s1" data-go="1"><i></i>The fee</button><button class="seg s2" data-go="2"><i></i>What it came with</button><button class="seg s3" data-go="3"><i></i>Where you stand</button><button class="seg s4" data-go="4"><i></i>Your next step</button></div>
+   <div class="hctrl"><span class="smp">Sample</span><button class="rp" data-replay>Replay</button></div>
+  </div>
+  <div class="cta">
+   <span class="soon off-only"><i></i>Coming to iPhone.</span>
+   <a class="btn on-only" href="#notify">Notify me {{arrow}}</a>
+   <p class="paid"><b>Yield is a paid app.</b></p>
+  </div>
+  <p class="note">A sample card with sample figures. Yours depend on your cards and what you buy.</p>
+ </div>
+</div></header>
+
+<main>
+<section class="choose" id="choose" aria-labelledby="choose-h"><div class="wrap">
+ <h2 id="choose-h">Which of these <em>sounds familiar?</em></h2>
+ <p class="lede">Pick one and watch it get sorted. Each is a sample.</p>
+ <ul class="choices">
+  <li><a class="choice" href="#benefits" data-open="benefits-demo"><span class="fi" aria-hidden="true">{{fold:worried:day:1:56}}</span>I pay for a card and forget its credits.<span class="go" aria-hidden="true">{{arrow}}</span></a></li>
+  <li><a class="choice" href="#price-drop" data-open="price-drop-demo"><span class="fi" aria-hidden="true">{{fold:surprised:day:d:56}}</span>I bought it, then the price dropped.<span class="go" aria-hidden="true">{{arrow}}</span></a></li>
+  <li><a class="choice" href="#bills" data-open="bills-demo"><span class="fi" aria-hidden="true">{{fold:annoyed:day:d:56}}</span>A bill went up and I noticed late.<span class="go" aria-hidden="true">{{arrow}}</span></a></li>
+  <li><a class="choice" href="#which-card" data-open="which-card-demo"><span class="fi" aria-hidden="true">{{fold:thinking:day:d:56}}</span>I guess which card to use.<span class="go" aria-hidden="true">{{arrow}}</span></a></li>
+  <li><a class="choice" href="#plan" data-open="plan-demo"><span class="fi" aria-hidden="true">{{fold:determined:day:d:56}}</span>I carry a balance and want a plan.<span class="go" aria-hidden="true">{{arrow}}</span></a></li>
+  <li><a class="choice" href="#quiet" data-open="quiet-demo"><span class="fi" aria-hidden="true">{{fold:hopeful:day:d:56}}</span>I only want to hear when something needs me.<span class="go" aria-hidden="true">{{arrow}}</span></a></li>
+ </ul>
+</div></section>
+
+<section class="ch stage" id="benefits" aria-labelledby="benefits-h"><div class="wrap chg demo ch-demo" id="benefits-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,1900">
+ <div>
+  <h2 id="benefits-h">You paid the bag fee. <em>Did it count?</em></h2>
+  <p class="lede">Yield tells you when a charge counts toward one of your card's credits, and how much of that credit is left.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Dec 3. You pay.</span><div class="mini"><div class="r"><b>Bag fee</b><b>$30.00</b></div><small>On your travel card.</small></div></li>
+   <li class="st" data-step="2"><span class="when">Dec 5. It counts.</span><div class="mini"><b>It counts toward your airline credit.</b><small>Yield matched the charge to the credit.</small></div></li>
+   <li class="st end" data-step="3"><span class="when">Dec 8. It came back.</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="stagebox" aria-hidden="true"><div class="cshadow"></div><div class="scene">
+   <div class="card3d">{{slabs}}<div class="face"><div class="top"><span class="kind">Your travel card</span><span class="chip"></span></div>
+    <div class="bot"><span class="lab">Back this year</span><div class="figs"><span class="fig" data-upto="2"><sup>$</sup>380<small>of $695</small></span><span class="fig" data-step="3"><sup>$</sup>410<small>of $695</small></span></div><span class="meter"><i></i></span></div></div><div class="wall"></div></div>
+  </div></div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true">{{fold:thinking:night:4:84}}</div>
+   <div class="fold hop" data-step="3" aria-hidden="true">{{fold:delighted:night:4:84}}</div>
+   <div class="panel" data-step="3"><div class="plabel"><span>Airline credit · Sample</span><span class="seal"><i><img src="/assets/y-gold-64.png" width="15" height="24" alt=""></i>Counted</span></div>
+    <p class="ah">Your <b>$30</b> bag fee counted.</p>
+    <div class="kvs"><div class="kv"><span>Back this year</span><b>$180 of $200</b></div><div class="kv"><span>Left to use</span><b>$20</b></div><div class="kv"><span>Closes</span><b>Dec 31</b></div></div>
+    <p class="fine">Your card issuer posted it Dec 8.</p>
+    <span class="appbtn">Ways to use it</span></div>
+   <p class="you" data-step="3"><b>You do the buying.</b> Yield counts it when it comes back.</p>
+  </div>
+  {{ctrl:benefits:You pay|It counts|It came back}}
+ </div>
+</div></section>
+
+<section class="ch blush" id="price-drop" aria-labelledby="price-drop-h"><div class="wrap chg demo ch-demo" id="price-drop-demo" data-n="3" data-at="3" data-fresh data-durs="500,1600,1900">
+ <div>
+  <h2 id="price-drop-h">You bought it. <em>Then the price dropped.</em></h2>
+  <p class="lede">Forward the receipt or paste a link. If the price falls while the store's refund window is open, Yield shows what you can ask for back and writes the message.</p>
+  <ol class="rail">
+   <li class="st" data-step="1" style="--from:-24px 0"><span class="when">Dec 2. You buy.</span><div class="rcpt"><div><div class="r"><span>HEADPHONES</span><span>$248.00</span></div><small>Receipt forwarded. Sample.</small></div></div></li>
+   <li class="st newprice" data-step="2"><span class="when">Dec 12. The price falls.</span><div class="mini" style="max-width:320px"><div class="r"><b>Now $210.00</b><span class="less">$38.00 less</span></div><small>The store's refund window is open until Dec 16.</small></div></li>
+   <li class="st end" data-step="3"><span class="when">Your next step</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true">{{fold:surprised:day:d:84}}</div>
+   <div class="fold hop" data-step="3" aria-hidden="true">{{fold:eager:day:d:84}}</div>
+   <div class="panel" data-step="3"><div class="plabel"><span>Price drop · Sample</span><span>Ask by Dec 16</span></div>
+    <p class="ah"><b>$38.00</b> to ask back.</p>
+    <div class="msg"><span>Your message</span>Hello. I bought these on Dec 2 for $248.00 and they are now $210.00. May I have the $38.00 difference back? My order number is below.<br><span class="appbtn fill">Copy the message</span></div></div>
+   <p class="you" data-step="3"><b>You send it. The store decides.</b> Yield keeps it marked as asked until the refund posts.</p>
+  </div>
+  {{ctrl:price-drop:You buy|The price falls|Your next step}}
+ </div>
+</div></section>
+
+<section class="ch sky bills" id="bills" aria-labelledby="bills-h"><div class="wrap chg demo ch-demo" id="bills-demo" data-n="3" data-at="3" data-fresh data-durs="500,1500,2000">
+ <div>
+  <h2 id="bills-h">Same service. <em>A different bill.</em></h2>
+  <p class="lede">Yield tells you the month a bill on your card goes up. Check rates then compares published plans against what you pay.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Your internet bill</span><div class="mini"><div class="r"><span>November</span><b>$77.00</b></div><div class="r r2" data-step="2"><span>December</span><b>$89.00</b></div><small data-step="2"><span class="up">Up $12 a month.</span> Yield tells you that month.</small></div></li>
+   <li class="st" data-step="3"><span class="when">You run Check rates.</span><div class="mini"><b>8 published plans, compared with your $89.</b><small>For your address and the speed you have now.</small></div></li>
+   <li class="st end" data-step="3"><span class="when">Your next step</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true">{{fold:annoyed:day:d:84}}</div>
+   <div class="fold hop" data-step="3" aria-hidden="true">{{fold:relieved:day:d:84}}</div>
+   <div class="panel" data-step="3"><div class="plabel"><span>Check rates · Sample</span><span>Internet</span></div>
+    <p class="ah"><b>6</b> of 8 cost less.</p>
+    <div class="kvs">
+     <div class="plan mine"><b>Your plan</b><em>$89 a month</em><span>300 Mbps</span><span></span></div>
+     <div class="plan best"><b>Lowest plan found</b><em>$69 a month</em><span>300 Mbps</span><span>$240 less over 12 months</span></div>
+     <div class="plan"><b>Next lowest</b><em>$75 a month</em><span>500 Mbps</span><span>$168 less over 12 months</span></div>
+    </div>
+    <span class="appbtn">Copy the script for the call</span>
+    <p class="fine">Published prices, not offers made to you.</p></div>
+   <p class="you" data-step="3"><b>You make the call or the switch.</b> The script is written for you.</p>
+  </div>
+  {{ctrl:bills:The bill goes up|It shows that month|Your next step}}
+ </div>
+</div></section>
+
+<section class="ch blush" id="which-card" aria-labelledby="which-card-h"><div class="wrap chg demo ch-demo wc-demo" id="which-card-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,1900">
+ <div>
+  <h2 id="which-card-h">Know which card <em>to reach for.</em></h2>
+  <p class="lede">Before you pay, ask Yield which card in your wallet gives the most back for what you are buying.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">What are you buying?</span>
+    <div class="cats" role="group" aria-label="What are you buying? A sample"><button data-cat="groceries" aria-pressed="true">Groceries</button><button data-cat="dining" aria-pressed="false">Dining</button><button data-cat="travel" aria-pressed="false">Travel</button></div>
+    <p class="vh" aria-live="polite" data-wc="what">Groceries, $100</p></li>
+   <li class="st" data-step="2"><span class="when">From your wallet</span>
+    <div class="wallet"><div class="wcard every is-best"><span class="best">Best</span><span class="nm">Everyday card</span><span class="rt"><span data-wc="every">3%</span><small>back on this</small></span></div><div class="wcard travel"><span class="best">Best</span><span class="nm">Travel card</span><span class="rt"><span data-wc="travel">1%</span><small>back on this</small></span></div></div></li>
+   <li class="st end" data-step="3"><span class="when">Your next step</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true">{{fold:thinking:day:d:84}}</div>
+   <div class="fold hop" data-step="3" aria-hidden="true">{{fold:nod:day:d:84}}</div>
+   <div class="panel" data-step="3" aria-live="polite"><div class="plabel"><span>Which card · Sample</span><span>Per $100</span></div>
+    <p class="ah" data-wc="ans">Use your <b>everyday card</b>.</p>
+    <p class="pline" data-wc="line">$3.00 per $100 as a statement credit. Your travel card gives $1.00.</p>
+    <div class="msg"><span>For next time</span><span data-wc="miss" style="display:inline;font-size:inherit;letter-spacing:0;text-transform:none;font-weight:400;color:inherit;margin:0">In November, 4 grocery purchases went on your travel card. Missed rewards: $5.20.</span></div></div>
+   <p class="you" data-step="3"><b>You choose the card when you pay.</b> Yield shows the reason with it.</p>
+  </div>
+  {{ctrl:which-card:What you buy|Your cards compared|Your next step}}
+ </div>
+</div></section>
+
+<section class="ch sky" id="plan" aria-labelledby="plan-h"><div class="wrap chg demo ch-demo plan-demo" id="plan-demo" data-n="3" data-at="3" data-fresh data-durs="500,1700,2000">
+ <div>
+  <h2 id="plan-h">If you carry a balance, <em>a plan from your payday.</em></h2>
+  <p class="lede">Tell Yield when you get paid and how much you will put toward your cards. It shows which card to pay first, how much, and by when.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Dec 15. Payday.</span><div class="mini"><div class="r"><b>Toward your cards</b><b>$300.00</b></div>
+    <div class="budget" aria-hidden="true"><div class="bar3"><i class="a"></i><i class="b"></i><i class="c"></i></div></div></div></li>
+   <li class="st" data-step="2"><span class="when">What each card needs</span><div class="mini"><div class="bkeys">
+    <span><i style="background:#4a78c4"></i>Travel card minimum, $45. About 22 percent.</span>
+    <span><i style="background:#ff9a8c"></i>Store card minimum, $35. About 29 percent.</span>
+    <span><i style="background:#ff7a6b"></i>The other $220 to the highest rate first.</span></div></div></li>
+   <li class="st end" data-step="3"><span class="when">Your plan</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true">{{fold:determined:day:d:84}}</div>
+   <div class="fold" data-step="3" aria-hidden="true">{{fold:nod:day:d:84}}</div>
+   <div class="panel" data-step="3"><div class="plabel"><span>Your plan · Sample</span><span>From your Dec 15 payday</span></div>
+    <p class="ah">Pay <b>$255</b> on your store card by Dec 20.</p>
+    <div class="kvs"><div class="kv"><span>Travel card</span><b>$45 by Dec 22</b></div><div class="kv"><span>This pay period</span><b>$300</b></div></div>
+    <p class="fine">Rates are approximate: your card companies don't report how much of each balance is at each rate.</p></div>
+   <p class="you" data-step="3"><b>Nothing is paid until you pay it at your card company.</b> You choose the amount. Yield doesn't decide what you can afford.</p>
+  </div>
+  {{ctrl:plan:Payday|What each card needs|Your plan}}
+ </div>
+</div></section>
+
+<section class="ch paper quiet" id="quiet" aria-labelledby="quiet-h"><div class="wrap chg demo ch-demo" id="quiet-demo" data-n="3" data-at="3" data-fresh data-durs="500,1300,1500">
+ <div>
+  <h2 id="quiet-h">Some days, <em>nothing needs you.</em></h2>
+  <p class="lede">When there is nothing to do, Yield says so, and that is all it says.</p>
+  <ol class="rail">
+   <li class="st" data-step="1"><span class="when">Your credits</span><div class="mini">Nothing of yours closes this week.</div></li>
+   <li class="st" data-step="2"><span class="when">Your bills</span><div class="mini">No bills went up.</div></li>
+   <li class="st end" data-step="3"><span class="when">Today</span></li>
+  </ol>
+ </div>
+ <div>
+  <div class="answer">
+   <div class="fold" data-step="2" data-upto="2" aria-hidden="true">{{fold:neutral:day:d:84}}</div>
+   <div class="fold" data-step="3" aria-hidden="true">{{fold:relieved:day:d:84}}</div>
+   <div class="panel qcard" data-step="3"><div class="plabel"><span>Thursday · Sample</span><span></span></div>
+    <p class="ah">Nothing needs you.</p>
+    <p class="pline">Nothing of yours closes this week.</p></div>
+  </div>
+  {{ctrl:quiet:Credits|Bills|Today}}
+ </div>
+</div></section>
+
+<section class="start" id="start" aria-labelledby="start-h"><div class="wrap">
+ <h2 id="start-h">Connect your credit cards. <em>Yield does the reading.</em></h2>
+ <div class="startfold" aria-hidden="true">{{fold:eager:day:d:96}}</div>
+ <ol class="steps3">
+  <li><b>Connect your credit cards.</b><span>You sign in with your card issuer. Credit cards only, from United States card issuers.</span></li>
+  <li><b>Yield reads them.</b><span>What each card includes, what has come back, and what is still open.</span></li>
+  <li><b>See what it found.</b><span>Your own figures, and the next step for each one.</span></li>
+ </ol>
+</div></section>
+
+<section class="cards" id="cards" aria-labelledby="cards-h" hidden><div class="wrap">
+ <h2 id="cards-h">Will it work <em>with my cards?</em></h2>
+ <p class="lede">Type a card's name.</p>
+ <div class="search"><label><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.5 12.5L16 16"/></svg><span class="vh">Card name</span><input type="search" autocomplete="off" spellcheck="false"></label>
+  <ul aria-live="polite"></ul><p class="miss" hidden>Not here yet. Coverage grows issuer by issuer.</p></div>
+ <p class="read">List read <span data-read></span>.</p>
+</div></section>
+
+<section class="faq" id="questions" aria-labelledby="questions-h"><div class="wrap">
+ <h2 id="questions-h">Questions</h2>
+ <div class="qs">
+  <details><summary>Does Yield ask the store for me?</summary><p>No. Yield shows what you can ask for back, writes the message and tells you by when. You send it, and the store decides.</p></details>
+  <details><summary>What do I still do myself?</summary><p>You make the purchases, send the refund message, make the call or the switch, and pay your cards at your card company. Yield finds each one, says why, and gets the details ready.</p></details>
+  <details><summary>Which cards work?</summary><p>Credit cards from United States card issuers. Not every card's credits are tracked yet. Coverage grows issuer by issuer.</p></details>
+  <details><summary>What does Yield read?</summary><p>The purchases on the credit cards you connect, and any receipt you choose to forward to your private forwarding address.</p></details>
+  <details><summary>When can I get it?</summary><p>Yield is coming to iPhone.<span class="on-only"> Notify me sends one email on the day it is in the App Store, and then your address is deleted.</span></p></details>
+ </div>
+</div></section>
+
+<section class="close" id="notify" aria-labelledby="notify-h"><div class="wrap">
+ <h2 id="notify-h">More from the cards <em>you already have.</em></h2>
+ <div class="cta off-only"><span class="soon"><i></i>Coming to iPhone.</span><p class="paid"><b>Yield is a paid app.</b></p></div>
+ <form class="notify on-only" action="" method="post" data-notify-form novalidate>
+  <label for="email">Your email</label>
+  <div class="frow"><input id="email" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">Notify me</button></div>
+  <p class="fine">One email, the day Yield is in the App Store. Then we delete your address. <b>Yield is a paid app.</b></p>
+  <p class="result" role="status"></p>
+ </form>
+ <footer class="foot"><span>&copy; 2026 Yield LLC. All rights reserved.</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:support@getyield.io">Support</a></footer>
+</div></section>
+</main>
+</body>
+</html>

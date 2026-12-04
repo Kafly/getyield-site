@@ -1,0 +1,199 @@
+/* getyield.io demonstrations. Each one moves notice, clarify, the next step, and holds on its answer.
+   The HTML is the finished answer; this script only rewinds and plays it when motion is allowed. */
+(function () {
+  'use strict';
+  window.__yd = 1;
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var moving = root.classList.contains('moving') && !reduce.matches;
+
+  function Demo(el) {
+    this.el = el;
+    this.n = +el.getAttribute('data-n');
+    this.first = el.classList.contains('hero-demo') ? 1 : 0;
+    this.durs = (el.getAttribute('data-durs') || '').split(',').map(Number);
+    this.timer = null;
+    this.state = 'done';
+    this.played = false;
+    this.btns = [].slice.call(el.querySelectorAll('[data-go]'));
+    this.rp = el.querySelector('[data-replay]');
+    var self = this;
+    this.btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = +b.getAttribute('data-go');
+        self.stop(true); self.played = true; self.go(k);
+        self.state = k >= self.n ? 'done' : 'paused'; self.label();
+      });
+    });
+    if (this.rp) this.rp.addEventListener('click', function () { self.toggle(); });
+  }
+  Demo.prototype.go = function (k) {
+    this.el.removeAttribute('data-fresh');
+    this.el.setAttribute('data-at', String(k));
+    this.btns.forEach(function (b) {
+      if (+b.getAttribute('data-go') === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    this.label();
+  };
+  Demo.prototype.play = function (from) {
+    var self = this;
+    this.stop(true);
+    this.played = true;
+    if (!moving) { this.go(this.n); this.state = 'done'; this.label(); return; }
+    this.state = 'playing';
+    var k = from;
+    (function step() {
+      self.go(k);
+      if (k >= self.n) { self.state = 'done'; self.timer = null; self.label(); return; }
+      var d = self.durs[k] || 1800;
+      k += 1;
+      self.timer = setTimeout(step, d);
+    })();
+  };
+  Demo.prototype.stop = function (byHand) {
+    if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+    if (this.state === 'playing') this.state = byHand ? 'paused' : 'done';
+    if (byHand && +this.el.getAttribute('data-at') >= this.n) this.state = 'done';
+    this.label();
+  };
+  Demo.prototype.toggle = function () {
+    if (this.state === 'playing') { this.stop(true); return; }
+    if (this.state === 'paused') { this.play(Math.min(this.n, +this.el.getAttribute('data-at') + 1)); return; }
+    if (!moving) { this.go(Math.max(1, this.first)); this.state = 'paused'; this.label(); return; }
+    this.play(this.first);
+  };
+  Demo.prototype.label = function () {
+    if (!this.rp) return;
+    var t = this.state === 'playing' ? 'Pause' : this.state === 'paused' ? (moving ? 'Play' : 'Start over') : (moving ? 'Replay' : 'Start over');
+    if (this.state === 'paused' && !moving) t = 'Start over';
+    if (this.rp.textContent !== t) this.rp.textContent = t;
+  };
+
+  var demos = {};
+  [].forEach.call(document.querySelectorAll('.demo'), function (el) {
+    var d = new Demo(el);
+    demos[el.id || el.closest('section').id] = d;
+    if (moving) d.go(d.first); else d.go(d.n);
+  });
+
+  // the hero plays once on arrival, then holds
+  var hero = document.querySelector('.hero-demo');
+  if (hero && moving) {
+    var hd = demos[hero.id];
+    setTimeout(function () { if (hd.state === 'done' && !hd.played) hd.play(1); }, 400);
+  }
+
+  // each chapter plays once when it comes into view
+  if (moving && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var d = demos[e.target.id];
+        if (e.isIntersecting && d && !d.played) d.play(0);
+      });
+    }, { threshold: 0.3 });
+    [].forEach.call(document.querySelectorAll('.ch-demo'), function (el) { io.observe(el); });
+  } else if (moving) {
+    Object.keys(demos).forEach(function (k) { if (demos[k].first === 0) demos[k].go(demos[k].n); });
+  }
+
+  // the chooser opens its demonstration and plays it from the start
+  [].forEach.call(document.querySelectorAll('[data-open]'), function (a) {
+    a.addEventListener('click', function () {
+      var d = demos[a.getAttribute('data-open')];
+      if (!d) return;
+      var sec = d.el.closest('section');
+      var h = sec && sec.querySelector('h2');
+      if (moving) { d.stop(false); d.go(0); d.played = true; }
+      setTimeout(function () {
+        if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+        if (moving) d.play(0);
+      }, moving ? 650 : 0);
+    });
+  });
+
+  // if Reduce Motion is switched on while the page is open, show every answer at once
+  var onReduce = function () {
+    if (!reduce.matches) return;
+    moving = false;
+    root.classList.remove('moving');
+    Object.keys(demos).forEach(function (k) { demos[k].stop(false); demos[k].go(demos[k].n); demos[k].state = 'done'; demos[k].label(); });
+  };
+  if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
+
+  // which card: the visitor picks what they are buying; the better card steps forward
+  var WC = {
+    groceries: { what: 'Groceries, $100', best: 'every', every: '3%', travel: '1%', ans: 'Use your <b>everyday card</b>.', line: '$3.00 per $100 as a statement credit. Your travel card gives $1.00.', miss: 'In November, 4 grocery purchases went on your travel card. Missed rewards: $5.20.' },
+    dining: { what: 'Dining, $100', best: 'travel', every: '2%', travel: '3%', ans: 'Use your <b>travel card</b>.', line: '$3.00 per $100 as a statement credit. Your everyday card gives $2.00.', miss: 'In November, 6 dinners went on your everyday card. Missed rewards: $3.10.' },
+    travel: { what: 'Travel, $100', best: 'travel', every: '1%', travel: '3%', ans: 'Use your <b>travel card</b>.', line: '$3.00 per $100 as a statement credit. Your everyday card gives $1.00.', miss: 'In November, 1 flight went on your everyday card. Missed rewards: $8.40.' }
+  };
+  var wc = document.getElementById('which-card-demo');
+  if (wc) {
+    [].forEach.call(wc.querySelectorAll('[data-cat]'), function (b) {
+      b.addEventListener('click', function () {
+        var c = WC[b.getAttribute('data-cat')];
+        [].forEach.call(wc.querySelectorAll('[data-cat]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        wc.querySelector('[data-wc="what"]').textContent = c.what;
+        wc.querySelector('[data-wc="every"]').textContent = c.every;
+        wc.querySelector('[data-wc="travel"]').textContent = c.travel;
+        wc.querySelector('[data-wc="ans"]').innerHTML = c.ans;
+        wc.querySelector('[data-wc="line"]').textContent = c.line;
+        wc.querySelector('[data-wc="miss"]').textContent = c.miss;
+        [].forEach.call(wc.querySelectorAll('.wcard'), function (w) { w.classList.toggle('is-best', w.classList.contains(c.best)); });
+        var d = demos['which-card-demo'];
+        if (d) { d.stop(true); d.go(d.n); d.state = 'done'; d.label(); }
+      });
+    });
+  }
+
+  // Notify me: only when the switch is on and the mailing service's form address is set
+  var form = document.querySelector('[data-notify-form]');
+  if (form && root.getAttribute('data-notify') === 'on' && form.getAttribute('action')) {
+    var out = form.querySelector('.result');
+    form.addEventListener('submit', function (ev) {
+      var email = form.querySelector('input[type=email]');
+      if (!email.value || !email.checkValidity()) { ev.preventDefault(); out.textContent = 'Type an email address, then Notify me.'; email.focus(); return; }
+      if (!window.fetch) return;
+      ev.preventDefault();
+      out.textContent = 'Sending.';
+      fetch(form.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'email=' + encodeURIComponent(email.value) })
+        .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+        .then(function (j) {
+          if (j && j.success) { out.textContent = 'Done. One email, the day Yield is in the App Store.'; form.reset(); }
+          else { out.textContent = 'Couldn’t send it. Nothing changed. Try again.'; }
+        })
+        .catch(function () { form.submit(); });
+    });
+  }
+
+  // will it work with my cards: shown only once the list is in assets/cards.json
+  var cards = document.getElementById('cards');
+  if (cards) {
+    var load = function () {
+      fetch('/assets/cards.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.cards || !j.cards.length) return;
+        cards.hidden = false;
+        var link = document.querySelector('[data-cards-link]');
+        if (link) link.hidden = false;
+        var input = cards.querySelector('input');
+        var list = cards.querySelector('ul');
+        var miss = cards.querySelector('.miss');
+        cards.querySelector('[data-read]').textContent = j.read;
+        var show = function () {
+          var q = input.value.trim().toLowerCase();
+          list.innerHTML = '';
+          if (q.length < 2) { miss.hidden = true; return; }
+          var hits = j.cards.filter(function (c) { return c.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+          hits.forEach(function (c) {
+            var li = document.createElement('li');
+            var b = document.createElement('b'); b.textContent = c.name;
+            var s = document.createElement('span'); s.textContent = c.note || 'In Yield’s card list';
+            li.appendChild(b); li.appendChild(s); list.appendChild(li);
+          });
+          miss.hidden = hits.length > 0;
+        };
+        input.addEventListener('input', show);
+      }).catch(function () {});
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500);
+  }
+})();
