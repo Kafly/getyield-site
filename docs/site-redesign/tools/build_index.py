@@ -9,6 +9,8 @@
 {{slabs}}                       the card's thickness: twelve stacked plates behind the face.
 {{ctrl:id:a|b|c}}               a demonstration's step buttons and replay.
 {{arrow}}                       the arrow on buttons and chooser rows.
+{{wordmark}}                    the brand's wordmark, lower case "yield", as main set it (SITE-40): Fraunces Italic 600,
+                                optical size 100, WONK 1, -0.02em, drawn as an outline (wordmark.svg; OFL-Fraunces.txt).
 {{cards_read}}                  the card list's date, from assets/cards.json (built by cards_from_app.py).
 Run: python3 docs/site-redesign/tools/build_index.py   (from the repo root)
 """
@@ -63,6 +65,7 @@ out = re.sub(r'\{\{fold:(\w+):(\w+):(\w+):(\d+)\}\}', fold, src)
 out = re.sub(r'\{\{ctrl:([\w-]+):([^}]+)\}\}', ctrl, out)
 out = out.replace('{{cards_read}}', json.load(open(os.path.join(root, 'assets', 'cards.json')))['read'])
 out = out.replace('{{slabs}}', ''.join(f'<i class="slab" style="--k:{k}"></i>' for k in range(12, 0, -1)))
+out = out.replace('{{wordmark}}', open(os.path.join(here, 'wordmark.svg'), encoding='utf-8').read().strip())  # SITE-40
 out = out.replace('{{arrow}}', '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>')
 out = out.replace('{{sprite}}\n', '').replace('{{sprite}}', '')
 if '{{' in out: sys.exit('unfilled placeholder: ' + out[out.index('{{'):out.index('{{') + 40])

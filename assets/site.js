@@ -140,7 +140,7 @@
       var k = Math.max(1, Math.min(km, W / w, phone ? 9 : (H * 0.8) / h));
       st.style.setProperty('--k', k.toFixed(3));
       st.style.setProperty('--tx', Math.round((W - w * k) / 2 - o.offsetLeft) + 'px');
-      var objTop = offsetIn(o, sec);
+      var objTop = offsetIn(o, sec), cf = st.querySelector('.cfold');
       [1, 2].forEach(function (step) {
         var ty, fy, cy = 0;
         if (phone && rail) {
@@ -150,13 +150,27 @@
             if (a === null || +a <= step) bottom = Math.max(bottom, offsetIn(li, sec) + li.offsetHeight);
           });
           ty = Math.round(bottom + 14 - objTop);
-          fy = Math.round(o.offsetTop + ty + h * k - 46);
-          if (ctrl) cy = Math.round((objTop + ty + h * k + 70) - offsetIn(ctrl, sec));
+          if (ctrl) cy = Math.round((objTop + ty + h * k + 40) - offsetIn(ctrl, sec));
         } else {
           var c = H * 0.44;
           ty = Math.round(c - (h * k) / 2 - o.offsetTop);
-          fy = Math.round(Math.min(H - 150, c + (h * k) / 2 - 24));
         }
+        // SITE-41: the character stands at the card's lower right edge, as in the hero and the close
+        var fw = cf ? cf.offsetWidth : 84, fh = cf ? cf.offsetHeight : 105;
+        var objRight = o.offsetLeft + (+st.style.getPropertyValue('--tx').replace('px', '') || 0) + w * k, objBottom = o.offsetTop + ty + h * k, fx;
+        if (st.getAttribute('data-fold') === 'corner') {
+          // on the card's lower right edge, its feet at the card's foot (the card's corner carries no figure)
+          fx = Math.min(W - fw, objRight - fw * 0.55); fy = objBottom - fh * 0.86;
+        } else if (W - objRight >= fw * 0.8) {
+          // beside the object, outside it, so it never covers a figure
+          fx = Math.min(W - fw, objRight + 6); fy = objBottom - fh;
+        } else {
+          // no room beside it: just under it, at the right
+          fx = W - fw; fy = objBottom + 2;
+          if (phone && ctrl) cy = Math.round((objTop + ty + h * k + fh + 10) - offsetIn(ctrl, sec));
+        }
+        fx = Math.round(Math.max(0, fx)); fy = Math.round(fy);
+        st.style.setProperty('--fx' + step, fx + 'px');
         st.style.setProperty('--ty' + step, ty + 'px');
         st.style.setProperty('--fy' + step, fy + 'px');
         if (ctrl) ctrl.style.setProperty('--cy' + step, Math.min(0, cy) + 'px');
