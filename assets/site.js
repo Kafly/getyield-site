@@ -69,6 +69,22 @@
     if (this.rp.textContent !== t) this.rp.textContent = t;
   };
 
+  // each chapter's object fills its stage until the answer arrives (ORC-62 fix 1); transforms only, so nothing shifts
+  var fitAll = function () {
+    [].forEach.call(document.querySelectorAll('.cstage'), function (st) {
+      var o = st.querySelector('.obj'); if (!o) return;
+      var W = st.clientWidth, H = st.clientHeight, w = o.offsetWidth, h = o.offsetHeight;
+      var km = +st.getAttribute('data-kmax') || 1.4;
+      var k = Math.max(1, Math.min(km, W / w, (H * 0.8) / h));
+      st.style.setProperty('--k', k.toFixed(3));
+      st.style.setProperty('--tx', Math.round((W - w * k) / 2 - o.offsetLeft) + 'px');
+      st.style.setProperty('--ty', Math.round(H * (W > 560 ? 0.47 : 0.42) - (h * k) / 2 - o.offsetTop) + 'px');
+    });
+  };
+  fitAll();
+  var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitAll, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+
   var demos = {};
   [].forEach.call(document.querySelectorAll('.demo'), function (el) {
     var d = new Demo(el);

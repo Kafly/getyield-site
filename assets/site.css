@@ -136,7 +136,7 @@ button.appbtn:active{transform:scale(.98)}
 .hero .sub{font-size:15.5px;line-height:1.42;color:var(--ink2);margin-top:8px;max-width:32em}
 .hero .cta{margin-top:16px}
 .hdemo{margin-top:10px}
-.hstage{position:relative;height:452px}
+.hstage{position:relative;height:440px}
 .cardpos{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;transition:transform .6s var(--ease)}
 .cardpos .scene{position:relative;padding:6px 0 0 12px}
 .hero-demo .card3d{--cw:304px}
@@ -148,8 +148,8 @@ button.appbtn:active{transform:scale(.98)}
 .pstack>.panel{grid-area:1/1}
 .hero-demo .meter i{--fill:.59}
 /* frames 2 to 4: the card steps back to the top left, the answer takes the room */
-.hero-demo .cardpos{transform:translate(-14px,-8px) scale(.64)}
-.hero-demo .foldpos{transform:translate(0,-96px)}
+.hero-demo .cardpos{transform:translate(-6px,4px) scale(.72)}
+.hero-demo .foldpos{transform:translate(0,-84px)}
 /* frame 1: the card is the one object, large, before the answer covers it */
 .hero-demo[data-at="1"] .cardpos,.moving .hero-demo[data-fresh] .cardpos{transform:none}
 .hero-demo[data-at="1"] .foldpos,.moving .hero-demo[data-fresh] .foldpos{transform:none}
@@ -269,6 +269,60 @@ button.appbtn:active{transform:scale(.98)}
 .bkeys span{display:flex;align-items:center;gap:8px}
 .bkeys i{width:12px;height:12px;border-radius:3px;flex:none}
 
+
+/* ---------- chapter stages (ORC-62 fix 1): the object holds the stage from the first step ---------- */
+.cside{position:relative;margin-top:28px}
+.cstage{position:relative}
+.obj{position:relative;width:max-content;max-width:100%;transform-origin:0 0;transition:transform .7s var(--ease);z-index:1}
+.ch-demo:is([data-at="0"],[data-at="1"],[data-at="2"]) .obj,.moving .ch-demo[data-fresh] .obj{transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--k,1))}
+.cfold{position:absolute;right:0;bottom:9%;z-index:3;line-height:0}
+.cfold svg,.cpanel .fold svg{width:84px;height:105px}
+.cpanel{position:relative;margin-top:74px;z-index:2}
+.cpanel .fold{position:absolute;right:10px;top:-102px}
+.cap{font-size:15px;line-height:1.4;color:var(--ink2);max-width:28em}
+.stage .cap{color:var(--on-dark2)}
+.cardbox{position:relative;width:268px;height:168px;perspective:1500px}
+.cardbox .scene{position:absolute;left:4px;top:4px}
+.cardbox .card3d{--cw:244px;--t:18px;--pose:rotateZ(-7deg) rotateX(52deg)}
+.cardbox .cshadow{left:16px;top:96px;width:228px;height:46px;background:rgba(0,0,0,.78);transform:rotate(-7deg)}
+.rcpt.big{max-width:none;rotate:-2deg}
+.rcpt.big>div{width:272px;font-size:12.5px;padding:14px 16px 24px}
+.rcpt .rh{display:flex;justify-content:space-between;font-weight:600;letter-spacing:.14em}
+.rcpt .rh span{background:var(--coral);color:var(--coral-ink);padding:0 6px;border-radius:3px;letter-spacing:.1em}
+.rcpt .rdt{color:#463b42;font-size:11.5px;margin-top:2px}
+.rcpt hr{border:0;border-top:1.5px dashed #c9bdb5;margin:10px 0}
+.rcpt .prices{white-space:nowrap}
+.rcpt .was{transition:color .3s}
+.ch-demo:is([data-at="2"],[data-at="3"]) .rcpt .was{text-decoration:line-through;text-decoration-thickness:2px;color:#8a7f85}
+.moving .ch-demo[data-fresh] .rcpt .was{text-decoration:none;color:inherit}
+.rcpt .nowp,.rcpt .diff{color:var(--gain)}
+.slips{position:relative;width:262px;height:196px}
+.slip{position:absolute;width:212px;background:var(--white);border-radius:14px;padding:12px 14px 14px;box-shadow:0 2px 0 rgba(20,60,95,.08),0 16px 20px -14px rgba(20,60,95,.5)}
+.slip .sh{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#463b42}
+.slip .amt{font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1.1;margin-top:8px}
+.slip .delta{font-size:14px;margin-top:4px}
+.slip.s1{left:0;top:0;rotate:-2deg}
+.slip.s2{left:44px;top:76px;rotate:1.5deg;--from:0 -44px}
+.budgetcard{width:300px;background:var(--paper);border-radius:18px;padding:14px 16px 16px;box-shadow:0 2px 0 rgba(20,60,95,.08),0 18px 22px -16px rgba(20,60,95,.5)}
+.budgetcard .r{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.obj .wallet{width:300px;margin-top:0}
+@media (min-width:900px){
+  .cside{margin-top:0}
+  .cpanel{margin-top:96px}
+  .cpanel .fold{right:30px;top:-128px}
+  .cfold svg,.cpanel .fold svg{width:110px;height:138px}
+  .cardbox{width:440px;height:270px}
+  .cardbox .card3d{--cw:400px;--t:28px}
+  .cardbox .cshadow{left:24px;top:158px;width:380px;height:76px;filter:blur(18px)}
+  .rcpt.big>div{width:330px;font-size:14px}
+  .slips{width:330px;height:232px}.slip{width:260px}.slip .amt{font-size:36px}.slip.s2{left:62px;top:90px}
+  .budgetcard{width:420px;padding:18px 20px 20px}
+  .obj .wallet{width:440px}
+}
+/* the hero: frames 2 to 4 share one panel height, so the card sits on the panel with no band between */
+.pstack>.panel:not(:first-child){min-height:268px}
+@media (min-width:900px){.pstack>.panel:not(:first-child){min-height:372px}}
+
 /* ---------- the quiet day ---------- */
 .quiet{background:var(--paper)}
 .qcard{background:#fff}
@@ -339,7 +393,7 @@ button.appbtn:active{transform:scale(.98)}
   .hstage{height:600px}
   .hero-demo .card3d{--cw:470px;--t:26px}
   .hero-demo .cshadow{left:40px;top:180px;width:470px;height:110px;filter:blur(18px)}
-  .hero-demo .cardpos{transform:translate(-20px,-14px) scale(.72)}
+  .hero-demo .cardpos{transform:translate(-10px,0) scale(.78)}
   .hero-demo .foldpos{right:6px;top:226px;width:128px;height:160px;transform:translate(-8px,-140px)}
   .hero-demo .foldpos svg{width:128px;height:160px}
   .panel{padding:28px 28px 24px}
