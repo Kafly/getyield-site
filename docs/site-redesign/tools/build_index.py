@@ -29,7 +29,8 @@ def ctrl(m):
     labels = m.group(2).split('|')
     n = len(labels)
     b = ''.join(f'<button class="go" data-go="{i+1}" aria-label="Step {i+1} of {n}: {t}"><span>{i+1}</span></button>' for i, t in enumerate(labels))
-    return f'<div class="ctrl" role="group" aria-label="Steps of this sample"><span class="smp">Sample</span>{b}<button class="rp" data-replay>Replay</button></div>'
+    name = {'benefits': 'the bag fee', 'price-drop': 'the price drop', 'bills': 'the bill', 'which-card': 'which card', 'plan': 'the plan', 'quiet': 'the quiet day'}.get(m.group(1), 'this sample')
+    return f'<div class="ctrl" role="group" aria-label="Steps of the sample: {name}"><span class="smp">Sample</span>{b}<button class="rp" data-replay aria-describedby="{m.group(1)}-h">Replay</button></div>'
 
 out = re.sub(r'\{\{fold:(\w+):(\w+):(\w+):(\d+)\}\}', fold, src)
 out = re.sub(r'\{\{ctrl:([\w-]+):([^}]+)\}\}', ctrl, out)
