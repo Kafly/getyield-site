@@ -101,6 +101,11 @@ html[data-notify="on"] .off-only{display:none!important}
 .total b{font-weight:700;font-size:22px;letter-spacing:-.02em}
 .appbtn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1.5px currentColor;margin-top:12px}
 .appbtn.fill{background:var(--coral);color:var(--coral-ink);box-shadow:none}
+button.appbtn{cursor:pointer;font:inherit;font-weight:600;font-size:14.5px}
+button.appbtn:active{transform:scale(.98)}
+.copied{margin-left:10px;font-weight:600;font-size:13.5px}
+.appbtn.drawn{box-shadow:none;border:1.5px dashed rgba(27,18,23,.32);color:#5a5059;cursor:default;gap:8px;user-select:none}
+.appbtn.drawn em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a7f85}
 .mini{background:var(--paper);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:14.5px;box-shadow:0 2px 0 rgba(20,60,95,.08),0 14px 18px -14px rgba(0,0,0,.4);max-width:440px}
 .mini .r{display:flex;justify-content:space-between;gap:12px}
 .mini small{display:block;color:#463b42;font-size:12.5px;margin-top:3px}

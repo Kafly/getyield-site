@@ -145,6 +145,21 @@
     });
   }
 
+  // the sample message really copies, and says so
+  [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    var box = b.closest('.msg'), src = box && box.querySelector('[data-copy-src]'), out = box && box.querySelector('.copied');
+    b.addEventListener('click', function () {
+      var text = src ? src.textContent : '';
+      var done = function () { if (out) { out.textContent = 'Copied.'; setTimeout(function () { out.textContent = ''; }, 2500); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      else fallback();
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(src); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        try { document.execCommand('copy'); done(); } catch (e) { if (out) out.textContent = 'Selected. Copy it from here.'; }
+      }
+    });
+  });
+
   // Notify me: only when the switch is on and the mailing service's form address is set
   var form = document.querySelector('[data-notify-form]');
   if (form && root.getAttribute('data-notify') === 'on' && form.getAttribute('action')) {
