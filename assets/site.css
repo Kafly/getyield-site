@@ -284,7 +284,7 @@ button.appbtn:active{transform:scale(.98)}
 .cstage{position:relative}
 .obj{position:relative;width:max-content;max-width:100%;transform-origin:0 0;transition:transform .7s var(--ease);z-index:1}
 .ch-demo:is([data-at="0"],[data-at="1"],[data-at="2"]) .obj,.moving .ch-demo[data-fresh] .obj{transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--k,1))}
-.cfold{position:absolute;right:0;bottom:9%;z-index:3;line-height:0}
+.cfold{position:absolute;right:0;top:var(--fy,auto);bottom:auto;z-index:3;line-height:0}
 .cfold svg,.cpanel .fold svg{width:84px;height:105px}
 .cpanel{position:relative;margin-top:74px;z-index:2}
 .cpanel .fold{position:absolute;right:10px;top:-102px}
@@ -314,6 +314,8 @@ button.appbtn:active{transform:scale(.98)}
 .slip.s2{left:44px;top:76px;rotate:1.5deg;--from:0 -44px}
 .budgetcard{width:300px;background:var(--paper);border-radius:18px;padding:14px 16px 16px;box-shadow:0 2px 0 rgba(20,60,95,.08),0 18px 22px -16px rgba(20,60,95,.5)}
 .budgetcard .r{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.bstack{display:grid}.bstack>.bkeys{grid-area:1/1;align-content:start}
+.bnote{color:#463b42;margin-top:2px}
 .obj .wallet{width:300px;margin-top:0}
 @media (min-width:900px){
   .cside{margin-top:0}

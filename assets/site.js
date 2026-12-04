@@ -104,7 +104,9 @@
       var k = Math.max(1, Math.min(km, W / w, (H * 0.8) / h));
       st.style.setProperty('--k', k.toFixed(3));
       st.style.setProperty('--tx', Math.round((W - w * k) / 2 - o.offsetLeft) + 'px');
-      st.style.setProperty('--ty', Math.round(H * (W > 560 ? 0.47 : 0.42) - (h * k) / 2 - o.offsetTop) + 'px');
+      var c = H * (W > 560 ? 0.44 : 0.36);
+      st.style.setProperty('--ty', Math.round(c - (h * k) / 2 - o.offsetTop) + 'px');
+      st.style.setProperty('--fy', Math.round(Math.min(H - 150, c + (h * k) / 2 - 24)) + 'px');
     });
   };
   fitAll();
