@@ -363,6 +363,14 @@ button.appbtn:active{transform:scale(.98)}
 .qs p{padding:0 0 18px;color:var(--ink2);max-width:40em}
 
 /* ---------- close and footer ---------- */
+.closeg{display:grid;gap:26px}
+.closeobj{position:relative;height:190px}
+.closeobj .cardbox{position:absolute;left:0;top:6px}
+.closeobj .card3d{--pose:rotateZ(-9deg) rotateX(46deg)}
+.closeobj .cshadow{background:rgba(150,60,30,.32)}
+.close .meter i{--fill:.59}
+.closefold{position:absolute;right:0;top:40px;line-height:0}
+.closefold svg{width:96px;height:120px}
 .close{background:var(--blush);padding:60px 0 28px}
 .close h2{font-size:40px}
 .close .cta{margin-top:24px}
@@ -374,7 +382,7 @@ button.appbtn:active{transform:scale(.98)}
 .notify .result{font-weight:600;margin-top:10px;min-height:1.4em}
 .foot{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:44px;padding-top:16px;border-top:1px solid rgba(27,18,23,.18);font-size:13px;color:var(--ink3)}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
-.legalnote{flex-basis:100%;font-size:12px;line-height:1.6;color:var(--ink3);margin-top:12px;max-width:96ch}
+.legalnote{flex:0 0 100%;font-size:12px;line-height:1.6;color:var(--ink3);margin-top:12px;padding-right:min(30%,320px)}
 
 /* ---------- desktop ---------- */
 @media (min-width:900px){
@@ -431,7 +439,12 @@ button.appbtn:active{transform:scale(.98)}
   .faq .wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px}
   .qs{margin-top:0}
   .close{padding:110px 0 36px}
-  .close h2{font-size:84px;max-width:11em}
+  .close h2{font-size:72px;max-width:9em}
+  .closeg{grid-template-columns:6fr 6fr;gap:56px;align-items:center}
+  .closeobj{height:330px}
+  .closeobj .cardbox{top:20px}
+  .closefold{right:10px;top:120px}
+  .closefold svg{width:128px;height:160px}
 }
 @media (min-width:1240px){.hero h1{font-size:62px}}
 
