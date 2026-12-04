@@ -6,9 +6,11 @@
 
     python3 docs/site-redesign/tools/build_index.py
 
-The build adds the card's thickness, the step controls, and the character's drawings. The drawings in
-`fold-moods.json` were produced by running the app's own drawing code unchanged. Each one is written once and
-reused. Every use is decorative, and the build refuses a page that names the character.
+The build adds the card's thickness, the step controls, and the character's drawings. The drawings are the
+character in `for-ben/looks/MASCOT/final` (SITE-35), copied under `tools/mascot/day` and `tools/mascot/night` with
+`poses.json`. Each place gets its own inline copy with its own ids, so its ears and eyes can move on their own. Every
+copy is decorative, and the build refuses a page that names the character. To take a new drawing, copy the folder
+again and rebuild.
 
 `assets/site.css` and `assets/site.js` are hand-written. The demonstrations rely on three attributes:
 

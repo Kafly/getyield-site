@@ -29,7 +29,7 @@ One principle sits over the list: a single tell proves nothing, and the bundle d
 
 **Honesty**
 18. Reviews, star ratings, user counts, testimonials, press logos, "people saved" figures, countdowns, stock-left or seats-left widgets, live purchase toasts.
-19. A dollar figure with no "Example" label in sight. A total that reads as a promise. A price nobody has ruled.
+19. A figure that could be read as the visitor's own. Since SITE-33 (Ben, 2026-12-04) this is said once, in the line under the hero ("A sample card with sample figures. Yours depend on your cards.") and in the footer's disclaimer, not on every panel. A total that reads as a promise. A price nobody has ruled.
 20. A real issuer's card art. A store or issuer logo. A card face that looks issued by Yield.
 21. A product shot that is not a real app frame or a drawing labelled as one. Any frame showing an email address, a name or an account number.
 22. A claim the app on `main` does not keep and that is not committed for launch. Each feature claim is traced to the app's own words before it is drawn.
@@ -118,3 +118,14 @@ One board, F, by Ben's word: a demonstration in the hero, a chooser, three chapt
 | Reduce Motion | every demonstration shows its answer; steps change at once |
 | Keyboard | every control in order, each with a name; Enter works on the steps |
 | Layout shift, lab | 0 on a throttled phone profile, through the hero's play, a full scroll and nine taps |
+
+## Round 4 build, checked 2026-12-04 (SITE-33 to SITE-36, and the card search)
+
+| | Result |
+|---|---|
+| Words script | clean; "sample" appears only in the line under the hero |
+| Motion | transform and opacity only; layout shift 0 through the hero, a full scroll and the taps |
+| Load, timed at compressed sizes | largest paint 0.58 s against the last round's 0.57 s |
+| Keyboard, names, no script, Reduce Motion | as before: every control reachable and named, every answer shown at once |
+| The character | 24 places, decorative, never named; the build refuses a page that names it |
+| The card search | the app's own list and words; names in plain text, no art, no logos |
