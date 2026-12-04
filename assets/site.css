@@ -62,7 +62,7 @@ html[data-notify="on"] .off-only{display:none!important}
 
 /* ---------- the card: a drawn face, champagne metal, a slab with real thickness ---------- */
 .scene{perspective:1400px}
-.card3d{--cw:300px;--t:18px;position:relative;width:var(--cw);height:calc(var(--cw)*.6293);transform-style:preserve-3d;transform:var(--pose,rotateZ(-9deg) rotateX(46deg))}
+.card3d{--cw:300px;--t:18px;position:relative;width:var(--cw);height:calc(var(--cw)*.6293);transform-style:preserve-3d;transform:var(--pose,rotateZ(-9deg) rotateX(46deg)) rotateX(var(--tiltx,0deg)) rotateY(var(--tilty,0deg));transition:transform .5s var(--ease)}
 .card3d .slab,.card3d .face{position:absolute;inset:0;border-radius:calc(var(--cw)*.068)}
 .card3d .slab{background:#a98a50;transform:translateZ(calc(var(--k) * var(--t) / -12))}
 .card3d .face{background:linear-gradient(135deg,#f7ecd3 0%,#dcc38e 32%,#faf2de 50%,#c8aa6c 78%,#e8d5a8 100%);color:#2b2010;overflow:hidden;padding:7% 7.5%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
@@ -76,7 +76,7 @@ html[data-notify="on"] .off-only{display:none!important}
 .face .lab{display:block;font-size:calc(var(--cw)*.042);opacity:.8}
 .face .figs{display:grid;margin-top:2px}
 .face .figs>*{grid-area:1/1}
-.face .fig{font-weight:700;font-size:calc(var(--cw)*.12);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.face .fig{font-weight:700;font-size:calc(var(--cw)*.12);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .face .fig.word{font-size:calc(var(--cw)*.085);align-self:end}
 .face .fig small{font-size:.36em;font-weight:500;letter-spacing:0;opacity:.82;margin-left:.3em}
 .face .fig sup,.panel sup,.mini sup{font-size:.55em;vertical-align:.55em;margin-right:.04em;font-weight:inherit}
@@ -118,6 +118,15 @@ button.appbtn:active{transform:scale(.98)}
 .demo [data-step],.demo [data-upto]{transition:opacity .36s ease,translate .5s var(--ease)}
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
 @keyframes seal{0%{opacity:0;transform:scale(.6) rotate(-14deg)}70%{opacity:1;transform:scale(1.06) rotate(2deg)}100%{opacity:1;transform:none}}
+
+/* motion with a cause (ORC-62 fix 7): in the hero's frame 3 the credits arrive one by one while the card tallies them */
+@keyframes rowin{from{opacity:0;translate:0 8px}to{opacity:1;translate:none}}
+.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row{animation:rowin .32s var(--ease) both}
+.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row:nth-of-type(2){animation-delay:.32s}
+.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row:nth-of-type(3){animation-delay:.64s}
+.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row:nth-of-type(4){animation-delay:.96s}
+.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .total{animation:rowin .32s var(--ease) 1.1s both}
+.face .meter i{transition:transform .95s var(--ease)}
 
 /* ---------- demonstration controls ---------- */
 .ctrl{display:flex;align-items:center;gap:4px;margin-top:14px;flex-wrap:wrap}

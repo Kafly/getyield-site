@@ -7,6 +7,31 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var moving = root.classList.contains('moving') && !reduce.matches;
 
+  // a figure moves only when something causes it: the credit that came back, the rows that add up (ORC-62 fix 7)
+  function countUp(el, k) {
+    [].forEach.call(el.querySelectorAll('[data-count]'), function (n) {
+      var host = n.closest('[data-step]');
+      if (!host || +host.getAttribute('data-step') !== k) return;
+      var from = +n.getAttribute('data-from'), to = +n.getAttribute('data-count'), t0 = null, dur = 700;
+      if (!from && from !== 0) return;
+      n.textContent = from;
+      var tick = function (t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        n.textContent = Math.round(from + (to - from) * e);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      setTimeout(function () { requestAnimationFrame(tick); }, 250);
+    });
+    [].forEach.call(el.querySelectorAll('[data-tally]'), function (n) {
+      var host = n.closest('[data-step]');
+      if (!host || +host.getAttribute('data-step') !== k) return;
+      var v = n.getAttribute('data-tally').split(','), ms = n.getAttribute('data-tally-ms').split(',');
+      n.textContent = v[0];
+      v.forEach(function (x, i) { setTimeout(function () { if (+el.getAttribute('data-at') === k) n.textContent = x; }, +ms[i]); });
+    });
+  }
+
   function Demo(el) {
     this.el = el;
     this.n = +el.getAttribute('data-n');
@@ -34,6 +59,7 @@
       if (+b.getAttribute('data-go') === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
     this.label();
+    if (moving) countUp(this.el, k);
   };
   Demo.prototype.play = function (from) {
     var self = this;
@@ -135,6 +161,42 @@
     Object.keys(demos).forEach(function (k) { demos[k].stop(false); demos[k].go(demos[k].n); demos[k].state = 'done'; demos[k].label(); });
   };
   if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
+
+  // the card answers the pointer on a desk, and the scroll on a phone: a few degrees, nothing more
+  if (moving) {
+    var scenes = [].slice.call(document.querySelectorAll('.scene'));
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var raf = 0;
+    if (fine) {
+      document.addEventListener('pointermove', function (ev) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          scenes.forEach(function (sc) {
+            var r = sc.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > innerHeight) return;
+            var x = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (r.width * 1.5)));
+            var y = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (r.height * 2.5)));
+            sc.style.setProperty('--tilty', (x * 5).toFixed(2) + 'deg');
+            sc.style.setProperty('--tiltx', (-y * 4).toFixed(2) + 'deg');
+          });
+        });
+      }, { passive: true });
+    } else {
+      window.addEventListener('scroll', function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          scenes.forEach(function (sc) {
+            var r = sc.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > innerHeight) return;
+            var p = ((r.top + r.height / 2) / innerHeight) - 0.5;
+            sc.style.setProperty('--tiltx', (p * 8).toFixed(2) + 'deg');
+          });
+        });
+      }, { passive: true });
+    }
+  }
 
   // which card: the visitor picks what they are buying; the better card steps forward
   var WC = {
