@@ -53,6 +53,12 @@ These are on the 2026 lists and are also things Ben asked for or the app already
 33. **Mono type.** Allowed where it is the material (a receipt, a figure in a ledger). Never as a decorative label style.
 34. **A pastel page** (added for round 2). Pastel itself is on none of the lists; what travels with it is. Allowed when all of these hold: one flat field of one colour, with no gradient, halo or blurred shape; ink at full strength, never grey on a tint, with running text at 4.5 to 1 or better; one saturated accent that is not indigo or violet; objects with hard edges and a tight contact shadow, never a hairline border with a wide soft shadow, never one corner radius for everything; and a colour the product already owns, taken from the app and not from a trend chart.
 
+## Added for round 3
+
+35. **A sum that mixes money that came back with money that might.** Each kind keeps its own words and its own line: "back" for what posted, "left to use" for what is open, "to ask back" for a possible refund, "less over 12 months" for a published price. A seal marks only a completed match, never a possibility.
+36. **A demonstration that cannot be read, stopped or replayed.** It plays once, holds on its answer, can be stepped through and replayed, and shows a pause while it moves. Its HTML is the finished answer, so Reduce Motion, a slow phone and no script all see the end state.
+37. **The character named, or speaking.** It is decorative: screen readers skip it, it never carries the only sign of anything, and it never reacts to a price for Yield itself.
+
 ## The check, run on each board and build
 
 1. Words: a script scans the page text for dash connectors, the money words wall, vendor names, "bank", "free", "automatic" and exclamation marks.
@@ -86,3 +92,17 @@ Both boards are pastel by Ben's word (SITE-8, round 2). Each sheet carries its o
 | Answered by | the serif is the whole headline voice and the italic sets the result; the mono is a receipt; a flat field in the app's own pale blue, ink at full strength, the app's coral as the one accent on two things, a slot and a saw-cut paper edge | the serif is the whole headline voice; the three examples are torn pages in a pile and the month is a grid because it is a month; a flat field in the app's coral turned down, ink at full strength, ink blue only where a stamp or a pen would mark |
 | Phone, first screen | headline, button, the whole card and the first lines of the receipt are above 664 px | headline and the whole pad are above 664 px; the button is above 844 px, and the bar's button is in view throughout |
 | Open risk | the receipt is the site's picture and not an app screen | no card on the page; the blue accent is new to the app; a lighter register |
+
+## Round 3 board, checked 2026-12-04
+
+One board, F, by Ben's word: a demonstration in the hero, a chooser, three chapters, the quiet day, and two options for his ruling.
+
+| | F |
+|---|---|
+| Words script | clean, except the one card name in the card search (option 2), which is there for Ben's ruling |
+| Real names in any product picture | none |
+| Part A | none found |
+| Part B carried | 29 (one italic serif line per heading), 32 (the chooser's five rows are a list of the visitor's words, not cards of features), 33 (mono only on the receipt), 34 (pastel) |
+| Added for round 3 | 35: the hero keeps "back", "left" and "ready to use" apart, and the seal marks only the counted bag fee. 36: the hero plays once and holds on frame 4, which is also its HTML. 37: the character's screen-reader label is replaced by "decorative" on the site |
+| The one dark chapter | a stage for the champagne card and the gold "y", with no glow behind it and its text at full contrast; the rest of the page is pastel |
+| Phone, first screen | the headline, the card, the character and the demonstration's panel sit above 664 px in every frame; the main button sits just below 664 px in every frame, and the bar's button is in view throughout |
