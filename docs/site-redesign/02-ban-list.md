@@ -1,0 +1,73 @@
+# YLD-SITE ban list (SITE-5)
+
+Written 2026-12-03. Every board and every build is checked against this list before it is shown, and the result is written down beside it. A rule that is broken on purpose is named with its reason, never left silent. The reasons are in `01-research-notes.md`.
+
+One principle sits over the list: a single tell proves nothing, and the bundle does. So the check is not "zero items". It is "no item from part A, and any item from part B named and answered by something real".
+
+## Part A. Never (Ben's bans, and the ones that follow from them)
+
+**Look**
+1. Inter, Roboto, Geist, Space Grotesk, Instrument Serif or a system font as the headline face.
+2. Purple-to-blue or indigo gradients. Gradient text of any colour.
+3. A centred hero over three equal feature cards.
+4. A bento grid for its own sake. Equal cells are the tell; a layout that is composed is not.
+5. Abstract 3D: blobs, orbs, rocks, ribbons, floating glass shapes. An object is on the page only if it is a card, a wallet, a receipt or a phone.
+6. Glass cards with nothing in them. Glass as the default surface of every panel.
+7. Emoji as icons. An icon set left untouched.
+8. A glow or radial halo behind the hero. Coloured shadows as light.
+9. A chip or pill above the headline. A pulsing dot. A kicker label above every heading. Numbered section labels.
+
+**Words**
+10. Stock headline moulds: "X, reimagined", "Meet X", "The all-in-one X", "Build faster", "Take control of your X", "Say goodbye to X", and the "Not X. Y." cadence.
+11. Dash connectors between clauses (the app's own rule). Exclamation marks.
+12. "Seamless", "effortless", "smart", "powerful", "unlock", "empower", "supercharge", "revolutionary", "AI-powered".
+13. Fear lines. Reassurance about things the app never does.
+14. Any vendor's name. "Bank" for a card company: the words are "credit card issuer".
+15. The app's money words wall: "earned", "owed", "owe you", "untouched", "unspent", "this card year", "your statements".
+16. "Automatic", "for you", "we handle it", or any word that says Yield acts where the cardholder acts. Yield shows and tells; the cardholder asks the store, switches the plan, makes the payment.
+17. "Free" anywhere. Yield is paid, with no free trial.
+
+**Honesty**
+18. Reviews, star ratings, user counts, testimonials, press logos, "people saved" figures, countdowns, stock-left or seats-left widgets, live purchase toasts.
+19. A dollar figure with no "Example" label in sight. A total that reads as a promise. A price nobody has ruled.
+20. A real issuer's card art. A store or issuer logo. A card face that looks issued by Yield.
+21. A product shot that is not a real app frame or a drawing labelled as one. Any frame showing an email address, a name or an account number.
+22. A claim the app on `main` does not keep and that is not committed for launch. Each feature claim is traced to the app's own words before it is drawn.
+
+**Motion and 3D**
+23. The same fade-up on everything that scrolls into view. Bounce easing. Marquees. Parallax for its own sake.
+24. Taking over the scroll. Any motion the visitor cannot scroll past at their own speed.
+25. 3D that carries no meaning. A 3D library downloaded for an object that flat plates can draw.
+26. A page whose first paint waits on 3D. Every 3D object has a still that loads first and is complete without motion.
+27. Motion that ignores Reduce Motion. Under it, objects lie flat and states change at once.
+28. A hero that fails on a mid-range phone: the build is tested at 390 wide on a throttled profile before it is tested on a desk.
+
+## Part B. Allowed only when named and answered
+
+These are on the 2026 lists and are also things Ben asked for or the app already is. Each use is written down with what answers it.
+
+29. **A serif italic against a grotesk.** Allowed with a face that is not a default, and with a stated job. The job: the italic sets the result (what the cardholder gets) and nothing else. It is never a decorative accent word.
+30. **A cream page.** It is the app's own day ground. Allowed when the accent is cold and the object is real.
+31. **A dark page.** It is the app's own night ground. Allowed with no glow, body text at full contrast, and light that has a source and a shadow.
+32. **Three examples together.** Allowed as one composed pile of unequal fragments, never as three equal cards in a row.
+33. **Mono type.** Allowed where it is the material (a receipt, a figure in a ledger). Never as a decorative label style.
+
+## The check, run on each board and build
+
+1. Words: a script scans the page text for dash connectors, the money words wall, vendor names, "bank", "free", "automatic" and exclamation marks.
+2. Claims: each sentence about the product is matched to the app's words on `main` or struck.
+3. Figures: every dollar figure has "Example" in view.
+4. Look: parts A and B read against the rendered page at 390 wide first, then at desktop.
+5. Motion (builds only): Reduce Motion on, then a throttled phone profile, then no script at all. The page must still say everything.
+
+## Round 1 boards, checked 2026-12-03
+
+| | A. Daybook | B. Afterglow | C. Evergreen |
+|---|---|---|---|
+| Words script | clean | clean after one fix (an exclamation mark used as an icon, replaced) | clean |
+| Part A | none found | none found after the second pass (a chip above the headline, a halo behind the wallet and a purple card face were drawn first and removed) | none found |
+| Part B carried | 29 and 30 | 29 and 31 | 29 and 33 |
+| Answered by | a real app part as the object (the card face and its "Back this year" line), a cold accent, the app's own corners and tilts | the wallet stands on a floor with a shadow, solid surfaces, the italic sets whole lines | the mono is a receipt, the one accent is the app's coral, no cream page and no dark glow |
+| Open risk | nearest to the look many sites share | most colours on screen; Fold's use on the site is not ruled | green is not in the app; the receipt is the site's picture and not an app screen |
+
+A first pass of all three boards drew a kicker label above the section heading and three fragments in an even row. Both were removed before the boards were filed.
