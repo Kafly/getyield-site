@@ -115,7 +115,7 @@ button.appbtn:active{transform:scale(.98)}
 .fold svg{overflow:visible}
 
 /* ---------- reveal and motion: opacity and transforms only, so nothing on the page shifts ---------- */
-.demo [data-step],.demo [data-upto]{transition:opacity .36s ease,translate .5s var(--ease)}
+.demo [data-step],.demo [data-upto]{transition:opacity .42s cubic-bezier(.4,0,.2,1),translate .48s var(--ease)}
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
 @keyframes seal{0%{opacity:0;transform:scale(.6) rotate(-14deg)}70%{opacity:1;transform:scale(1.06) rotate(2deg)}100%{opacity:1;transform:none}}
 
@@ -146,7 +146,7 @@ button.appbtn:active{transform:scale(.98)}
 .hero .cta{margin-top:16px}
 .hdemo{margin-top:10px}
 .hstage{position:relative;height:440px}
-.cardpos{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;transition:transform .6s var(--ease)}
+.cardpos{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;transition:transform .62s cubic-bezier(.45,0,.2,1)}
 .cardpos .scene{position:relative;padding:6px 0 0 12px}
 .hero-demo .card3d{--cw:304px}
 .hero-demo .cshadow{left:30px;top:120px;width:300px;height:70px;transform:rotate(-9deg)}
@@ -196,7 +196,7 @@ button.appbtn:active{transform:scale(.98)}
 .rail{margin-top:24px;list-style:none}
 .st{position:relative;padding:0 0 18px 28px}
 .st::before{content:"";position:absolute;left:5px;top:5px;width:11px;height:11px;border-radius:50%;background:currentColor}
-.st::after{content:"";position:absolute;left:10px;top:18px;bottom:-2px;width:1.5px;background:currentColor;opacity:.3}
+.st::after{content:"";position:absolute;left:10px;top:18px;bottom:-2px;width:1.5px;background:currentColor;opacity:.3;transform-origin:50% 0;transition:transform .45s cubic-bezier(.4,0,.2,1)}
 .st:last-child::after{display:none}
 .st.end::before{background:var(--coral)}
 .stage .st.end::before{background:var(--gold)}
@@ -282,9 +282,18 @@ button.appbtn:active{transform:scale(.98)}
 /* ---------- chapter stages (ORC-62 fix 1): the object holds the stage from the first step ---------- */
 .cside{position:relative;margin-top:28px}
 .cstage{position:relative}
-.obj{position:relative;width:max-content;max-width:100%;transform-origin:0 0;transition:transform .7s var(--ease);z-index:1}
-.ch-demo:is([data-at="0"],[data-at="1"],[data-at="2"]) .obj,.moving .ch-demo[data-fresh] .obj{transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--k,1))}
-.cfold{position:absolute;right:0;top:var(--fy,auto);bottom:auto;z-index:3;line-height:0}
+.obj{position:relative;width:max-content;max-width:100%;transform-origin:0 0;transition:transform .62s cubic-bezier(.45,0,.2,1);z-index:1}
+.ch-demo:is([data-at="0"],[data-at="1"]) .obj,.moving .ch-demo[data-fresh] .obj{transform:translate(var(--tx,0px),var(--ty1,0px)) scale(var(--k,1))}
+.ch-demo[data-at="2"] .obj{transform:translate(var(--tx,0px),var(--ty2,0px)) scale(var(--k,1))}
+.ch-demo:is([data-at="0"],[data-at="1"]) .cfold,.moving .ch-demo[data-fresh] .cfold{transform:translateY(var(--fy1,0px))}
+.ch-demo[data-at="2"] .cfold{transform:translateY(var(--fy2,0px))}
+.cfold{transition:opacity .42s cubic-bezier(.4,0,.2,1),translate .48s var(--ease),transform .62s cubic-bezier(.45,0,.2,1)}
+.cfold.pop svg,.fold.pop svg{transform-origin:50% 100%}
+.cfold.pop svg{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) both}
+.ch-demo .ctrl{transition:transform .62s cubic-bezier(.45,0,.2,1)}
+.ch-demo:is([data-at="0"],[data-at="1"]) .ctrl,.moving .ch-demo[data-fresh] .ctrl{transform:translateY(var(--cy1,0px))}
+.ch-demo[data-at="2"] .ctrl{transform:translateY(var(--cy2,0px))}
+.cfold{position:absolute;right:0;top:0;z-index:3;line-height:0}
 .cfold svg,.cpanel .fold svg{width:84px;height:105px}
 .cpanel{position:relative;margin-top:74px;z-index:2}
 .cpanel .fold{position:absolute;right:10px;top:-102px}
@@ -302,8 +311,9 @@ button.appbtn:active{transform:scale(.98)}
 .rcpt hr{border:0;border-top:1.5px dashed #c9bdb5;margin:10px 0}
 .rcpt .prices{white-space:nowrap}
 .rcpt .was{transition:color .3s}
-.ch-demo:is([data-at="2"],[data-at="3"]) .rcpt .was{text-decoration:line-through;text-decoration-thickness:2px;color:#8a7f85}
-.moving .ch-demo[data-fresh] .rcpt .was{text-decoration:none;color:inherit}
+.rcpt .was{background:linear-gradient(currentColor,currentColor) no-repeat 0 55%/0% 2px;transition:background-size .45s cubic-bezier(.4,0,.2,1),color .45s}
+.ch-demo:is([data-at="2"],[data-at="3"]) .rcpt .was{background-size:100% 2px;color:#8a7f85}
+.moving .ch-demo[data-fresh] .rcpt .was{background-size:0% 2px;color:inherit}
 .rcpt .nowp,.rcpt .diff{color:var(--gain)}
 .slips{position:relative;width:262px;height:196px}
 .slip{position:absolute;width:212px;background:var(--white);border-radius:14px;padding:12px 14px 14px;box-shadow:0 2px 0 rgba(20,60,95,.08),0 16px 20px -14px rgba(20,60,95,.5)}
@@ -492,3 +502,26 @@ button.appbtn:active{transform:scale(.98)}
 .moving .hero-demo[data-fresh] [data-step="3"],
 .moving .hero-demo[data-fresh] [data-step="4"],
 .moving .ch-demo[data-fresh] [data-step]{opacity:0;translate:var(--from,0 10px);pointer-events:none}
+
+/* SITE-34: the timeline's line draws on to the next dot before that step arrives */
+.ch-demo[data-at="0"] .rail>.st:nth-child(1)::after,
+.ch-demo[data-at="0"] .rail>.st:nth-child(2)::after,
+.ch-demo[data-at="0"] .rail>.st:nth-child(3)::after,
+.ch-demo[data-at="1"] .rail>.st:nth-child(1)::after,
+.ch-demo[data-at="1"] .rail>.st:nth-child(2)::after,
+.ch-demo[data-at="1"] .rail>.st:nth-child(3)::after,
+.ch-demo[data-at="2"] .rail>.st:nth-child(2)::after,
+.ch-demo[data-at="2"] .rail>.st:nth-child(3)::after,
+.ch-demo[data-at="3"] .rail>.st:nth-child(3)::after,
+.moving .ch-demo[data-fresh] .rail>.st::after{transform:scaleY(0)}
+/* SITE-34: the character changes mood with a small bounce, never a cut */
+@keyframes pop{0%{transform:translateY(6px) scale(.9)}55%{transform:translateY(-4px) scale(1.04)}100%{transform:none}}
+.fold.pop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) both;transform-origin:50% 100%}
+.fold.pop.hop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) both,hop .5s var(--ease) calc(var(--popd,0ms) + .5s) 1}
+/* SITE-34: a change of category cross-fades */
+.wc-demo [data-wc],.wc-demo .wcard .rt{transition:opacity .18s ease}
+.wc-demo.swapping [data-wc],.wc-demo.swapping .wcard .rt{opacity:0}
+/* SITE-34: answers that open by hand ease in too */
+@keyframes fadein{from{opacity:0;translate:0 6px}to{opacity:1;translate:none}}
+.qs details[open] p{animation:fadein .38s cubic-bezier(.4,0,.2,1)}
+.search li,.search .miss,.copied{animation:fadein .3s cubic-bezier(.4,0,.2,1)}

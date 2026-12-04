@@ -7,21 +7,25 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var moving = root.classList.contains('moving') && !reduce.matches;
 
-  // a figure moves only when something causes it: the credit that came back, the rows that add up (ORC-62 fix 7)
+  // a figure moves only when something causes it, and counts to its value: up or down, never past it
+  function runCount(n, delay) {
+    var from = parseFloat(n.getAttribute('data-from')), to = parseFloat(n.getAttribute('data-count'));
+    var dec = +(n.getAttribute('data-dec') || 0), t0 = null, dur = +(n.getAttribute('data-ms') || 700);
+    if (isNaN(from) || isNaN(to)) return;
+    var fmt = function (v) { return dec ? v.toFixed(dec) : String(Math.round(v)); };
+    n.textContent = fmt(from);
+    var tick = function (t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      n.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    setTimeout(function () { requestAnimationFrame(tick); }, delay || 250);
+  }
   function countUp(el, k) {
     [].forEach.call(el.querySelectorAll('[data-count]'), function (n) {
       var host = n.closest('[data-step]');
-      if (!host || +host.getAttribute('data-step') !== k) return;
-      var from = +n.getAttribute('data-from'), to = +n.getAttribute('data-count'), t0 = null, dur = 700;
-      if (!from && from !== 0) return;
-      n.textContent = from;
-      var tick = function (t) {
-        if (t0 === null) t0 = t;
-        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        n.textContent = Math.round(from + (to - from) * e);
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      setTimeout(function () { requestAnimationFrame(tick); }, 250);
+      if (host && +host.getAttribute('data-step') === k) runCount(n, +(n.getAttribute('data-delay') || 250));
     });
     [].forEach.call(el.querySelectorAll('[data-tally]'), function (n) {
       var host = n.closest('[data-step]');
@@ -30,6 +34,32 @@
       n.textContent = v[0];
       v.forEach(function (x, i) { setTimeout(function () { if (+el.getAttribute('data-at') === k) n.textContent = x; }, +ms[i]); });
     });
+  }
+
+  // which parts of a demonstration are seen at a step: data-step=k from k on, data-upto=k until k
+  function seen(e, k) {
+    var a = e.getAttribute('data-step'), b = e.getAttribute('data-upto');
+    return (a === null || k >= +a) && (b === null || k <= +b);
+  }
+  // SITE-34: nothing appears or disappears in one cut. What leaves fades first; what arrives follows in a short stagger,
+  // the timeline's items a beat after their line has drawn; the character arrives with a small bounce.
+  function stagger(el, prev, k) {
+    if (!moving || prev === null || prev === k) return;
+    var parts = [].slice.call(el.querySelectorAll('[data-step],[data-upto]'));
+    var going = parts.filter(function (e) { return seen(e, prev) && !seen(e, k); });
+    var coming = parts.filter(function (e) { return !seen(e, prev) && seen(e, k); });
+    var base = going.length ? 60 : 30;
+    going.forEach(function (e) { e.style.transitionDelay = '0ms'; });
+    coming.forEach(function (e, i) {
+      var d = base + Math.min(i, 6) * 70 + (e.classList.contains('st') && k > prev ? 200 : 0);
+      e.style.transitionDelay = d + 'ms';
+      if (e.classList.contains('fold') || e.classList.contains('cfold')) {
+        e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop');
+        e.style.setProperty('--popd', d + 'ms');
+      }
+    });
+    clearTimeout(el.__st);
+    el.__st = setTimeout(function () { parts.forEach(function (e) { e.style.transitionDelay = ''; }); }, 1400);
   }
 
   function Demo(el) {
@@ -53,6 +83,8 @@
     if (this.rp) this.rp.addEventListener('click', function () { self.toggle(); });
   }
   Demo.prototype.go = function (k) {
+    var was = this.el.hasAttribute('data-fresh') ? (moving ? this.first : this.n) : +this.el.getAttribute('data-at');
+    stagger(this.el, was, k);
     this.el.removeAttribute('data-fresh');
     this.el.setAttribute('data-at', String(k));
     this.btns.forEach(function (b) {
@@ -95,18 +127,40 @@
     if (this.rp.textContent !== t) this.rp.textContent = t;
   };
 
-  // each chapter's object fills its stage until the answer arrives (ORC-62 fix 1); transforms only, so nothing shifts
+  // each chapter's object holds its stage until the answer arrives (ORC-62 fix 1); on a phone it sits right under the
+  // timeline's visible steps, with the character and the step buttons right under it (SITE-36). Transforms only.
+  var offsetIn = function (e, anc) { var y = 0; while (e && e !== anc) { y += e.offsetTop; e = e.offsetParent; } return y; };
   var fitAll = function () {
     [].forEach.call(document.querySelectorAll('.cstage'), function (st) {
       var o = st.querySelector('.obj'); if (!o) return;
+      var demo = st.closest('.demo'), sec = st.closest('section'), rail = demo.querySelector('.rail'), ctrl = demo.querySelector('.ctrl');
       var W = st.clientWidth, H = st.clientHeight, w = o.offsetWidth, h = o.offsetHeight;
       var km = +st.getAttribute('data-kmax') || 1.4;
-      var k = Math.max(1, Math.min(km, W / w, (H * 0.8) / h));
+      var phone = window.innerWidth < 900;
+      var k = Math.max(1, Math.min(km, W / w, phone ? 9 : (H * 0.8) / h));
       st.style.setProperty('--k', k.toFixed(3));
       st.style.setProperty('--tx', Math.round((W - w * k) / 2 - o.offsetLeft) + 'px');
-      var c = H * (W > 560 ? 0.44 : 0.36);
-      st.style.setProperty('--ty', Math.round(c - (h * k) / 2 - o.offsetTop) + 'px');
-      st.style.setProperty('--fy', Math.round(Math.min(H - 150, c + (h * k) / 2 - 24)) + 'px');
+      var objTop = offsetIn(o, sec);
+      [1, 2].forEach(function (step) {
+        var ty, fy, cy = 0;
+        if (phone && rail) {
+          var bottom = 0;
+          [].forEach.call(rail.children, function (li) {
+            var a = li.getAttribute('data-step');
+            if (a === null || +a <= step) bottom = Math.max(bottom, offsetIn(li, sec) + li.offsetHeight);
+          });
+          ty = Math.round(bottom + 14 - objTop);
+          fy = Math.round(o.offsetTop + ty + h * k - 46);
+          if (ctrl) cy = Math.round((objTop + ty + h * k + 70) - offsetIn(ctrl, sec));
+        } else {
+          var c = H * 0.44;
+          ty = Math.round(c - (h * k) / 2 - o.offsetTop);
+          fy = Math.round(Math.min(H - 150, c + (h * k) / 2 - 24));
+        }
+        st.style.setProperty('--ty' + step, ty + 'px');
+        st.style.setProperty('--fy' + step, fy + 'px');
+        if (ctrl) ctrl.style.setProperty('--cy' + step, Math.min(0, cy) + 'px');
+      });
     });
   };
   fitAll();
@@ -212,12 +266,16 @@
       b.addEventListener('click', function () {
         var c = WC[b.getAttribute('data-cat')];
         [].forEach.call(wc.querySelectorAll('[data-cat]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        wc.querySelector('[data-wc="what"]').textContent = c.what;
-        wc.querySelector('[data-wc="every"]').textContent = c.every;
-        wc.querySelector('[data-wc="travel"]').textContent = c.travel;
-        wc.querySelector('[data-wc="ans"]').innerHTML = c.ans;
-        wc.querySelector('[data-wc="line"]').textContent = c.line;
-        wc.querySelector('[data-wc="miss"]').textContent = c.miss;
+        var swap = function () {
+          wc.querySelector('[data-wc="what"]').textContent = c.what;
+          wc.querySelector('[data-wc="every"]').textContent = c.every;
+          wc.querySelector('[data-wc="travel"]').textContent = c.travel;
+          wc.querySelector('[data-wc="ans"]').innerHTML = c.ans;
+          wc.querySelector('[data-wc="line"]').textContent = c.line;
+          wc.querySelector('[data-wc="miss"]').textContent = c.miss;
+          wc.classList.remove('swapping');
+        };
+        if (moving) { wc.classList.add('swapping'); setTimeout(swap, 180); } else swap();
         [].forEach.call(wc.querySelectorAll('.wcard'), function (w) { w.classList.toggle('is-best', w.classList.contains(c.best)); });
         var d = demos['which-card-demo'];
         if (d) { d.stop(true); d.go(d.n); d.state = 'done'; d.label(); }
