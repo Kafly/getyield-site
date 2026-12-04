@@ -218,6 +218,14 @@
   };
   if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
 
+  // the character wakes the first time it comes into view: its ears settle to its mood, and it blinks (SITE-35)
+  if (moving && 'IntersectionObserver' in window) {
+    var wake = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('awake'); wake.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    [].forEach.call(document.querySelectorAll('svg.mascot'), function (m) { wake.observe(m); });
+  }
+
   // the card answers the pointer on a desk, and the scroll on a phone: a few degrees, nothing more
   if (moving) {
     var scenes = [].slice.call(document.querySelectorAll('.scene'));
