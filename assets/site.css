@@ -235,14 +235,14 @@ html[data-notify="on"] .off-only{display:none!important}
 .cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cats button{height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .cats button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.wallet{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .wcard{position:relative;border-radius:16px;padding:12px;aspect-ratio:1.59;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;box-shadow:0 10px 16px -10px rgba(20,40,70,.5),inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .5s var(--ease),box-shadow .5s,opacity .4s}
 .wcard .nm{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:10.5px}
 .wcard .rt{font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1}
 .wcard .rt small{font-size:11.5px;font-weight:500;letter-spacing:0;display:block;margin-top:3px}
 .wcard.every{background:linear-gradient(135deg,#1c3a73,#0e1f45 55%,#264f97);color:#f2f5fb;rotate:-2deg}
 .wcard.travel{background:linear-gradient(135deg,#f7ecd3,#dcc38e 32%,#faf2de 50%,#c8aa6c 78%,#e8d5a8);color:#2b2010;rotate:1.5deg}
-.wcard .best{position:absolute;right:10px;top:10px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--coral);color:var(--coral-ink);border-radius:999px;padding:3px 8px;opacity:0;transition:opacity .3s}
+.wcard .best{position:absolute;right:10px;bottom:10px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--coral);color:var(--coral-ink);border-radius:999px;padding:3px 8px;opacity:0;transition:opacity .3s}
 .wc-demo:is([data-at="2"],[data-at="3"]) .wcard.is-best,.wc-demo:not(.ch-demo) .wcard.is-best{transform:translateY(-12px) scale(1.04);box-shadow:0 22px 26px -14px rgba(20,40,70,.6),inset 0 0 0 1px rgba(255,255,255,.3)}
 .wc-demo:is([data-at="2"],[data-at="3"]) .wcard.is-best .best{opacity:1}
 .wc-demo:is([data-at="2"],[data-at="3"]) .wcard:not(.is-best){opacity:.72}
