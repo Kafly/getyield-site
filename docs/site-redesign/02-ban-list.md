@@ -51,6 +51,7 @@ These are on the 2026 lists and are also things Ben asked for or the app already
 31. **A dark page.** It is the app's own night ground. Allowed with no glow, body text at full contrast, and light that has a source and a shadow.
 32. **Three examples together.** Allowed as one composed pile of unequal fragments, never as three equal cards in a row.
 33. **Mono type.** Allowed where it is the material (a receipt, a figure in a ledger). Never as a decorative label style.
+34. **A pastel page** (added for round 2). Pastel itself is on none of the lists; what travels with it is. Allowed when all of these hold: one flat field of one colour, with no gradient, halo or blurred shape; ink at full strength, never grey on a tint, with running text at 4.5 to 1 or better; one saturated accent that is not indigo or violet; objects with hard edges and a tight contact shadow, never a hairline border with a wide soft shadow, never one corner radius for everything; and a colour the product already owns, taken from the app and not from a trend chart.
 
 ## The check, run on each board and build
 
@@ -71,3 +72,17 @@ These are on the 2026 lists and are also things Ben asked for or the app already
 | Open risk | nearest to the look many sites share | most colours on screen; Fold's use on the site is not ruled | green is not in the app; the receipt is the site's picture and not an app screen |
 
 A first pass of all three boards drew a kicker label above the section heading and three fragments in an even row. Both were removed before the boards were filed.
+
+## Round 2 boards, checked 2026-12-04
+
+Both boards are pastel by Ben's word (SITE-8, round 2). Each sheet carries its own paragraph on what keeps it from reading as one more soft pastel site.
+
+| | D. Printed | E. Page a day |
+|---|---|---|
+| Words script | clean | clean |
+| Real card, store or carrier names | none | none |
+| Part A | none found | none found |
+| Part B carried | 29, 33 and 34 | 29, 32 and 34 |
+| Answered by | the serif is the whole headline voice and the italic sets the result; the mono is a receipt; a flat field in the app's own pale blue, ink at full strength, the app's coral as the one accent on two things, a slot and a saw-cut paper edge | the serif is the whole headline voice; the three examples are torn pages in a pile and the month is a grid because it is a month; a flat field in the app's coral turned down, ink at full strength, ink blue only where a stamp or a pen would mark |
+| Phone, first screen | headline, button, the whole card and the first lines of the receipt are above 664 px | headline and the whole pad are above 664 px; the button is above 844 px, and the bar's button is in view throughout |
+| Open risk | the receipt is the site's picture and not an app screen | no card on the page; the blue accent is new to the app; a lighter register |

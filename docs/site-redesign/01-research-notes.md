@@ -79,6 +79,20 @@ The references are worth following for four things: a calm base with one unexpec
 - **Not found.** Controlled evidence on what a page in front of such an app should contain.
 - **INFERRED.** People who reach a hard paywall and pay have decided before they arrive. The page should therefore say plainly that Yield is paid, with no free trial, before the store does, and spend the rest of its length showing what the payment buys, in the product's own surfaces.
 
+## 7. Pastel pages (added for round 2, 2026-12-04)
+
+A second, shorter pass, with the same marks and the same limits.
+
+- **Pastel is not itself a named tell (REPORTED, three lists agree by omission).** Krebs, Impeccable and Han Kim's checker name no pastel, lilac, clay or soft-illustration rule. What they name is what usually comes with it: gradients and halos behind the hero, grey text on a coloured ground, a hairline border with a wide soft shadow, one corner radius on everything, cards inside cards, an icon tile above each heading, and purple as the untouched default.
+- **Contrast (REPORTED, W3C).** Running text needs 4.5 to 1 against its ground and large text 3 to 1; thin faces read fainter than the number says.
+- **How pastel and flat colour are owned (OBSERVED in page styles, 2026-12-03, by that pass).** Klarna: one near-black ink, white, one pink, its own typeface, almost no gradients. Teenage Engineering: no gradients, no blur, square corners, one red. Cash App: greys and one green, its own typeface. Family: off-white, near-black ink, one blue, its own typeface. Two counter-examples carry many gradients. The pattern (INFERRED): a tinted near-black ink, one saturated accent, a typeface that is theirs, and flat fields.
+- **Ownership by naming (REPORTED, single source).** Afterpay commissioned and named one colour. Wise moved from flat brand illustration to distinctive 3D objects.
+- **Trends (REPORTED).** Pantone's colour for 2027 is a teal blue, and a forecaster's colour for 2026 is a teal, so teal and aqua accents will be everywhere (INFERRED). Nothing found names powder blue, peach or butter as over-used or as fresh.
+- **Trust and conversion.** Nothing found that isolates a pastel palette from everything else. Not claimed.
+- **Consequence for round 2 (INFERRED).** A pastel board is safe when the pastel is unmistakably a colour and not a cream, lies in one flat field, carries near-black ink, has one saturated accent that is not indigo or violet, and holds an object from the product with hard edges. Lilac is the riskiest pastel because it sits beside the purple default.
+
+Sources for this section: Krebs and Impeccable as above (https://impeccable.style/slop); Han Kim, https://github.com/hankimis/ai-design-tells; W3C, https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html; Creative Boom, https://creativeboom.com/insight/10-trends-creatives-are-so-over-in-2026/ and https://www.creativeboom.com/work/clearpay-pantone/; Tearsheet, https://tearsheet.co/marketing/from-safe-blue-to-citrus-green-how-wise-rebranded-to-an-identity-that-is-exciting-and-good-for-its-bottom-line/; Wallpaper, https://wallpaper.com/design-interiors/pantone-colour-of-the-year-2027.
+
 ## Sources
 
 Tells: Adrian Krebs, https://adriankrebs.ch/blog/design-slop/ (2026-04-20). Han Kim, https://pypi.org/project/ai-design-tells/ (2026-06-02). Utsubo, https://www.utsubo.com/blog/built-with-ai-trust-signals-2026 (2026-06-23). Kosta Canatselis, https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c (2026-07-23). Impeccable, https://impeccable.style/. Anthropic cookbook, https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics (2025-10-21). Ken Imoto, https://dev.to/kenimo49/anthropic-rewrote-frontend-design-skill-3-ai-design-cliches-named-with-hex-codes-22m4 (2026-07, second-hand). 925studios, https://www.925studios.co/blog/ai-slop-design-tells (2026-06-14). Naz Hamid, https://nazhamid.com/journal/craft-is-not-culture (2026-05-24).
