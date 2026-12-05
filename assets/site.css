@@ -122,22 +122,27 @@ button.appbtn:active{transform:scale(.98)}
 
 /* motion with a cause (ORC-62 fix 7): in the hero's frame 3 the credits arrive one by one while the card tallies them */
 @keyframes rowin{from{opacity:0;translate:0 8px}to{opacity:1;translate:none}}
-.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row{animation:rowin .32s var(--ease) both}
+.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row{animation:rowin .32s var(--ease) backwards}
 .hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row:nth-of-type(3){animation-delay:.32s}
 .hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row:nth-of-type(4){animation-delay:.64s}
 .hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .row:nth-of-type(5){animation-delay:.96s}
-.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .total{animation:rowin .32s var(--ease) 1.1s both}
+.hero-demo[data-at="3"]:not([data-fresh]) .pstack>.panel:nth-child(3) .total{animation:rowin .32s var(--ease) 1.1s backwards}
 .face .meter i{transition:transform .95s var(--ease)}
 
 /* ---------- demonstration controls ---------- */
 .ctrl{display:flex;align-items:center;gap:4px;margin-top:14px;flex-wrap:wrap}
 .ctrl .smp{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-right:8px}
 .stage .ctrl .smp{color:var(--on-dark2)}
-.ctrl .go{width:44px;height:44px;display:grid;place-items:center}
-.ctrl .go span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.55}
-.ctrl .go[aria-current="step"] span{background:var(--ink);color:var(--paper);box-shadow:none;opacity:1}
-.stage .ctrl .go[aria-current="step"] span{background:var(--on-dark);color:var(--stage)}
-.ctrl .rp{min-width:6.5em;text-align:left;height:44px;padding:0 10px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* SITE-44: the steps as thin segments, one per step, in the section's own ink. The current one fills as its step plays
+   (site.js draws the fill); the button around each is a thumb-sized tap area. The track is half ink so it reads at 3:1. */
+.sbar{position:relative;display:block;height:3px;border-radius:2px;overflow:hidden}
+.sbar::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.5}
+.stage .sbar::before{opacity:.38}
+.sbar b{position:absolute;inset:0;background:currentColor;transform-origin:0 50%;transform:scaleX(1);transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.moving .demo[data-fresh] .sbar b{transform:scaleX(0)}
+.ctrl.segs{gap:0}
+.ctrl .seg{width:60px;height:44px;display:flex;align-items:center;padding:0 4px;color:inherit}
+.ctrl .seg .sbar{width:100%}
 
 /* ---------- hero ---------- */
 .hero{background:var(--sky);padding-bottom:26px}
@@ -167,16 +172,8 @@ button.appbtn:active{transform:scale(.98)}
 .hero-demo[data-at="4"]:not([data-fresh]) .fold.hop{animation:hop .5s var(--ease) .15s 1}
 .hsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .hsteps .seg{display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:left;font-size:12px;line-height:1.2;color:var(--ink3);padding:6px 0 4px;min-height:44px}
-.hsteps .seg i{display:block;height:4px;border-radius:2px;background:rgba(27,18,23,.2);transition:background .3s}
 .hsteps .seg[aria-current="step"]{color:var(--ink);font-weight:600}
-.hero-demo:is([data-at="1"],[data-at="2"],[data-at="3"],[data-at="4"]) .seg.s1 i,.moving .hero-demo[data-fresh] .seg.s1 i,
-.hero-demo:is([data-at="2"],[data-at="3"],[data-at="4"]) .seg.s2 i,
-.hero-demo:is([data-at="3"],[data-at="4"]) .seg.s3 i,
-.hero-demo[data-at="4"] .seg.s4 i{background:var(--ink)}
-.moving .hero-demo[data-fresh] :is(.seg.s2,.seg.s3,.seg.s4) i{background:rgba(27,18,23,.2)}
-.hctrl{display:flex;justify-content:flex-end;align-items:center;margin-top:2px}
-.hctrl .smp{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
-.hctrl .rp{min-width:6.5em;text-align:right;height:44px;padding:0 4px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.hsteps .seg .sbar{color:var(--ink)}
 .note{font-size:12.5px;color:var(--ink3);margin-top:12px}
 
 /* ---------- chooser ---------- */
@@ -226,7 +223,7 @@ button.appbtn:active{transform:scale(.98)}
 .seal{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .seal i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--gold);display:grid;place-items:center;background:var(--stage)}
 .seal img{height:19px;width:auto}
-.stage .demo[data-at="3"]:not([data-fresh]) .seal i{animation:seal .8s var(--ease) .2s both}
+.stage .demo[data-at="3"]:not([data-fresh]) .seal i{animation:seal .8s var(--ease) .2s backwards}
 .stage .mini,.stage .panel{box-shadow:0 20px 26px -16px rgba(0,0,0,.8)}
 
 /* price drop: the receipt and the new price line up */
@@ -287,10 +284,10 @@ button.appbtn:active{transform:scale(.98)}
 .ch-demo:is([data-at="0"],[data-at="1"]) .obj,.moving .ch-demo[data-fresh] .obj{transform:translate(var(--tx,0px),var(--ty1,0px)) scale(var(--k,1))}
 .ch-demo[data-at="2"] .obj{transform:translate(var(--tx,0px),var(--ty2,0px)) scale(var(--k,1))}
 .ch-demo:is([data-at="0"],[data-at="1"]) .cfold,.moving .ch-demo[data-fresh] .cfold{transform:translate(var(--fx1,0px),var(--fy1,0px))}
-.ch-demo[data-at="2"] .cfold{transform:translate(var(--fx2,0px),var(--fy2,0px))}
+.ch-demo:is([data-at="2"],[data-at="3"]) .cfold{transform:translate(var(--fx2,0px),var(--fy2,0px))} /* SITE-44: at the answer it fades where it stood */
 .cfold{transition:opacity .42s cubic-bezier(.4,0,.2,1),translate .48s var(--ease),transform .62s cubic-bezier(.45,0,.2,1)}
 .cfold.pop svg,.fold.pop svg{transform-origin:50% 100%}
-.cfold.pop svg{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) both}
+.cfold.pop svg{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) backwards}
 .ch-demo .ctrl{transition:transform .62s cubic-bezier(.45,0,.2,1)}
 .ch-demo:is([data-at="0"],[data-at="1"]) .ctrl,.moving .ch-demo[data-fresh] .ctrl{transform:translateY(var(--cy1,0px))}
 .ch-demo[data-at="2"] .ctrl{transform:translateY(var(--cy2,0px))}
@@ -518,8 +515,8 @@ button.appbtn:active{transform:scale(.98)}
 .moving .ch-demo[data-fresh] .rail>.st::after{transform:scaleY(0)}
 /* SITE-34: the character changes mood with a small bounce, never a cut */
 @keyframes pop{0%{transform:translateY(6px) scale(.9)}55%{transform:translateY(-4px) scale(1.04)}100%{transform:none}}
-.fold.pop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) both;transform-origin:50% 100%}
-.fold.pop.hop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) both,hop .5s var(--ease) calc(var(--popd,0ms) + .5s) 1}
+.fold.pop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) backwards;transform-origin:50% 100%}
+.fold.pop.hop{animation:pop .5s cubic-bezier(.3,1.4,.5,1) var(--popd,0ms) backwards,hop .5s var(--ease) calc(var(--popd,0ms) + .5s) 1}
 /* SITE-34: a change of category cross-fades */
 .wc-demo [data-wc],.wc-demo .wcard .rt{transition:opacity .18s ease}
 .wc-demo.swapping [data-wc],.wc-demo.swapping .wcard .rt{opacity:0}
@@ -528,6 +525,8 @@ button.appbtn:active{transform:scale(.98)}
 .qs details[open] p{animation:fadein .38s cubic-bezier(.4,0,.2,1)}
 .search li,.search .miss,.copied{animation:fadein .3s cubic-bezier(.4,0,.2,1)}
 
+/* SITE-44: one-off animations fill backwards, not both: each ends at the element's own resting style, and a held
+   animation would otherwise be restyled on every frame while a loop runs. */
 /* SITE-35: the character's own light motion. Its ears swing from rest to the mood's angle as a pose arrives; its eyes
    blink, twice, then it holds still. Nothing loops. Reduce Motion: none of it. */
 .mascot{overflow:visible}
@@ -537,5 +536,5 @@ button.appbtn:active{transform:scale(.98)}
 .mascot .eyes{transform-box:fill-box;transform-origin:50% 55%}
 @keyframes earset{from{transform:rotate(var(--e,0deg))}to{transform:none}}
 @keyframes blink{0%,31%,37%,78%,84%,100%{transform:none}34%,81%{transform:scaleY(.08)}}
-.pop .mascot .ear,.mascot.awake .ear{animation:earset .8s cubic-bezier(.3,1.45,.5,1) var(--popd,0ms) both}
-.pop .mascot .eyes,.mascot.awake .eyes{animation:blink 3.4s ease-in-out calc(var(--popd,0ms) + .6s) 1 both}
+.pop .mascot .ear,.mascot.awake .ear{animation:earset .8s cubic-bezier(.3,1.45,.5,1) var(--popd,0ms) backwards}
+.pop .mascot .eyes,.mascot.awake .eyes{animation:blink 3.4s ease-in-out calc(var(--popd,0ms) + .6s) 1 backwards}

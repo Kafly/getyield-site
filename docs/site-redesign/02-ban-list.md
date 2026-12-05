@@ -57,6 +57,7 @@ These are on the 2026 lists and are also things Ben asked for or the app already
 
 35. **A sum that mixes money that came back with money that might.** Each kind keeps its own words and its own line: "back" for what posted, "left to use" for what is open, "to ask back" for a possible refund, "less over 12 months" for a published price. A seal marks only a completed match, never a possibility.
 36. **A demonstration that cannot be read, stopped or replayed.** It plays once, holds on its answer, can be stepped through and replayed, and shows a pause while it moves. Its HTML is the finished answer, so Reduce Motion, a slow phone and no script all see the end state.
+    *Amended for SITE-44 (Ben's word, 2026-12-04):* every demonstration now loops by itself while it is on screen, with no Replay and no numbered steps. A row of thin segments shows the steps; the current one fills as its step plays. The last step holds long enough to read (2 s plus 140 ms a word, 6 to 14 s), then the loop returns smoothly to the start. A tap on a segment goes to that step and holds 7 s. The loop stops off screen and in a hidden tab, and holds while keyboard focus is on its segments. There is no stop button: Reduce Motion stops every loop, and the HTML is still the finished answer for no script.
 37. **The character named, or speaking.** It is decorative: screen readers skip it, it never carries the only sign of anything, and it never reacts to a price for Yield itself.
 
 ## The check, run on each board and build

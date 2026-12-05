@@ -62,70 +62,94 @@
     el.__st = setTimeout(function () { parts.forEach(function (e) { e.style.transitionDelay = ''; }); }, 1400);
   }
 
+  // SITE-44: every demonstration loops by itself while it is on screen. Its steps show as thin segments: the current one
+  // fills as its step plays, the last holds long enough to read, then they clear and it starts again with a smooth
+  // return. A tap on a segment goes to that step and holds there a while, then the loop carries on. The fill is the
+  // clock: one composited animation per demonstration, paused when it leaves the screen or the tab is hidden, and while
+  // keyboard focus is on its segments. Reduce Motion: nothing loops or fills; the last step shows, and the segments work.
+  var TAP_HOLD = 7000, CLEAR = 450;
+  function Timer(ms, fn) { this.left = ms; this.fn = fn; this.playState = 'paused'; this.play(); }
+  Timer.prototype.play = function () {
+    if (this.playState !== 'paused') return;
+    var self = this; this.playState = 'running'; this.at = Date.now();
+    this.t = setTimeout(function () { self.playState = 'finished'; self.fn(); }, Math.max(0, this.left));
+  };
+  Timer.prototype.pause = function () { if (this.playState !== 'running') return; clearTimeout(this.t); this.left -= Date.now() - this.at; this.playState = 'paused'; };
+  Timer.prototype.cancel = function () { clearTimeout(this.t); this.playState = 'idle'; };
+  var keyFocus = function (t) { try { return t.matches(':focus-visible'); } catch (e) { return false; } };
+
   function Demo(el) {
     this.el = el;
     this.n = +el.getAttribute('data-n');
     this.first = el.classList.contains('hero-demo') ? 1 : 0;
     this.durs = (el.getAttribute('data-durs') || '').split(',').map(Number);
-    this.timer = null;
-    this.state = 'done';
-    this.played = false;
-    this.btns = [].slice.call(el.querySelectorAll('[data-go]'));
-    this.rp = el.querySelector('[data-replay]');
+    // the last step holds long enough to read it: 2 s, plus 140 ms a word of what that step brings, from 6 s to 14 s
+    var n = this.n, words = [].filter.call(el.querySelectorAll('[data-step="' + n + '"]'), function (e) { return !e.parentElement.closest('[data-step="' + n + '"]'); })
+      .map(function (e) { return e.textContent; }).join(' ').split(/\s+/).filter(Boolean).length;
+    this.hold = +el.getAttribute('data-hold') || Math.min(14000, Math.max(6000, 2000 + 140 * words));
+    this.segs = [].slice.call(el.querySelectorAll('[data-go]'));
+    this.bars = this.segs.map(function (b) { return b.querySelector('.sbar b'); });
+    this.clock = null; this.view = false; this.focus = false; this.started = false;
     var self = this;
-    this.btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = +b.getAttribute('data-go');
-        self.stop(true); self.played = true; self.go(k);
-        self.state = k >= self.n ? 'done' : 'paused'; self.label();
-      });
+    this.segs.forEach(function (b) {
+      b.addEventListener('click', function () { self.jump(+b.getAttribute('data-go')); });
     });
-    if (this.rp) this.rp.addEventListener('click', function () { self.toggle(); });
+    var row = this.segs.length ? this.segs[0].parentNode : null;
+    if (row) {
+      row.addEventListener('focusin', function (ev) { self.focus = keyFocus(ev.target); self.sync(); });
+      row.addEventListener('focusout', function (ev) { if (!row.contains(ev.relatedTarget)) { self.focus = false; self.sync(); } });
+    }
   }
   Demo.prototype.go = function (k) {
     var was = this.el.hasAttribute('data-fresh') ? (moving ? this.first : this.n) : +this.el.getAttribute('data-at');
     stagger(this.el, was, k);
     this.el.removeAttribute('data-fresh');
     this.el.setAttribute('data-at', String(k));
-    this.btns.forEach(function (b) {
+    this.segs.forEach(function (b) {
       if (+b.getAttribute('data-go') === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
-    this.label();
     if (moving) countUp(this.el, k);
   };
-  Demo.prototype.play = function (from) {
-    var self = this;
-    this.stop(true);
-    this.played = true;
-    if (!moving) { this.go(this.n); this.state = 'done'; this.label(); return; }
-    this.state = 'playing';
-    var k = from;
-    (function step() {
-      self.go(k);
-      if (k >= self.n) { self.state = 'done'; self.timer = null; self.label(); return; }
-      var d = self.durs[k] || 1800;
-      k += 1;
-      self.timer = setTimeout(step, d);
-    })();
+  // segments before step k are full, step k's at `cur`, the rest clear
+  Demo.prototype.paint = function (k, cur) {
+    this.bars.forEach(function (b, i) { if (b) b.style.transform = 'scaleX(' + (i + 1 < k ? 1 : i + 1 === k ? cur : 0) + ')'; });
   };
-  Demo.prototype.stop = function (byHand) {
-    if (this.timer) { clearTimeout(this.timer); this.timer = null; }
-    if (this.state === 'playing') this.state = byHand ? 'paused' : 'done';
-    if (byHand && +this.el.getAttribute('data-at') >= this.n) this.state = 'done';
-    this.label();
+  Demo.prototype.live = function () { return moving && this.view && !document.hidden && !this.focus; };
+  Demo.prototype.cancel = function () { if (this.clock) { var c = this.clock; this.clock = null; c.cancel(); } };
+  Demo.prototype.dur = function (k) { return k >= this.n ? this.hold : (this.durs[k] || 1800); };
+  // show step k and run its clock: the step's own segment fills over `ms` (after `delay`), then the next step
+  Demo.prototype.from = function (k, ms, delay) {
+    var self = this, bar = this.bars[k - 1], c;
+    this.cancel();
+    this.go(k); this.paint(k, 0);
+    ms = ms || this.dur(k); delay = delay || 0;
+    var done = function () {
+      if (self.clock !== c) return;
+      self.clock = null;
+      if (bar) { bar.style.transform = 'scaleX(1)'; if (c.effect) c.cancel(); }
+      if (k < self.n) self.from(k + 1); else self.from(self.first, 0, CLEAR); // the last is full: they clear, it starts again
+    };
+    if (bar && bar.animate) {
+      c = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, delay: delay, easing: 'linear', fill: 'forwards' });
+      c.onfinish = done;
+    } else c = new Timer(ms + delay, done);
+    this.clock = c;
+    if (!this.live()) c.pause();
   };
-  Demo.prototype.toggle = function () {
-    if (this.state === 'playing') { this.stop(true); return; }
-    if (this.state === 'paused') { this.play(Math.min(this.n, +this.el.getAttribute('data-at') + 1)); return; }
-    if (!moving) { this.go(Math.max(1, this.first)); this.state = 'paused'; this.label(); return; }
-    this.play(this.first);
+  Demo.prototype.sync = function () {
+    if (!moving) return;
+    if (this.live()) {
+      if (!this.started) { this.started = true; this.from(+this.el.getAttribute('data-at') || this.first); return; }
+      if (this.clock && this.clock.playState === 'paused') this.clock.play();
+    } else if (this.clock && this.clock.playState === 'running') this.clock.pause();
   };
-  Demo.prototype.label = function () {
-    if (!this.rp) return;
-    var t = this.state === 'playing' ? 'Pause' : this.state === 'paused' ? (moving ? 'Play' : 'Start over') : (moving ? 'Replay' : 'Start over');
-    if (this.state === 'paused' && !moving) t = 'Start over';
-    if (this.rp.textContent !== t) this.rp.textContent = t;
+  // a tap goes to that step and holds there a while; with Reduce Motion it just goes there
+  Demo.prototype.jump = function (k) {
+    this.started = true;
+    if (!moving) { this.cancel(); this.go(k); this.paint(k, 1); return; }
+    this.from(k, Math.max(TAP_HOLD, this.dur(k)));
   };
+  Demo.prototype.still = function () { this.cancel(); this.go(this.n); this.paint(this.n, 1); };
 
   // each chapter's object holds its stage until the answer arrives (ORC-62 fix 1); on a phone it sits right under the
   // timeline's visible steps, with the character and the step buttons right under it (SITE-36). Transforms only.
@@ -185,28 +209,31 @@
   [].forEach.call(document.querySelectorAll('.demo'), function (el) {
     var d = new Demo(el);
     demos[el.id || el.closest('section').id] = d;
-    if (moving) d.go(d.first); else d.go(d.n);
+    if (moving) { d.go(d.first); d.paint(d.first, 0); } else d.still();
   });
 
-  // the hero plays once on arrival, then holds
-  var hero = document.querySelector('.hero-demo');
-  if (hero && moving) {
-    var hd = demos[hero.id];
-    setTimeout(function () { if (hd.state === 'done' && !hd.played) hd.play(1); }, 400);
+  // SITE-44: a demonstration plays only while it is on screen and the tab is shown; it picks up where it stopped. What is
+  // on screen is read when the page scrolls or resizes, not by an IntersectionObserver: while an observer is watching,
+  // Chrome restyles the page on every frame of every animation, the fill's included, which a loop would pay for all along.
+  var watch = [], seenT = 0;
+  var look = function () {
+    seenT = 0;
+    var vh = window.innerHeight;
+    watch = watch.filter(function (w) {
+      var r = w.el.getBoundingClientRect(), vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      return w.fn(vis, r.height, vh) !== false;
+    });
+  };
+  var lookSoon = function () { if (!seenT) seenT = requestAnimationFrame(look); };
+  if (moving) {
+    Object.keys(demos).forEach(function (k) {
+      var d = demos[k];
+      watch.push({ el: d.el, fn: function (vis, h, vh) { var v = vis >= h * 0.25 || vis >= vh * 0.5; if (v !== d.view) { d.view = v; d.sync(); } } });
+    });
+    window.addEventListener('scroll', lookSoon, { passive: true });
+    window.addEventListener('resize', lookSoon);
   }
-
-  // each chapter plays once when it comes into view
-  if (moving && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var d = demos[e.target.id];
-        if (e.isIntersecting && d && !d.played) d.play(0);
-      });
-    }, { threshold: 0.3 });
-    [].forEach.call(document.querySelectorAll('.ch-demo'), function (el) { io.observe(el); });
-  } else if (moving) {
-    Object.keys(demos).forEach(function (k) { if (demos[k].first === 0) demos[k].go(demos[k].n); });
-  }
+  document.addEventListener('visibilitychange', function () { Object.keys(demos).forEach(function (k) { demos[k].sync(); }); });
 
   // the chooser opens its demonstration and plays it from the start
   [].forEach.call(document.querySelectorAll('[data-open]'), function (a) {
@@ -215,29 +242,30 @@
       if (!d) return;
       var sec = d.el.closest('section');
       var h = sec && sec.querySelector('h2');
-      if (moving) { d.stop(false); d.go(0); d.played = true; }
+      if (moving) { d.cancel(); d.go(d.first); d.paint(d.first, 0); d.started = true; }
       setTimeout(function () {
         if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-        if (moving) d.play(0);
+        if (moving) d.from(d.first);
       }, moving ? 650 : 0);
     });
   });
 
-  // if Reduce Motion is switched on while the page is open, show every answer at once
+  // if Reduce Motion is switched on while the page is open, every loop stops on its answer
   var onReduce = function () {
     if (!reduce.matches) return;
     moving = false;
     root.classList.remove('moving');
-    Object.keys(demos).forEach(function (k) { demos[k].stop(false); demos[k].go(demos[k].n); demos[k].state = 'done'; demos[k].label(); });
+    Object.keys(demos).forEach(function (k) { demos[k].still(); });
   };
   if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
 
   // the character wakes the first time it comes into view: its ears settle to its mood, and it blinks (SITE-35)
-  if (moving && 'IntersectionObserver' in window) {
-    var wake = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('awake'); wake.unobserve(e.target); } });
-    }, { threshold: 0.6 });
-    [].forEach.call(document.querySelectorAll('svg.mascot'), function (m) { wake.observe(m); });
+  if (moving) {
+    [].forEach.call(document.querySelectorAll('svg.mascot'), function (m) {
+      watch.push({ el: m, fn: function (vis, h) { if (h && vis >= h * 0.6) { m.classList.add('awake'); return false; } } });
+    });
+    look();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lookSoon);
   }
 
   // the card answers the pointer on a desk, and the scroll on a phone: a few degrees, nothing more
@@ -300,7 +328,7 @@
         if (moving) { wc.classList.add('swapping'); setTimeout(swap, 180); } else swap();
         [].forEach.call(wc.querySelectorAll('.wcard'), function (w) { w.classList.toggle('is-best', w.classList.contains(c.best)); });
         var d = demos['which-card-demo'];
-        if (d) { d.stop(true); d.go(d.n); d.state = 'done'; d.label(); }
+        if (d) d.jump(d.n); // a category shows its answer and holds there a while, like a tap on a segment
       });
     });
   }

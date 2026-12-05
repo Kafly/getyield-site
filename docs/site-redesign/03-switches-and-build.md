@@ -6,7 +6,7 @@
 
     python3 docs/site-redesign/tools/build_index.py
 
-The build adds the card's thickness, the step controls, and the character's drawings. The drawings are the
+The build adds the card's thickness, the step segments, and the character's drawings. The drawings are the
 character in `for-ben/looks/MASCOT/final` (SITE-35), copied under `tools/mascot/day` and `tools/mascot/night` with
 `poses.json`. Each place gets its own inline copy with its own ids, so its ears and eyes can move on their own. Every
 copy is decorative, and the build refuses a page that names the character. To take a new drawing, copy the folder
@@ -20,6 +20,24 @@ again and rebuild.
 
 The HTML is always the finished answer. The script rewinds a demonstration only when motion is allowed. Reduce
 Motion, a slow phone and no script therefore all show the answer at once.
+
+### The loops (SITE-44)
+
+- Every demonstration loops by itself, but only while it is on screen and the tab is shown. It picks up where it
+  stopped. Keyboard focus on its segments holds it.
+- Its steps show as thin segments (`.ctrl.segs` in the chapters, `.hsteps` in the hero), in the section's own ink.
+  The current segment fills as its step plays. The fill is the loop's clock: one composited animation per
+  demonstration, which `site.js` pauses and resumes.
+- Step times are each demonstration's `data-durs`. The last step holds 2 s plus 140 ms for each word that step brings,
+  from 6 s to 14 s. Set `data-hold` on a demonstration to override it. Then the segments clear over 0.45 s, and the
+  loop starts again from its first step. Every change uses the same transitions as SITE-34, so the return is smooth.
+- A tap on a segment goes to that step and holds it for 7 s, or its own time if longer. A category in "Which card?"
+  does the same for that answer.
+- With Reduce Motion, nothing loops or fills. The last step shows, still, and the segments work by tap.
+- What is on screen is read when the page scrolls or resizes, not by an IntersectionObserver. While any observer is
+  watching, Chrome restyles the page on every frame of every animation, and a loop would pay for that all along. For the
+  same reason, one-off animations fill `backwards`, not `both`, so none stays held once it ends.
+- The build refuses a page that still has a Replay control or a numbered step.
 
 ## Switch 1: Notify me
 
