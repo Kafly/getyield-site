@@ -56,9 +56,10 @@ def fold(m):
 def ctrl(m):
     labels = m.group(2).split('|')
     n = len(labels)
-    b = ''.join(f'<button class="go" data-go="{i+1}" aria-label="Step {i+1} of {n}: {t}"><span>{i+1}</span></button>' for i, t in enumerate(labels))
+    # SITE-44: a thin segment per step (no numbers, no Replay); the button is the thumb-sized tap area around it
+    b = ''.join(f'<button type="button" class="seg" data-go="{i+1}" aria-label="Step {i+1} of {n}: {t}"><i class="sbar"><b></b></i></button>' for i, t in enumerate(labels))
     name = {'benefits': 'the bag fee', 'price-drop': 'the price drop', 'bills': 'the bill', 'which-card': 'which card', 'plan': 'the plan', 'quiet': 'the quiet day'}.get(m.group(1), 'this example')
-    return f'<div class="ctrl" role="group" aria-label="Steps: {name}">{b}<button class="rp" data-replay aria-describedby="{m.group(1)}-h">Replay</button></div>'
+    return f'<div class="ctrl segs" role="group" aria-label="Steps: {name}">{b}</div>'
 
 
 out = re.sub(r'\{\{fold:(\w+):(\w+):(\w+):(\d+)\}\}', fold, src)
@@ -71,5 +72,6 @@ out = out.replace('{{sprite}}\n', '').replace('{{sprite}}', '')
 if '{{' in out: sys.exit('unfilled placeholder: ' + out[out.index('{{'):out.index('{{') + 40])
 if re.search(r'\bFold\b', re.sub(r'<!--.*?-->', '', out)): sys.exit('the character is named somewhere on the page')
 if re.search(r'aria-label="[^"]*character', out): sys.exit('a drawing kept its own label')
+if re.search(r'data-replay|>Replay<|class="go" data-go', out): sys.exit('a Replay control or a numbered step is left (SITE-44)')
 open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(out)
 print('index.html', len(out), 'bytes,', count[0], 'drawings of the character')
