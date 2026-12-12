@@ -46,7 +46,8 @@ Off, the page reads "Coming to iPhone." beside "Yield is a paid app." When the m
 1. In `index.src.html`, change `<html lang="en" data-notify="off">` to `data-notify="on"`.
 2. Put the service's form address in the form's `action=""`.
 3. Rebuild.
-4. On the same change, apply the Privacy page's form sentences (SITE-25) and name the service in its section 05.
+4. Nothing on the Privacy page changes with it (SITE-47): its section 02 already describes the launch email, and its
+   section 05 names the service by its category, email delivery.
 
 The form posts one field, `email`. It reads a JSON answer with `success`. If the service refuses a script request,
 it falls back to an ordinary form post.
@@ -73,3 +74,14 @@ worktree), and writes `assets/cards.json`. Then run `build_index.py` again, so t
 **When the catalog changes:** the app regenerates `supabase/seed.sql` from production after any migration that changes
 catalog data (its own rule). So when `seed.sql` or `cardCatalogCopy.ts` changes on the app's main, run the two scripts
 above and publish the change, on Ben's token. The script prints how many cards it read and listed, as a check.
+
+## The legal pages (SITE-47)
+
+`privacy.html` and `terms.html` are generated: edit `docs/site-redesign/legal/legal_text.py`, then run
+`python3 docs/site-redesign/tools/build_legal.py`. It keeps each page's header and footer and refuses a page that names a
+provider other than Plaid and Apple, links with `.html` or to an absolute getyield.io address, carries a price or
+subscription word, or gives the two pages different dates. The same text is meant for the app's copy
+(`src/screens/legal/legalContent.ts` in yield-app), word for word, on Ben's token.
+
+`python3 docs/site-redesign/tools/redline_legal.py redline main` writes `redline/privacy.html` and `redline/terms.html`:
+main's text against the working tree's, for the preview. The `redline/` folder leaves the branch before any merge.
