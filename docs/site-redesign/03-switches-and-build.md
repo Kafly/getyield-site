@@ -80,8 +80,10 @@ above and publish the change, on Ben's token. The script prints how many cards i
 `privacy.html` and `terms.html` are generated: edit `docs/site-redesign/legal/legal_text.py`, then run
 `python3 docs/site-redesign/tools/build_legal.py`. It keeps each page's header and footer and refuses a page that names a
 provider other than Plaid and Apple, links with `.html` or to an absolute getyield.io address, carries a price or
-subscription word, or gives the two pages different dates. The same text is meant for the app's copy
-(`src/screens/legal/legalContent.ts` in yield-app), word for word, on Ben's token.
+subscription word, or gives the two pages different dates. The site went live with this text on its own (Ben's word,
+2026-12-12). The app's copy (`src/screens/legal/legalContent.ts` in yield-app) changes later, once, in one pass with its
+migration and the new words of the "Our Terms changed" sheet, taking its text from this same file word for word. The
+subscription clause stays off the page until the paywall ships; its draft is kept outside this public repo.
 
 `python3 docs/site-redesign/tools/redline_legal.py redline main` writes `redline/privacy.html` and `redline/terms.html`:
 main's text against the working tree's, for the preview. The `redline/` folder leaves the branch before any merge.
