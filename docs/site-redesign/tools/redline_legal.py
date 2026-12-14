@@ -185,7 +185,7 @@ def page(name, title, base, old, new):
 <body><div class="wrap">
 <div class="note"><b>Redline, {title}.</b> Today's text (getyield.io, which is <code>{base}</code>) against the branch
 <code>yld-site-legal-redline</code>. <span class="key"><del>struck red</del> removed</span><span class="key"><ins>underlined
-green</ins> added</span>A link's address is shown after its words, ‹like this›. Draft for counsel. This page is for the
+green</ins> added</span>A link's address is shown after its words, ‹like this›. This page is for the
 preview only and leaves the branch before any merge.
 <br>The new page as a visitor sees it: <a href="/{name}">/{name}</a>. The other redline: <a href="/redline/{other}">{other}</a>.</div>
 {chr(10).join(rows)}

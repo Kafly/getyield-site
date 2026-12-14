@@ -1,6 +1,6 @@
 # YLD-SITE SITE-47 (Ben's word, 2026-12-12): the Privacy Policy and the Terms of Service, one source for the site's two
 # pages (and, on Ben's token, the app's copy in yield-app's src/screens/legal/legalContent.ts, word for word).
-# DRAFT FOR COUNSEL. Counsel reads before public release.
+# The one source of getyield.io's Privacy Policy and Terms, and of the app's copy.
 #
 # Markup inside a string: [words](href) is a link, **words** is bold. Nothing else.
 # Every internal link is a clean root path (/privacy, /terms, /privacy#s7); every address is a mailto link.
